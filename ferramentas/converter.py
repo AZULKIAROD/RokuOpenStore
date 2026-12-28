@@ -31,7 +31,7 @@ def main():
         assets[caminho] = {
             "mime": mimetypes.guess_type(caminho)[0] or "application/octet-stream",
             "bytes": len(dados),
-            "base64": base64.b64encode(dados).decode(),
+            "b64": base64.b64encode(dados).decode(),
         }
     app = dict(receita)
     app["formato"] = "rokuapp/1"

@@ -20,7 +20,13 @@ sub init()
     m.categorias.setFocus(true)
 end sub
 
+function valorTexto(v as dynamic) as string
+    if v = invalid then return ""
+    return v
+end function
+
 function lerJson(caminho as string) as object
+    print "[RokuOpenStore] lendo json: " + caminho
     texto = ReadAsciiFile(caminho)
     if texto = "" then return invalid
     return ParseJson(texto)
@@ -184,7 +190,9 @@ sub fecharDetalhe()
 end sub
 
 sub abrirApp()
+    print "[RokuOpenStore] clique Abrir"
     if m.atual = invalid then return
+    print "[RokuOpenStore] abrindo: " + m.atual.slug + " formato=" + valorTexto(m.atual.formato)
     if m.atual.formato <> "rokuapp" then
         m.top.findNode("dStatus").text = "Este app ainda nao foi convertido para o formato .rokuapp.json (interpretado pela loja, sem package). O codigo original esta no GitHub em apps-codigo/ aguardando conversao."
         return
@@ -192,11 +200,14 @@ sub abrirApp()
     url = ""
     if m.atual.codigo_url <> invalid then url = m.atual.codigo_url
     if url = "" and m.config.base_url <> invalid then url = m.config.base_url + "apps-codigo/" + m.atual.slug + ".rokuapp.json"
+    m.top.findNode("dStatus").text = "Abrindo " + m.atual.nome + "..."
     embutido = lerJson("pkg:/data/apps/" + m.atual.slug + ".rokuapp.json")
     if embutido <> invalid then
+        print "[RokuOpenStore] usando copia embutida"
         abrirInterpretador(embutido)
         return
     end if
+    print "[RokuOpenStore] sem copia embutida, buscando no GitHub: " + url
     m.top.findNode("dStatus").text = "Buscando o codigo do app no servidor (GitHub)..."
     m.fetchApp = CreateObject("roSGNode", "FetchTask")
     m.fetchApp.url = url
@@ -220,6 +231,7 @@ sub codigoChegou()
 end sub
 
 sub abrirInterpretador(dados as object)
+    print "[RokuOpenStore] criando interpretador"
     m.appHost.RemoveChildrenIndex(m.appHost.GetChildCount(), 0)
     interpretador = CreateObject("roSGNode", "Interpretador")
     interpretador.observeField("sair", "appFechou")
@@ -227,6 +239,26 @@ sub abrirInterpretador(dados as object)
     m.appHost.visible = true
     m.detalhe.visible = false
     interpretador.appData = dados
+    print "[RokuOpenStore] appData entregue ao interpretador"
+    ' Watchdog: se em 8s o app nao montar nada visivel, mostra erro
+    ' em vez de travar silencioso (Voltar continua funcionando).
+    m.watchdog = CreateObject("roSGNode", "Timer")
+    m.watchdog.duration = 8
+    m.watchdog.repeat = false
+    m.watchdog.observeField("fire", "abrirTimeout")
+    m.top.AppendChild(m.watchdog)
+    m.watchdog.control = "start"
+end sub
+
+sub abrirTimeout()
+    if m.appHost.visible and m.appHost.GetChildCount() > 0 then
+        filho = m.appHost.GetChild(0)
+        aviso = filho.findNode("aviso")
+        if aviso <> invalid and aviso.text = "" then
+            print "[RokuOpenStore] watchdog: app demorou, mostrando aviso"
+            aviso.text = "Se o app nao abriu, aperte Voltar e tente outro. Log: telnet <IP-da-TV> 8085"
+        end if
+    end if
 end sub
 
 sub appFechou()

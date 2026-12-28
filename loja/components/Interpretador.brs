@@ -23,9 +23,16 @@ sub init()
 end sub
 
 sub iniciar()
+    print "[RokuOpenStore] interpretador: iniciar"
     m.app = m.top.appData
-    if m.app = invalid then return
+    if m.app = invalid then
+        print "[RokuOpenStore] ERRO: appData invalido"
+        m.aviso.text = "Erro: dados do app invalidos. Voltar retorna a loja."
+        return
+    end if
+    print "[RokuOpenStore] app: " + valor(m.app.slug, "?")
     decodificarAssets()
+    print "[RokuOpenStore] assets decodificados"
     tela = ""
     if m.app.telaInicial <> invalid then tela = m.app.telaInicial
     if tela = "" and m.app.telas <> invalid and m.app.telas.Count() > 0 then tela = m.app.telas[0].id
@@ -44,11 +51,23 @@ sub decodificarAssets()
     CreateDirectory("tmp:/rokuapp/" + slug)
     for each caminho in m.app.assets
         info = m.app.assets[caminho]
-        if info <> invalid and info.base64 <> invalid then
+        ' Campo chama-se "b64": ".base64" quebra no BrightScript
+        ' (runtime error &he9, variavel nao inicializada). Leitura
+        ' compativel com arquivos antigos via chave entre colchetes.
+        dadosB64 = invalid
+        if info <> invalid then
+            dadosB64 = info.b64
+            if dadosB64 = invalid then dadosB64 = info["base64"]
+        end if
+        if dadosB64 <> invalid and dadosB64 <> "" then
             destino = m.baseTmp + caminho
             criarPastas(destino)
             ba = CreateObject("roByteArray")
-            if ba.FromBase64String(info.base64) then ba.WriteFile(destino)
+            if ba.FromBase64String(dadosB64) then
+                ba.WriteFile(destino)
+            else
+                print "[RokuOpenStore] ERRO decodificando asset: " + caminho
+            end if
         end if
     end for
 end sub
@@ -91,9 +110,11 @@ function acharTela(idTela as string) as object
 end function
 
 sub mostrarTela(idTela as string)
+    print "[RokuOpenStore] montando tela: " + idTela
     tela = acharTela(idTela)
     if tela = invalid then
-        m.aviso.text = "Tela nao encontrada no arquivo do app: " + idTela
+        print "[RokuOpenStore] ERRO: tela nao encontrada: " + idTela
+        m.aviso.text = "Erro: tela nao encontrada no arquivo do app: " + idTela + " (Voltar retorna)"
         return
     end if
     pararTimers()
@@ -116,6 +137,7 @@ sub mostrarTela(idTela as string)
     if tela.foco <> invalid then foco = m.porId[tela.foco]
     if foco = invalid and m.focaveis.Count() > 0 then foco = m.focaveis[0]
     if foco <> invalid then foco.setFocus(true)
+    print "[RokuOpenStore] tela pronta: " + idTela + " focaveis=" + Str(m.focaveis.Count()).Trim()
 end sub
 
 function valor(v as dynamic, padrao as string) as string

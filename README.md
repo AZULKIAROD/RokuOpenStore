@@ -176,7 +176,7 @@ neste repositório em `apps-codigo/<slug>.rokuapp.json`:
     ]
   }],
   "assets": {
-    "images/logo.png": {"mime": "image/png", "bytes": 1234, "base64": "iVBOR..."}
+    "images/logo.png": {"mime": "image/png", "bytes": 1234, "b64": "iVBOR..."}
   }
 }
 ```
