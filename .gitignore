@@ -1,0 +1,22 @@
+# Binários: sobem via GitHub Releases, não em commit comum
+*.pkg
+*.zip
+*.7z
+pkgs/*.pkg
+images/apps/*.jpg
+images/apps/*.png
+images/shots/*.jpg
+images/shots/*.png
+loja/images/
+
+# Chaves de desenvolvedor Roku — NUNCA commitar
+*.key
+devkey*
+signing-key*
+
+# Sistema/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="AppItem" extends="Group">
+  <interface><field id="itemContent" type="node" onChange="mostrar"/></interface>
+  <script type="text/brightscript" uri="pkg:/components/AppItem.brs"/>
+  <children>
+    <Poster id="poster" width="260" height="170" loadDisplayMode="scaleToFit"/>
+    <Label id="nome" translation="[0,178]" width="260" font="font:SmallBoldSystemFont" maxLines="1"/>
+    <Label id="dev" translation="[0,208]" width="260" font="font:SmallestSystemFont" color="#BBBBCC" maxLines="1"/>
+  </children>
+</component>
