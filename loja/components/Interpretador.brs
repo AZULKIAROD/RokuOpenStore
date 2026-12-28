@@ -294,12 +294,16 @@ end function
 
 function urlDoRegistro(el as object, registro as object) as object
     if el.urlTemplate <> invalid then return montarTemplate(el.urlTemplate, registro)
-    return registro[valor(el.campoUrl, "url")]
+    urlFinal = campoProfundo(registro, valor(el.campoUrl, "url"))
+    if urlFinal <> invalid and el.urlPrefixo <> invalid and Left(urlFinal, 4) <> "http" then urlFinal = substituir(el.urlPrefixo) + urlFinal
+    return urlFinal
 end function
 
 function posterDoRegistro(el as object, registro as object) as object
     if el.posterTemplate <> invalid then return montarTemplate(el.posterTemplate, registro)
-    return registro[valor(el.campoPoster, "poster")]
+    posterFinal = campoProfundo(registro, valor(el.campoPoster, "poster"))
+    if posterFinal <> invalid and el.posterPrefixo <> invalid and Left(posterFinal, 4) <> "http" then posterFinal = el.posterPrefixo + posterFinal
+    return posterFinal
 end function
 
 ' ---------- acoes declarativas ----------
@@ -410,8 +414,8 @@ sub fetchChegou()
         if lista <> invalid then
             for each registro in lista
                 itens.Push({
-                    titulo: Str(registro[valor(el.campoTitulo, "title")]),
-                    descricao: Str(registro[valor(el.campoDescricao, "description")]),
+                    titulo: Str(campoProfundo(registro, valor(el.campoTitulo, "title"))),
+                    descricao: Str(campoProfundo(registro, valor(el.campoDescricao, "description"))),
                     poster: posterDoRegistro(el, registro),
                     url: urlDoRegistro(el, registro)
                 })
@@ -426,8 +430,8 @@ sub fetchChegou()
         if lista <> invalid then
             for each registro in lista
                 itens.Push({
-                    titulo: Str(registro[valor(el.campoTitulo, "title")]),
-                    descricao: Str(registro[valor(el.campoDescricao, "description")]),
+                    titulo: Str(campoProfundo(registro, valor(el.campoTitulo, "title"))),
+                    descricao: Str(campoProfundo(registro, valor(el.campoDescricao, "description"))),
                     poster: posterDoRegistro(el, registro),
                     url: urlDoRegistro(el, registro)
                 })
@@ -506,9 +510,20 @@ function extrairCaminho(dados as object, caminho as string) as object
     atual = dados
     for each parte in caminho.Split(".")
         if atual = invalid then return invalid
-        atual = atual[parte]
+        if Type(atual) = "roArray" then
+            atual = atual[Val(parte)]
+        else
+            atual = atual[parte]
+        end if
     end for
     return atual
+end function
+
+function campoProfundo(registro as object, campo as string) as object
+    if campo = invalid or campo = "" then return invalid
+    valorCampo = extrairCaminho(registro, campo)
+    if Type(valorCampo) = "roArray" and valorCampo.Count() > 0 then return valorCampo[valorCampo.Count() - 1]
+    return valorCampo
 end function
 
 ' ---------- slideshow / relogio ----------
