@@ -374,16 +374,59 @@ function valorTexto(v as dynamic) as string
     return textoSimples(v)
 end function
 
+' ---------- validacao (revisao Claude) ----------
+function ehTexto(v as dynamic) as boolean
+    return Type(v) = "String" or Type(v) = "roString"
+end function
+function ehObjeto(v as dynamic) as boolean
+    return Type(v) = "roAssociativeArray"
+end function
+function ehLista(v as dynamic) as boolean
+    return Type(v) = "roArray"
+end function
+function parseJsonSeguro(texto as dynamic) as object
+    if not ehTexto(texto) then return invalid
+    if Len(texto) = 0 or Len(texto) > 4194304 then return invalid
+    dados = invalid
+    try
+        dados = parseJsonSeguro(texto)
+    catch erro
+        print "[RokuOpenStore] ERRO ParseJson: " + erro.message
+        return invalid
+    end try
+    return dados
+end function
+function catalogoValido(dados as dynamic) as boolean
+    if not ehObjeto(dados) then return false
+    if not ehLista(dados.apps) then return false
+    if dados.apps.Count() = 0 or dados.apps.Count() > 500 then return false
+    for each app in dados.apps
+        if not ehObjeto(app) then return false
+        if not ehTexto(app.slug) or app.slug = "" then return false
+    end for
+    return true
+end function
+function slugSeguro(slug as dynamic) as string
+    if not ehTexto(slug) then return ""
+    for i = 1 to Len(slug)
+        c = Mid(slug, i, 1)
+        if Instr(1, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-", c) = 0 then return ""
+    end for
+    if Instr(1, slug, "..") > 0 then return ""
+    return slug
+end function
+
+
 function lerJson(caminho as string) as object
     print "[RokuOpenStore] lendo json: " + caminho
     texto = ReadAsciiFile(caminho)
     if texto = "" then return invalid
-    return ParseJson(texto)
+    return parseJsonSeguro(texto)
 end function
 
 sub carregarEmbutido()
     dados = lerJson("pkg:/data/catalogo.json")
-    if dados <> invalid and dados.apps <> invalid then
+    if catalogoValido(dados) then
         m.apps = dados.apps
         m.categoriaAtual = "Destaques"
         m.modoBusca = false
@@ -409,8 +452,8 @@ sub recebeuServidor()
         atualizarStatus()
         return
     end if
-    dados = ParseJson(texto)
-    if dados <> invalid and dados.apps <> invalid and dados.apps.Count() > 0 then
+    dados = parseJsonSeguro(texto)
+    if catalogoValido(dados) then
         ' Poster/prints: sempre os embutidos no zip (pkg:/). Os remotos do
         ' GitHub ainda nao foram subidos e dariam 404 (logo nao aparecia).
         embutidos = {}
@@ -595,7 +638,12 @@ sub abrirApp()
     if m.atual.codigo_url <> invalid then url = m.atual.codigo_url
     if url = "" and m.config.base_url <> invalid then url = m.config.base_url + "apps-codigo/" + m.atual.slug + ".rokuapp.json"
     m.top.findNode("dStatus").text = t("abrindo").Replace("{nome}", textoI18n(m.atual.nome))
-    embutido = lerJson("pkg:/data/apps/" + m.atual.slug + ".rokuapp.json")
+    slugAtual = slugSeguro(m.atual.slug)
+    if slugAtual = "" then
+        m.top.findNode("dStatus").text = t("erroBaixar")
+        return
+    end if
+    embutido = lerJson("pkg:/data/apps/" + slugAtual + ".rokuapp.json")
     if embutido <> invalid then
         print "[RokuOpenStore] usando copia embutida"
         abrirInterpretador(embutido)
@@ -612,10 +660,10 @@ end sub
 sub codigoChegou()
     texto = m.fetchApp.resultado
     dados = invalid
-    if texto <> invalid and texto <> "" then dados = ParseJson(texto)
+    if texto <> invalid and texto <> "" then dados = parseJsonSeguro(texto)
     if dados = invalid then
         ' Servidor fora do ar: usa a copia embutida no zip da loja.
-        dados = lerJson("pkg:/data/apps/" + m.atual.slug + ".rokuapp.json")
+        dados = lerJson("pkg:/data/apps/" + slugSeguro(m.atual.slug) + ".rokuapp.json")
     end if
     if dados = invalid then
         m.top.findNode("dStatus").text = t("erroBaixar")
@@ -626,8 +674,28 @@ end sub
 
 sub abrirInterpretador(dados as object)
     print "[RokuOpenStore] criando interpretador"
+    if not ehObjeto(dados) or not ehLista(dados.telas) or dados.telas.Count() = 0 then
+        m.top.findNode("dStatus").text = t("erroBaixar")
+        return
+    end if
+    try
+        abrirInterpretadorInterno(dados)
+    catch erro
+        print "[RokuOpenStore] ERRO abrindo app: " + erro.message
+        m.appHost.visible = false
+        m.detalhe.visible = true
+        m.top.findNode("dStatus").text = t("erroBaixar")
+        m.top.findNode("btnAbrir").setFocus(true)
+    end try
+end sub
+
+sub abrirInterpretadorInterno(dados as object)
     m.appHost.RemoveChildrenIndex(m.appHost.GetChildCount(), 0)
     interpretador = CreateObject("roSGNode", "Interpretador")
+    if interpretador = invalid then
+        m.top.findNode("dStatus").text = t("erroBaixar")
+        return
+    end if
     interpretador.observeField("sair", "appFechou")
     m.appHost.AppendChild(interpretador)
     m.appHost.visible = true

@@ -31,6 +31,157 @@ sub init()
     m.textos = textosInternos()
 end sub
 
+' ---------- validacao (revisao Claude) ----------
+function ehTexto(v as dynamic) as boolean
+    return Type(v) = "String" or Type(v) = "roString"
+end function
+function ehObjeto(v as dynamic) as boolean
+    return Type(v) = "roAssociativeArray"
+end function
+function ehLista(v as dynamic) as boolean
+    return Type(v) = "roArray"
+end function
+function parseJsonSeguro(texto as dynamic) as object
+    if not ehTexto(texto) then return invalid
+    if Len(texto) = 0 or Len(texto) > 4194304 then return invalid
+    dados = invalid
+    try
+        dados = parseJsonSeguro(texto)
+    catch erro
+        print "[RokuOpenStore] ERRO ParseJson: " + erro.message
+        return invalid
+    end try
+    return dados
+end function
+function sanitizarSegmento(texto as dynamic, padrao as string) as string
+    if not ehTexto(texto) then return padrao
+    limpo = ""
+    for i = 1 to Len(texto)
+        c = Mid(texto, i, 1)
+        if Instr(1, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-", c) > 0 then limpo = limpo + c else limpo = limpo + "-"
+    end for
+    limpo = limpo.Trim()
+    while Left(limpo, 1) = "." or Left(limpo, 1) = "-"
+        limpo = Mid(limpo, 2)
+    end while
+    if limpo = "" or limpo = "." or limpo = ".." then return padrao
+    if Len(limpo) > 80 then limpo = Left(limpo, 80)
+    return limpo
+end function
+function sanitizarCaminho(caminho as dynamic) as string
+    if not ehTexto(caminho) then return ""
+    texto = caminho.Replace(Chr(92), "/").Trim()
+    if texto = "" or Len(texto) > 200 then return ""
+    if Left(texto, 1) = "/" or Instr(1, texto, ":") > 0 then return ""
+    partes = texto.Split("/")
+    if partes.Count() = 0 or partes.Count() > 6 then return ""
+    limpas = []
+    for each parte in partes
+        if parte = "" or parte = "." or parte = ".." then return ""
+        if Left(parte, 1) = "." then return ""
+        for i = 1 to Len(parte)
+            c = Mid(parte, i, 1)
+            if Instr(1, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-+=() ", c) = 0 then return ""
+        end for
+        limpas.Push(parte)
+    end for
+    return limpas.Join("/")
+end function
+function normalizarB64(bruto as dynamic) as string
+    if not ehTexto(bruto) then return ""
+    texto = bruto.Trim()
+    if LCase(Left(texto, 5)) = "data:" then
+        virgula = Instr(1, texto, ",")
+        if virgula = 0 then return ""
+        if Instr(1, LCase(Left(texto, virgula)), "base64") = 0 then return ""
+        texto = Mid(texto, virgula + 1)
+    end if
+    texto = texto.Replace(Chr(13), "").Replace(Chr(10), "").Replace(Chr(9), "").Replace(" ", "").Trim()
+    if Len(texto) = 0 or Len(texto) > 6291456 then return ""
+    ' padding so no fim, no maximo 2
+    corpo = texto
+    while Right(corpo, 1) = "="
+        corpo = Left(corpo, Len(corpo) - 1)
+    end while
+    if Len(texto) - Len(corpo) > 2 then return ""
+    if Instr(1, corpo, "=") > 0 then return ""
+    for i = 1 to Len(corpo)
+        c = Mid(corpo, i, 1)
+        if Instr(1, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", c) = 0 then return ""
+    end for
+    resto = Len(corpo) mod 4
+    if resto = 1 then return ""
+    if resto = 2 then corpo = corpo + "=="
+    if resto = 3 then corpo = corpo + "="
+    return corpo
+end function
+function validarApp(dados as dynamic) as boolean
+    if not ehObjeto(dados) then return false
+    if not ehLista(dados.telas) then return false
+    if dados.telas.Count() = 0 or dados.telas.Count() > 64 then return false
+    totalNos = 0
+    for each tela in dados.telas
+        if not ehObjeto(tela) then return false
+        if tela.elementos <> invalid then
+            if not ehLista(tela.elementos) then return false
+            if tela.elementos.Count() > 300 then return false
+            for each el in tela.elementos
+                if not ehObjeto(el) then return false
+                totalNos = totalNos + 1
+                if el.itens <> invalid and ehLista(el.itens) then totalNos = totalNos + el.itens.Count()
+                if totalNos > 2000 then return false
+            end for
+        end if
+    end for
+    if dados.assets <> invalid then
+        if not ehObjeto(dados.assets) then return false
+        totalAssets = 0
+        totalBytes = 0
+        for each caminho in dados.assets
+            totalAssets = totalAssets + 1
+            if totalAssets > 256 then return false
+            info = dados.assets[caminho]
+            if ehObjeto(info) then
+                b = info.b64
+                if b = invalid then b = info["base64"]
+                if ehTexto(b) then totalBytes = totalBytes + Len(b)
+            end if
+            if totalBytes > 12582912 then return false
+        end for
+    end if
+    return true
+end function
+function criarNo(tipoNo as string) as object
+    permitidos = {Rectangle: true, Label: true, Poster: true, Button: true, MarkupGrid: true, MarkupList: true, ContentNode: true, Video: true, Timer: true, TextEditBox: true, MiniKeyboard: true, KeyboardDialog: true, FetchTask: true, Interpretador: true}
+    if permitidos[tipoNo] <> true then
+        print "[RokuOpenStore] ERRO tipo de no nao permitido: " + tipoNo
+        return invalid
+    end if
+    if m.contagemNos = invalid then m.contagemNos = 0
+    m.contagemNos = m.contagemNos + 1
+    if m.contagemNos > 3000 then
+        print "[RokuOpenStore] ERRO limite de nos excedido"
+        return invalid
+    end if
+    no = invalid
+    try
+        no = CreateObject("roSGNode", tipoNo)
+    catch erro
+        print "[RokuOpenStore] ERRO CreateObject " + tipoNo + ": " + erro.message
+        return invalid
+    end try
+    if no = invalid then print "[RokuOpenStore] ERRO no invalido: " + tipoNo
+    return no
+end function
+sub anexar(pai as object, filho as object)
+    if pai = invalid or filho = invalid then
+        print "[RokuOpenStore] ERRO appendChild ignorado (no invalido)"
+        return
+    end if
+    pai.AppendChild(filho)
+end sub
+
+
 sub idiomaMudou()
     novo = m.top.idioma
     if novo = "pt" or novo = "es" or novo = "en" then m.idioma = novo
@@ -44,54 +195,70 @@ sub iniciar()
     print "[RokuOpenStore] interpretador: iniciar"
     if m.top.idioma = "pt" or m.top.idioma = "es" or m.top.idioma = "en" then m.idioma = m.top.idioma
     m.app = m.top.appData
-    if m.app = invalid then
-        print "[RokuOpenStore] ERRO: appData invalido"
+    if not validarApp(m.app) then
+        print "[RokuOpenStore] ERRO: appData invalido ou fora dos limites"
         m.aviso.text = textoInterno("erroDados")
         return
     end if
-    print "[RokuOpenStore] app: " + valor(m.app.slug, "?")
-    decodificarAssets()
-    print "[RokuOpenStore] assets decodificados"
-    tela = ""
-    if m.app.telaInicial <> invalid then tela = m.app.telaInicial
-    if tela = "" and m.app.telas <> invalid and m.app.telas.Count() > 0 then tela = m.app.telas[0].id
-    m.pilha = [tela]
-    mostrarTela(tela)
+    try
+        print "[RokuOpenStore] app: " + valor(m.app.slug, "?")
+        decodificarAssets()
+        print "[RokuOpenStore] assets decodificados"
+        tela = ""
+        if ehTexto(m.app.telaInicial) then tela = m.app.telaInicial
+        if tela = "" and m.app.telas.Count() > 0 and ehTexto(m.app.telas[0].id) then tela = m.app.telas[0].id
+        if tela = "" then
+            m.aviso.text = textoInterno("erroDados")
+            return
+        end if
+        m.pilha = [tela]
+        mostrarTela(tela)
+    catch erro
+        print "[RokuOpenStore] ERRO abrindo app: " + erro.message
+        m.aviso.text = textoInterno("erroDados")
+    end try
 end sub
 
 ' ---------- assets base64 -> tmp:/ ----------
 sub decodificarAssets()
-    m.baseTmp = "tmp:/rokuapp/"
     CreateDirectory("tmp:/rokuapp")
+    slug = sanitizarSegmento(m.app.slug, "app")
+    versao = sanitizarSegmento(m.app.versao, "semversao")
+    ' Caminho unico por app+versao: nao mistura assets de versoes/apps.
+    pasta = slug + "-" + versao
+    m.baseTmp = "tmp:/rokuapp/" + pasta + "/"
+    CreateDirectory("tmp:/rokuapp/" + pasta)
     if m.app.assets = invalid then return
-    slug = "app"
-    if m.app.slug <> invalid then slug = m.app.slug
-    m.baseTmp = "tmp:/rokuapp/" + slug + "/"
-    CreateDirectory("tmp:/rokuapp/" + slug)
-    for each caminho in m.app.assets
-        info = m.app.assets[caminho]
-        ' Campo chama-se "b64": ".base64" quebra no BrightScript
-        ' (runtime error &he9, variavel nao inicializada). Leitura
-        ' compativel com arquivos antigos via chave entre colchetes.
-        dadosB64 = invalid
-        if info <> invalid then
-            dadosB64 = info.b64
-            if dadosB64 = invalid then dadosB64 = info["base64"]
-        end if
-        if dadosB64 <> invalid and dadosB64 <> "" then
-            destino = m.baseTmp + caminho
-            criarPastas(destino)
-            ba = CreateObject("roByteArray")
-            ' FromBase64String retorna Void (nao Boolean): usar o retorno
-            ' num if gera runtime error &he9 (uninitialized variable).
-            ' Chama como statement e valida pelo tamanho decodificado.
-            ba.FromBase64String(dadosB64)
-            if ba.Count() > 0 then
-                if not ba.WriteFile(destino) then
-                    print "[RokuOpenStore] ERRO gravando asset: " + destino
-                end if
+    if not ehObjeto(m.app.assets) then return
+    for each caminhoBruto in m.app.assets
+        caminho = sanitizarCaminho(caminhoBruto)
+        if caminho = "" then
+            print "[RokuOpenStore] ERRO caminho de asset rejeitado: " + textoSimples(caminhoBruto)
+        else
+            info = m.app.assets[caminhoBruto]
+            dadosBrutos = invalid
+            if ehObjeto(info) then
+                dadosBrutos = info.b64
+                if dadosBrutos = invalid then dadosBrutos = info["base64"]
+            end if
+            dadosB64 = normalizarB64(dadosBrutos)
+            if dadosB64 = "" then
+                print "[RokuOpenStore] ERRO base64 invalido: " + caminho
             else
-                print "[RokuOpenStore] ERRO decodificando asset (0 bytes): " + caminho
+                destino = m.baseTmp + caminho
+                criarPastas(destino)
+                ba = CreateObject("roByteArray")
+                if ba = invalid then
+                    print "[RokuOpenStore] ERRO roByteArray invalido"
+                else
+                    ' FromBase64String retorna Void: statement + Count().
+                    ba.FromBase64String(dadosB64)
+                    if ba.Count() > 0 then
+                        if not ba.WriteFile(destino) then print "[RokuOpenStore] ERRO gravando asset: " + destino
+                    else
+                        print "[RokuOpenStore] ERRO decodificando asset (0 bytes): " + caminho
+                    end if
+                end if
             end if
         end if
     end for
@@ -274,15 +441,19 @@ end function
 function resolverUri(uri as dynamic) as string
     if uri = invalid then return ""
     texto = resolverTexto(uri)
-    if Left(texto, 6) = "asset:" then return m.baseTmp + Mid(texto, 7)
+    if Left(texto, 6) = "asset:" then
+        caminhoAsset = sanitizarCaminho(Mid(texto, 7))
+        if caminhoAsset = "" then return ""
+        return m.baseTmp + caminhoAsset
+    end if
     return texto
 end function
 
 ' ---------- montagem de tela ----------
 function acharTela(idTela as string) as object
-    if m.app.telas = invalid then return invalid
+    if not ehLista(m.app.telas) then return invalid
     for each tela in m.app.telas
-        if tela.id = idTela then return tela
+        if ehObjeto(tela) and tela.id = idTela then return tela
     end for
     return invalid
 end function
@@ -301,14 +472,21 @@ sub mostrarTela(idTela as string)
     m.porId = {}
     m.acoes = {}
     m.itensLista = {}
-    fundo = CreateObject("roSGNode", "Rectangle")
+    fundo = criarNo("Rectangle")
+    if fundo = invalid then return
     fundo.width = 1920
     fundo.height = 1080
     fundo.color = valor(tela.fundo, "#101028")
-    m.raiz.AppendChild(fundo)
-    if tela.elementos <> invalid then
+    anexar(m.raiz, fundo)
+    if ehLista(tela.elementos) then
         for each el in tela.elementos
-            criarElemento(el)
+            if ehObjeto(el) then
+                try
+                    criarElemento(el)
+                catch erro
+                    print "[RokuOpenStore] ERRO elemento: " + erro.message
+                end try
+            end if
         end for
     end if
     foco = invalid
@@ -319,12 +497,14 @@ sub mostrarTela(idTela as string)
 end sub
 
 function valor(v as dynamic, padrao as string) as string
-    if v = invalid or v = "" then return padrao
+    if not ehTexto(v) or v = "" then return padrao
     return v
 end function
 
 function num(v as dynamic, padrao as float) as float
-    if v = invalid then return padrao
+    tipoNum = Type(v)
+    if tipoNum <> "Integer" and tipoNum <> "roInt" and tipoNum <> "Float" and tipoNum <> "roFloat" and tipoNum <> "Double" and tipoNum <> "roDouble" and tipoNum <> "LongInteger" then return padrao
+    if v < -10000 or v > 10000 then return padrao
     return v
 end function
 
@@ -341,7 +521,8 @@ end sub
 sub criarElemento(el as object)
     tipo = valor(el.tipo, "label")
     if tipo = "label" then
-        no = CreateObject("roSGNode", "Label")
+        no = criarNo("Label")
+        if no = invalid then return
         no.id = valor(el.id, "")
         posicionar(no, el)
         no.width = num(el.w, 800)
@@ -351,35 +532,38 @@ sub criarElemento(el as object)
         no.color = valor(el.cor, "#FFFFFF")
         no.wrap = true
         if el.alinhamento <> invalid then no.horizAlign = el.alinhamento
-        m.raiz.AppendChild(no)
+        anexar(m.raiz, no)
         registrar(no, el, false)
     else if tipo = "rectangle" then
-        no = CreateObject("roSGNode", "Rectangle")
+        no = criarNo("Rectangle")
+        if no = invalid then return
         no.id = valor(el.id, "")
         posicionar(no, el)
         no.width = num(el.w, 200)
         no.height = num(el.h, 100)
         no.color = valor(el.cor, "#222244")
-        m.raiz.AppendChild(no)
+        anexar(m.raiz, no)
         registrar(no, el, false)
     else if tipo = "poster" then
-        no = CreateObject("roSGNode", "Poster")
+        no = criarNo("Poster")
+        if no = invalid then return
         no.id = valor(el.id, "")
         posicionar(no, el)
         no.width = num(el.w, 400)
         no.height = num(el.h, 300)
         no.loadDisplayMode = "scaleToFit"
         no.uri = resolverUri(el.uri)
-        m.raiz.AppendChild(no)
+        anexar(m.raiz, no)
         registrar(no, el, false)
     else if tipo = "button" then
-        no = CreateObject("roSGNode", "Button")
+        no = criarNo("Button")
+        if no = invalid then return
         no.id = valor(el.id, "btn" + Str(m.focaveis.Count()))
         posicionar(no, el)
         no.minWidth = num(el.w, 320)
         no.text = textoOu(el.texto, textoInterno("abrir"))
         no.observeField("buttonSelected", "botaoApertado")
-        m.raiz.AppendChild(no)
+        anexar(m.raiz, no)
         registrar(no, el, true)
     else if tipo = "list" or tipo = "grid" then
         criarLista(el, tipo)
@@ -391,7 +575,8 @@ sub criarElemento(el as object)
     else if tipo = "clock" then
         criarRelogio(el)
     else if tipo = "fetchText" then
-        no = CreateObject("roSGNode", "Label")
+        no = criarNo("Label")
+        if no = invalid then return
         no.id = valor(el.id, "fetchText")
         posicionar(no, el)
         no.width = num(el.w, 1200)
@@ -400,7 +585,7 @@ sub criarElemento(el as object)
         no.font = "font:" + valor(el.fonte, "MediumSystemFont")
         no.color = valor(el.cor, "#FFFFFF")
         no.text = textoOu(el.texto, textoInterno("carregando"))
-        m.raiz.AppendChild(no)
+        anexar(m.raiz, no)
         registrar(no, el, false)
         buscarTexto(el, no)
     else if tipo = "video" then
@@ -429,30 +614,39 @@ end sub
 ' ---------- listas ----------
 sub criarLista(el as object, tipo as string)
     if tipo = "grid" then
-        no = CreateObject("roSGNode", "MarkupGrid")
+        no = criarNo("MarkupGrid")
         no.numColumns = Int(num(el.colunas, 5))
         no.numRows = Int(num(el.linhas, 3))
         no.itemSize = [num(el.itemW, 280), num(el.itemH, 245)]
     else
-        no = CreateObject("roSGNode", "MarkupList")
+        no = criarNo("MarkupList")
         no.numRows = Int(num(el.linhas, 8))
         no.itemSize = [num(el.itemW, 900), num(el.itemH, 90)]
     end if
+    if no = invalid then return
     no.id = valor(el.id, "lista")
     posicionar(no, el)
     no.itemComponentName = "AppItem"
     no.itemSpacing = [16, 16]
     no.observeField("itemSelected", "itemEscolhido")
-    m.raiz.AppendChild(no)
+    anexar(m.raiz, no)
     registrar(no, el, true)
     if el.itens <> invalid then preencherLista(no, el.itens)
 end sub
 
 sub preencherLista(no as object, itens as object)
-    raiz = CreateObject("roSGNode", "ContentNode")
+    if no = invalid or not ehLista(itens) then return
+    if itens.Count() > 1000 then
+        print "[RokuOpenStore] ERRO lista excede limite de itens"
+        return
+    end if
+    raiz = criarNo("ContentNode")
+    if raiz = invalid then return
     acoes = []
     for each item in itens
+        if not ehObjeto(item) then item = {}
         filho = raiz.CreateChild("ContentNode")
+        if filho = invalid then return
         filho.title = resolverTexto(item.titulo)
         filho.description = resolverTexto(item.descricao)
         if item.poster <> invalid then filho.hdPosterUrl = resolverUri(item.poster)
@@ -546,7 +740,8 @@ sub abrirVideo(urlBruta as dynamic, tituloBruto as dynamic)
     url = resolverTexto(urlBruta)
     if url = "" then return
     fecharVideo()
-    conteudo = CreateObject("roSGNode", "ContentNode")
+    conteudo = criarNo("ContentNode")
+    if conteudo = invalid then return
     conteudo.url = resolverUri(url)
     conteudo.title = resolverTexto(tituloBruto)
     if Instr(1, LCase(url), ".m3u8") > 0 then
@@ -556,11 +751,12 @@ sub abrirVideo(urlBruta as dynamic, tituloBruto as dynamic)
     else
         conteudo.streamFormat = "mp4"
     end if
-    m.video = CreateObject("roSGNode", "Video")
+    m.video = criarNo("Video")
+    if m.video = invalid then return
     m.video.width = 1920
     m.video.height = 1080
     m.video.content = conteudo
-    m.videoHost.AppendChild(m.video)
+    anexar(m.videoHost, m.video)
     m.videoHost.visible = true
     m.video.control = "play"
     m.video.setFocus(true)
@@ -578,7 +774,7 @@ end sub
 
 ' ---------- HTTP (fetchText / fetchList / fetchM3u / fetchRss) ----------
 sub buscarTexto(el as object, no as object)
-    tarefa = CreateObject("roSGNode", "FetchTask")
+    tarefa = criarNo("FetchTask")
     tarefa.url = resolverTexto(el.url)
     m.fetchPendente = {tarefa: tarefa, elemento: el, no: no, modo: "texto"}
     tarefa.observeField("resultado", "fetchChegou")
@@ -586,7 +782,7 @@ sub buscarTexto(el as object, no as object)
 end sub
 
 sub buscarLista(el as object)
-    tarefa = CreateObject("roSGNode", "FetchTask")
+    tarefa = criarNo("FetchTask")
     tarefa.url = resolverTexto(el.url)
     m.fetchPendente = {tarefa: tarefa, elemento: el, modo: el.tipo}
     tarefa.observeField("resultado", "fetchChegou")
@@ -603,7 +799,7 @@ sub fetchChegou()
         return
     end if
     if pendente.modo = "texto" then
-        dados = ParseJson(texto)
+        dados = parseJsonSeguro(texto)
         resultado = texto
         if dados <> invalid and el.caminho <> invalid then
             resultado = resolverTexto(extrairCaminho(dados, el.caminho))
@@ -611,10 +807,10 @@ sub fetchChegou()
         modelo = textoOu(el.modelo, "{valor}")
         pendente.no.text = modelo.Replace("{valor}", resultado)
     else if pendente.modo = "fetchList" then
-        dados = ParseJson(texto)
+        dados = parseJsonSeguro(texto)
         lista = extrairCaminho(dados, valor(el.caminho, ""))
         itens = []
-        if lista <> invalid then
+        if ehLista(lista) then
             for each registro in lista
                 itens.Push({
                     titulo: resolverTexto(campoProfundo(registro, valor(el.campoTitulo, "title"))),
@@ -627,10 +823,10 @@ sub fetchChegou()
         alvo = m.porId[el.id]
         if alvo <> invalid then preencherLista(alvo, itens)
     else if pendente.modo = "fetchJsonGrid" then
-        dados = ParseJson(texto)
+        dados = parseJsonSeguro(texto)
         lista = extrairCaminho(dados, valor(el.caminho, ""))
         itens = []
-        if lista <> invalid then
+        if ehLista(lista) then
             for each registro in lista
                 itens.Push({
                     titulo: resolverTexto(campoProfundo(registro, valor(el.campoTitulo, "title"))),
@@ -649,10 +845,10 @@ sub fetchChegou()
         alvo = m.porId[el.id]
         if alvo <> invalid then preencherLista(alvo, itens)
     else if pendente.modo = "slideshowUrl" then
-        dados = ParseJson(texto)
+        dados = parseJsonSeguro(texto)
         lista = extrairCaminho(dados, valor(el.caminho, ""))
         imagens = []
-        if lista <> invalid then
+        if ehLista(lista) then
             for each registro in lista
                 img = registro[valor(el.campoImagem, "url")]
                 if img <> invalid then imagens.Push(img)
@@ -664,7 +860,7 @@ sub fetchChegou()
             m.slideNo.uri = imagens[0]
         end if
     else if pendente.modo = "weather" then
-        dados = ParseJson(texto)
+        dados = parseJsonSeguro(texto)
         if dados <> invalid and dados.current_weather <> invalid then
             cw = dados.current_weather
             pendente.no.text = textoOu(el.cidade, textoInterno("clima")) + ": " + Str(cw.temperature).Trim() + " C, " + textoInterno("vento") + " " + Str(cw.windspeed).Trim() + " km/h"
@@ -708,8 +904,9 @@ sub fetchChegou()
     end if
 end sub
 
-function extrairCaminho(dados as object, caminho as string) as object
-    if caminho = "" then return dados
+function extrairCaminho(dados as dynamic, caminho as dynamic) as object
+    if dados = invalid then return invalid
+    if not ehTexto(caminho) or caminho = "" then return dados
     atual = dados
     for each parte in caminho.Split(".")
         if atual = invalid then return invalid
@@ -731,26 +928,26 @@ end function
 
 ' ---------- slideshow / relogio ----------
 sub criarSlideshow(el as object)
-    no = CreateObject("roSGNode", "Poster")
+    no = criarNo("Poster")
     no.id = valor(el.id, "slideshow")
     posicionar(no, el)
     no.width = num(el.w, 1600)
     no.height = num(el.h, 900)
     no.loadDisplayMode = "scaleToFit"
-    m.raiz.AppendChild(no)
+    anexar(m.raiz, no)
     registrar(no, el, false)
     m.slideNo = no
     m.slideImagens = el.imagens
     m.slideIdx = 0
     if m.slideImagens <> invalid and m.slideImagens.Count() > 0 then
         no.uri = resolverUri(m.slideImagens[0])
-        timer = CreateObject("roSGNode", "Timer")
+        timer = criarNo("Timer")
         timer.duration = num(el.intervalo, 5)
         timer.repeat = true
         timer.observeField("fire", "proximoSlide")
         timer.control = "start"
         m.timers.Push(timer)
-        m.raiz.AppendChild(timer)
+        anexar(m.raiz, timer)
     end if
 end sub
 
@@ -761,24 +958,24 @@ sub proximoSlide()
 end sub
 
 sub criarRelogio(el as object)
-    no = CreateObject("roSGNode", "Label")
+    no = criarNo("Label")
     no.id = valor(el.id, "relogio")
     posicionar(no, el)
     no.width = num(el.w, 1200)
     no.height = num(el.h, 120)
     no.font = "font:" + valor(el.fonte, "LargeBoldSystemFont")
     no.color = valor(el.cor, "#FFFFFF")
-    m.raiz.AppendChild(no)
+    anexar(m.raiz, no)
     registrar(no, el, false)
     m.relogioNo = no
     atualizarRelogio()
-    timer = CreateObject("roSGNode", "Timer")
+    timer = criarNo("Timer")
     timer.duration = 1
     timer.repeat = true
     timer.observeField("fire", "atualizarRelogio")
     timer.control = "start"
     m.timers.Push(timer)
-    m.raiz.AppendChild(timer)
+    anexar(m.raiz, timer)
 end sub
 
 sub atualizarRelogio()
@@ -800,33 +997,33 @@ sub criarJogoVelha(el as object)
     m.velha = ["", "", "", "", "", "", "", "", ""]
     m.velhaVez = "X"
     m.velhaFim = false
-    status = CreateObject("roSGNode", "Label")
+    status = criarNo("Label")
     status.id = "velhaStatus"
     status.translation = [num(el.x, 660), num(el.y, 120)]
     status.width = 700
     status.font = "font:MediumBoldSystemFont"
     status.text = textoInterno("vezDo").Replace("{jogador}", "X")
-    m.raiz.AppendChild(status)
+    anexar(m.raiz, status)
     m.velhaStatus = status
     for i = 0 to 8
         coluna = i mod 3
         linha = Int(i / 3)
-        botao = CreateObject("roSGNode", "Button")
+        botao = criarNo("Button")
         botao.id = "velha" + Str(i).Trim()
         botao.translation = [num(el.x, 660) + coluna * 210, num(el.y, 120) + 90 + linha * 160]
         botao.minWidth = 190
         botao.text = "."
         botao.observeField("buttonSelected", "velhaJogada")
-        m.raiz.AppendChild(botao)
+        anexar(m.raiz, botao)
         m.focaveis.Push(botao)
     end for
-    reiniciar = CreateObject("roSGNode", "Button")
+    reiniciar = criarNo("Button")
     reiniciar.id = "velhaReiniciar"
     reiniciar.translation = [num(el.x, 660), num(el.y, 120) + 600]
     reiniciar.minWidth = 400
     reiniciar.text = textoInterno("reiniciar")
     reiniciar.observeField("buttonSelected", "velhaReiniciar")
-    m.raiz.AppendChild(reiniciar)
+    anexar(m.raiz, reiniciar)
     m.focaveis.Push(reiniciar)
 end sub
 
@@ -877,25 +1074,25 @@ sub criarCalculadora(el as object)
     m.calcAnterior = 0.0
     m.calcOperador = ""
     m.calcNovo = true
-    visor = CreateObject("roSGNode", "Label")
+    visor = criarNo("Label")
     visor.id = "calcVisor"
     visor.translation = [num(el.x, 660), num(el.y, 100)]
     visor.width = 700
     visor.font = "font:LargeBoldSystemFont"
     visor.text = "0"
-    m.raiz.AppendChild(visor)
+    anexar(m.raiz, visor)
     m.calcVisor = visor
     teclas = ["7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+","C"]
     for i = 0 to teclas.Count() - 1
         coluna = i mod 4
         linha = Int(i / 4)
-        botao = CreateObject("roSGNode", "Button")
+        botao = criarNo("Button")
         botao.id = "calc" + Str(i).Trim()
         botao.translation = [num(el.x, 660) + coluna * 180, num(el.y, 100) + 110 + linha * 110]
         botao.minWidth = 160
         botao.text = teclas[i]
         botao.observeField("buttonSelected", "calcTecla")
-        m.raiz.AppendChild(botao)
+        anexar(m.raiz, botao)
         m.focaveis.Push(botao)
     end for
 end sub
@@ -989,30 +1186,30 @@ end function
 
 ' ---------- input de texto (servidor, usuario, busca) ----------
 sub criarInputText(el as object)
-    rotulo = CreateObject("roSGNode", "Label")
+    rotulo = criarNo("Label")
     rotulo.translation = [num(el.x, 120), num(el.y, 200)]
     rotulo.width = 1400
     rotulo.font = "font:MediumBoldSystemFont"
     rotulo.text = textoOu(el.texto, textoInterno("digiteConfirme"))
-    m.raiz.AppendChild(rotulo)
-    caixa = CreateObject("roSGNode", "TextEditBox")
+    anexar(m.raiz, rotulo)
+    caixa = criarNo("TextEditBox")
     caixa.id = valor(el.id, "inputText")
     caixa.translation = [num(el.x, 120), num(el.y, 200) + 70]
     caixa.width = num(el.w, 900)
     caixa.hintText = textoOu(el.exemplo, "http://192.168.0.10:8096")
     if el.valorInicial <> invalid then caixa.text = resolverTexto(el.valorInicial)
-    m.raiz.AppendChild(caixa)
-    teclado = CreateObject("roSGNode", "MiniKeyboard")
+    anexar(m.raiz, caixa)
+    teclado = criarNo("MiniKeyboard")
     teclado.translation = [num(el.x, 120), num(el.y, 200) + 150]
     teclado.textEditBox = caixa
-    m.raiz.AppendChild(teclado)
-    botao = CreateObject("roSGNode", "Button")
+    anexar(m.raiz, teclado)
+    botao = criarNo("Button")
     botao.id = "inputConfirmar"
     botao.translation = [num(el.x, 120) + 760, num(el.y, 200) + 150]
     botao.minWidth = 360
     botao.text = textoOu(el.botao, textoInterno("continuar"))
     botao.observeField("buttonSelected", "inputConfirmado")
-    m.raiz.AppendChild(botao)
+    anexar(m.raiz, botao)
     m.focaveis.Push(teclado)
     m.focaveis.Push(botao)
     m.inputEl = el
@@ -1053,16 +1250,16 @@ end sub
 
 ' ---------- clima (Open-Meteo, sem chave) ----------
 sub criarClima(el as object)
-    no = CreateObject("roSGNode", "Label")
+    no = criarNo("Label")
     no.id = valor(el.id, "clima")
     posicionar(no, el)
     no.width = 1400
     no.height = 120
     no.font = "font:MediumBoldSystemFont"
     no.text = textoOu(el.cidade, textoInterno("clima")) + ": " + textoInterno("carregando")
-    m.raiz.AppendChild(no)
+    anexar(m.raiz, no)
     registrar(no, el, false)
-    tarefa = CreateObject("roSGNode", "FetchTask")
+    tarefa = criarNo("FetchTask")
     tarefa.url = "https://api.open-meteo.com/v1/forecast?latitude=" + Str(num(el.lat, -23.55)).Trim() + "&longitude=" + Str(num(el.lon, -46.63)).Trim() + "&current_weather=true"
     m.fetchPendente = {tarefa: tarefa, elemento: el, no: no, modo: "weather"}
     tarefa.observeField("resultado", "fetchChegou")
@@ -1071,22 +1268,22 @@ end sub
 
 ' ---------- jogos (recriacoes jogaveis dos legados) ----------
 function retangulo(x as float, y as float, w as float, h as float, cor as string) as object
-    no = CreateObject("roSGNode", "Rectangle")
+    no = criarNo("Rectangle")
     no.translation = [x, y]
     no.width = w
     no.height = h
     no.color = cor
-    m.raiz.AppendChild(no)
+    anexar(m.raiz, no)
     return no
 end function
 
 function rotuloJogo(texto as string, x as float, y as float) as object
-    no = CreateObject("roSGNode", "Label")
+    no = criarNo("Label")
     no.translation = [x, y]
     no.width = 1500
     no.font = "font:MediumBoldSystemFont"
     no.text = texto
-    m.raiz.AppendChild(no)
+    anexar(m.raiz, no)
     return no
 end function
 
@@ -1102,13 +1299,13 @@ sub criarJogo(el as object, tipoJogo as string)
     if tipoJogo = "crossy" then jogoCrossy()
     if tipoJogo = "snake" then jogoSnake()
     if tipoJogo <> "sudoku" then
-        timer = CreateObject("roSGNode", "Timer")
+        timer = criarNo("Timer")
         timer.duration = 0.12
         timer.repeat = true
         timer.observeField("fire", "jogoTick")
         timer.control = "start"
         m.timers.Push(timer)
-        m.raiz.AppendChild(timer)
+        anexar(m.raiz, timer)
     end if
     focoJogo = retangulo(0, 0, 4, 4, "#101028")
     focoJogo.id = "focoJogo"
@@ -1516,7 +1713,7 @@ end sub
 
 sub criarSlideshowUrl(el as object)
     criarSlideshow({id: valor(el.id, "slideshowUrl"), x: num(el.x, 160), y: num(el.y, 90), w: num(el.w, 1600), h: num(el.h, 900), intervalo: num(el.intervalo, 6), imagens: [""]})
-    tarefa = CreateObject("roSGNode", "FetchTask")
+    tarefa = criarNo("FetchTask")
     tarefa.url = resolverTexto(el.url)
     m.fetchPendente = {tarefa: tarefa, elemento: el, modo: "slideshowUrl"}
     tarefa.observeField("resultado", "fetchChegou")
