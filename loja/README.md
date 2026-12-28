@@ -1,6 +1,9 @@
 # Roku Open Store
 Loja open-source de apps/jogos para Roku TV. Um único .zip sideloaded (contorna o limite de 1 app do developer mode): a loja busca o catálogo no servidor (GitHub) e abre os apps via ComponentLibrary.
 
+## Idioma / Language
+A loja abre em inglês por padrão. Botão **Language** no topo (ou tecla Info): English / Português / Español, salvo no registry da TV e aplicado aos subapps.
+
 ## Instalar (1 zip só)
 1. Ative o Developer Mode: Home x3, Up x2, Direita, Esquerda, Direita, Esquerda, Direita. Anote o IP e crie a senha.
 2. No PC (mesma rede), abra http://<IP-da-TV>, login `rokudev` + sua senha.
