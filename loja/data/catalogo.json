@@ -1,16 +1,28 @@
 {
  "apps": [
   {
-   "nome": "Tic tac toe",
+   "nome": {
+    "en": "Tic tac toe",
+    "pt": "Jogo da velha",
+    "es": "Tres en raya"
+   },
    "slug": "tic-tac-toe",
    "categoria": "Jogos",
    "desenvolvedor": "AndyShylnikov",
    "creditos": "AndyShylnikov (GitHub) — tictac-roku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "0.1.0",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/tic-tac-toe.jpg",
    "prints": [
     "pkg:/images/apps/tic-tac-toe.jpg"
@@ -28,11 +40,19 @@
    "categoria": "Jogos",
    "desenvolvedor": "Cheemifyde",
    "creditos": "Cheemifyde (GitHub) — RokuSudoku",
-   "descricao": "An app created by students at Santa Teresa Highschool under the Roku App Design Challenge. Our app \"Roku Sudoku\" is an interactive shopping service developed using Roku's specialized language BrightScript, this app intends to combine video streaming and shopping to entice customers to purchase produ",
+   "descricao": {
+    "en": "An app created by students at Santa Teresa Highschool under the Roku App Design Challenge. Our app \"Roku Sudoku\" is an interactive shopping service developed using Roku's specialized language BrightScript, this app intends to combine video streaming and shopping to entice customers to purchase produ",
+    "pt": "Um app criou por estudantes em Santa Teresa Highschool sob o Roku App Projetar Challenge. Nosso app \"Roku Sudoku\" é um interactive shopping service desenvolveu usando Roku's specialized idioma BrightScript, este app intends a combine vídeo streaming e shopping a entice customers a compra produ",
+    "es": "Un app creó por estudiantes en Santa Teresa Highschool bajo el Roku App Diseñar Challenge. Nuestro app \"Roku Sudoku\" es un interactive centro comercial service desarrolló usando Roku's specialized idioma BrightScript, este app intends a combine video streaming y centro comercial a entice customers a compra produ"
+   },
    "versao": "4.1.33",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/roku-sudoku.jpg",
    "prints": [
     "pkg:/images/shots/roku-sudoku-0.jpg"
@@ -50,11 +70,19 @@
    "categoria": "Jogos",
    "desenvolvedor": "bblietz",
    "creditos": "bblietz (GitHub) — FlappyBat-game-Roku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "2.4.00000",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/flappybat.jpg",
    "prints": [
     "pkg:/images/shots/flappybat-0.jpg",
@@ -73,11 +101,19 @@
    "categoria": "Jogos",
    "desenvolvedor": "bananaoomarang",
    "creditos": "bananaoomarang (GitHub) — bombermin",
-   "descricao": "Unofficial Roku app for browsing Giant Bomb. Advantages over the official app:",
+   "descricao": {
+    "en": "Unofficial Roku app for browsing Giant Bomb. Advantages over the official app:",
+    "pt": "Não oficial Roku app para browsing Giant Bomb. Advantages sobre o oficial app:",
+    "es": "No oficial Roku app para browsing Giant Bomb. Advantages sobre el oficial app:"
+   },
    "versao": "2.2.0",
    "licenca": "SceneGraph Developer Extensions (SGDEX) and associated docum",
    "status": "cuidado",
-   "nota": "Licença SGDEX/Roku no pacote; conferir",
+   "nota": {
+    "en": "License SGDEX/Roku in the package; check",
+    "pt": "Licença SGDEX/Roku no pacote; conferir",
+    "es": "Licencia SGDEX/Roku en el paquete; comprobar"
+   },
    "poster": "pkg:/images/apps/bombermin.jpg",
    "prints": [
     "pkg:/images/shots/bombermin-0.jpg",
@@ -96,7 +132,11 @@
    "categoria": "Jogos",
    "desenvolvedor": "Romans-I-XVI",
    "creditos": "Romans-I-XVI (GitHub) — Roku-Retaliate-Channel-Open-Source",
-   "descricao": "Roku-Retaliate-Channel ======================",
+   "descricao": {
+    "en": "Roku-Retaliate-Channel ======================",
+    "pt": "Roku-Retaliate-Canal ======================",
+    "es": "Roku-Retaliate-Canal ======================"
+   },
    "versao": "1.6.0",
    "licenca": "GPL",
    "status": "usar",
@@ -119,11 +159,19 @@
    "categoria": "Jogos",
    "desenvolvedor": "gargi-ramacharan",
    "creditos": "gargi-ramacharan (GitHub) — SpaceSeek",
-   "descricao": "Created an app using BrightScript and Scenegraph for the Roku Design Challenge. The app, a brain teaser inclusive to kids aged 4-8, features levels where kids explore historical eras and answer questions. Expanded on the app during a summer internship, enhancing the design to be more functional and ",
+   "descricao": {
+    "en": "Created an app using BrightScript and Scenegraph for the Roku Design Challenge. The app, a brain teaser inclusive to kids aged 4-8, features levels where kids explore historical eras and answer questions. Expanded on the app during a summer internship, enhancing the design to be more functional and ",
+    "pt": "Criou um app usando BrightScript e Scenegraph para o Roku Projetar Challenge. O app, um cérebro teaser inclusive a infantil aged 4-8, recursos níveis onde infantil explorar historical eras e resposta perguntas. Expanded na app during um verão internship, enhancing o projetar a ser mais functional e ",
+    "es": "Creó un app usando BrightScript y Scenegraph para el Roku Diseñar Challenge. El app, un cerebro teaser inclusive a infantil aged 4-8, funciones niveles dónde infantil explorar historical eras y respuesta preguntas. Expanded en la app during un verano internship, enhancing el diseñar a ser más functional y "
+   },
    "versao": "1.0.0",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença; jogo educativo infantil",
+   "nota": {
+    "en": "Without license; game educational kids",
+    "pt": "Sem licença; jogo educativo infantil",
+    "es": "Sin licencia; juego educativo infantil"
+   },
    "poster": "pkg:/images/apps/space-seek.jpg",
    "prints": [
     "pkg:/images/shots/space-seek-0.jpg",
@@ -142,11 +190,19 @@
    "categoria": "Jogos",
    "desenvolvedor": "jakekinsella",
    "creditos": "jakekinsella (GitHub) — Roku-Gameboy-Classic-Emulator",
-   "descricao": "A Gameboy Classic emulator that runs on a Roku",
+   "descricao": {
+    "en": "A Gameboy Classic emulator that runs on a Roku",
+    "pt": "Um Gameboy Clássico emulator que executa em um Roku",
+    "es": "Un Gameboy Clásico emulator que ejecuta en un Roku"
+   },
    "versao": "0.1.0",
    "licenca": "MIT",
    "status": "cuidado",
-   "nota": "Emulador; ROMs são do usuário",
+   "nota": {
+    "en": "Emulador; ROMs are of the user",
+    "pt": "Emulador; ROMs são do usuário",
+    "es": "Emulador; ROMs son del usuario"
+   },
    "poster": "pkg:/images/apps/gameboy-emulator.jpg",
    "prints": [
     "pkg:/images/apps/gameboy-emulator.jpg"
@@ -164,11 +220,19 @@
    "categoria": "Jogos",
    "desenvolvedor": "RomanPodymov",
    "creditos": "RomanPodymov (GitHub) — RokuTetris",
-   "descricao": "A Tetris game for Roku",
+   "descricao": {
+    "en": "A Tetris game for Roku",
+    "pt": "Um Tetris jogo para Roku",
+    "es": "Un Tetris juego para Roku"
+   },
    "versao": "1.0.0",
    "licenca": "MIT",
    "status": "cuidado",
-   "nota": "Clone de Tetris (marca de terceiros)",
+   "nota": {
+    "en": "Clone of Tetris (marks third-party)",
+    "pt": "Clone de Tetris (marca de terceiros)",
+    "es": "Clone de Tetris (marca de terceros)"
+   },
    "poster": "pkg:/images/apps/rokutetris.jpg",
    "prints": [
     "pkg:/images/apps/rokutetris.jpg"
@@ -186,11 +250,19 @@
    "categoria": "Jogos",
    "desenvolvedor": "gokulpulikkal",
    "creditos": "gokulpulikkal (GitHub) — GameLauncher",
-   "descricao": "The Game Launcher for Roku is a custom application that integrates multiple RoScreen games into a Scenegraph channel, providing a seamless gaming experience for Roku users. 1. Clone or download the repository to your local machine.",
+   "descricao": {
+    "en": "The Game Launcher for Roku is a custom application that integrates multiple RoScreen games into a Scenegraph channel, providing a seamless gaming experience for Roku users. 1. Clone or download the repository to your local machine.",
+    "pt": "O Jogo Launcher para Roku é um custom aplicação que integrates múltiplo RoScreen jogos em um Scenegraph canal, providing um seamless gaming experiência para Roku usuários. 1. Clone ou download o repositório a seu local máquina.",
+    "es": "El Juego Launcher para Roku es un custom aplicación que integrates múltiple RoScreen juegos en un Scenegraph canal, providing un seamless gaming experiencia para Roku usuarios. 1. Clone o download el repositorio a su local máquina."
+   },
    "versao": "1.0.1",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/screengraph-fusion.jpg",
    "prints": [
     "pkg:/images/shots/screengraph-fusion-0.jpg",
@@ -209,11 +281,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "MediaBrowser",
    "creditos": "MediaBrowser (GitHub) — Emby.Roku",
-   "descricao": "How to Contribute ============",
+   "descricao": {
+    "en": "How to Contribute ============",
+    "pt": "Como a Contribute ============",
+    "es": "Como a Contribute ============"
+   },
    "versao": "2.2.5",
    "licenca": "MIT",
    "status": "usar",
-   "nota": "Cliente Emby",
+   "nota": {
+    "en": "Client Emby",
+    "pt": "Cliente Emby",
+    "es": "Cliente Emby"
+   },
    "poster": "pkg:/images/apps/emby.jpg",
    "prints": [
     "pkg:/images/shots/emby-0.jpg",
@@ -232,11 +312,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "jellyfin-archive",
    "creditos": "jellyfin-archive (GitHub) — jellyfin-roku-original",
-   "descricao": "Jellyfin-Roku is a local client for your roku devices allowing you to connect to a local jellyfin server. Currently Jellyfin-Roku connects you to your server through http.",
+   "descricao": {
+    "en": "Jellyfin-Roku is a local client for your roku devices allowing you to connect to a local jellyfin server. Currently Jellyfin-Roku connects you to your server through http.",
+    "pt": "Jellyfin-Roku é um local cliente para seu roku dispositivos allowing você a conectar a um local jellyfin servidor. Currently Jellyfin-Roku conecta você a seu servidor através http.",
+    "es": "Jellyfin-Roku es un local cliente para su roku dispositivos allowing usted a conectar a un local jellyfin servidor. Currently Jellyfin-Roku conecta usted a su servidor a través de http."
+   },
    "versao": "2.2.5",
    "licenca": "MIT",
    "status": "usar",
-   "nota": "Cliente Jellyfin (arquivo original)",
+   "nota": {
+    "en": "Client Jellyfin (file original)",
+    "pt": "Cliente Jellyfin (arquivo original)",
+    "es": "Cliente Jellyfin (archivo original)"
+   },
    "poster": "pkg:/images/apps/jellyfin.jpg",
    "prints": [
     "pkg:/images/shots/jellyfin-0.jpg",
@@ -255,11 +343,19 @@
    "categoria": "Fotos",
    "desenvolvedor": "immich-lounge",
    "creditos": "immich-lounge (GitHub) — immich-lounge",
-   "descricao": "> Your memories, on the big screen. Immich Lounge brings your immich photo library to Roku.",
+   "descricao": {
+    "en": "> Your memories, on the big screen. Immich Lounge brings your immich photo library to Roku.",
+    "pt": "> Seu memórias, na grande tela. Immich Lounge traz seu immich foto biblioteca a Roku.",
+    "es": "> Su memorias, en la grande pantalla. Immich Lounge trae su immich foto biblioteca a Roku."
+   },
    "versao": "1.0.0008",
    "licenca": "GNU AFFERO GENERAL PUBLIC LICENSE",
    "status": "usar",
-   "nota": "Cliente Immich; AGPL",
+   "nota": {
+    "en": "Client Immich; AGPL",
+    "pt": "Cliente Immich; AGPL",
+    "es": "Cliente Immich; AGPL"
+   },
    "poster": "pkg:/images/apps/immich-lounge.jpg",
    "prints": [
     "pkg:/images/shots/immich-lounge-0.jpg",
@@ -278,11 +374,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "OdyseeTeam",
    "creditos": "OdyseeTeam (GitHub) — odysee-roku",
-   "descricao": "Unofficial Roku app for <a href=\"https://odysee.com\">Odysee</a>. For developers, Please see [INSTALL](INSTALL.md) for comprehensive, easy-to-follow instructions on running this project.",
+   "descricao": {
+    "en": "Unofficial Roku app for <a href=\"https://odysee.com\">Odysee</a>. For developers, Please see [INSTALL](INSTALL.md) for comprehensive, easy-to-follow instructions on running this project.",
+    "pt": "Não oficial Roku app para <um href=\"https://odysee.com\">Odysee</a>. Para desenvolvedores, Por favor see [INSTALL](INSTALL.md) para comprehensive, fácil-a-seguir instructions em running este projeto.",
+    "es": "No oficial Roku app para <un href=\"https://odysee.com\">Odysee</a>. Para desarrolladores, Por favor see [INSTALL](INSTALL.md) para comprehensive, fácil-a-seguir instructions en running este proyecto."
+   },
    "versao": "1.0.0",
    "licenca": "GPL-3.0",
    "status": "usar",
-   "nota": "Cliente não-oficial Odysee",
+   "nota": {
+    "en": "Client not-official Odysee",
+    "pt": "Cliente não-oficial Odysee",
+    "es": "Cliente no-oficial Odysee"
+   },
    "poster": "pkg:/images/apps/odysee-unofficial.jpg",
    "prints": [
     "pkg:/images/shots/odysee-unofficial-0.jpg",
@@ -301,11 +405,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "putdotio",
    "creditos": "putdotio (GitHub) — putio-roku",
-   "descricao": "This directory stores curated Roku screenshots for product review, store submission prep, and design comparison. It is intentionally lighter than a",
+   "descricao": {
+    "en": "This directory stores curated Roku screenshots for product review, store submission prep, and design comparison. It is intentionally lighter than a",
+    "pt": "Este directory lojas curated Roku screenshots para produto avaliação, loja submission prep, e projetar comparison. Isso é intentionally lighter than um",
+    "es": "Este directory tiendas curated Roku screenshots para producto reseña, tienda submission prep, y diseñar comparison. Eso es intentionally lighter than un"
+   },
    "versao": "2.10.00003",
    "licenca": "MIT",
    "status": "usar",
-   "nota": "Cliente put.io",
+   "nota": {
+    "en": "Client put.io",
+    "pt": "Cliente put.io",
+    "es": "Cliente put.io"
+   },
    "poster": "pkg:/images/apps/put-io.jpg",
    "prints": [
     "pkg:/images/shots/put-io-0.jpg",
@@ -324,11 +436,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "bmlzootown",
    "creditos": "bmlzootown (GitHub) — Hydravion",
-   "descricao": "The certified version can be added via access code [TCXTKHH](https://my.roku.com/add/TCXTKHH), or you can sideload the source itself. Having issues? Have feedback? Join the [Discord server](https://discord.gg/4xKDGz5M5B), or open an issue [here](https://github.com/bmlzootown/Hydravion/issues).",
+   "descricao": {
+    "en": "The certified version can be added via access code [TCXTKHH](https://my.roku.com/add/TCXTKHH), or you can sideload the source itself. Having issues? Have feedback? Join the [Discord server](https://discord.gg/4xKDGz5M5B), or open an issue [here](https://github.com/bmlzootown/Hydravion/issues).",
+    "pt": "O certified versão pode ser adicionou via acesso código [TCXTKHH](https://my.roku.com/add/TCXTKHH), ou você pode sideload o fonte itself. Having issues? Têm feedback? Join o [Discord servidor](https://discord.gg/4xKDGz5M5B), ou aberto um issue [aqui](https://github.com/bmlzootown/Hydravion/issues).",
+    "es": "El certified versión puede ser añadió vía acceso código [TCXTKHH](https://my.roku.com/add/TCXTKHH), o usted puede sideload el fuente itself. Having issues? Tienen feedback? Join el [Discord servidor](https://discord.gg/4xKDGz5M5B), o abierto un issue [aquí](https://github.com/bmlzootown/Hydravion/issues)."
+   },
    "versao": "2.2.4",
    "licenca": "MIT",
    "status": "usar",
-   "nota": "Cliente Floatplane",
+   "nota": {
+    "en": "Client Floatplane",
+    "pt": "Cliente Floatplane",
+    "es": "Cliente Floatplane"
+   },
    "poster": "pkg:/images/apps/hydravion.jpg",
    "prints": [
     "pkg:/images/shots/hydravion-0.jpg",
@@ -347,11 +467,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "worldreboot",
    "creditos": "worldreboot (GitHub) — twitch-reloaded-roku",
-   "descricao": "An Improvable™ Twitch app for Roku. Still buggy, so feel free to suggest improvements (and code and features). Unfortunately, the code is very disorganized and messy because the original developers knew nothing about Roku development when they started on this. Also, the original devs have not been v",
+   "descricao": {
+    "en": "An Improvable™ Twitch app for Roku. Still buggy, so feel free to suggest improvements (and code and features). Unfortunately, the code is very disorganized and messy because the original developers knew nothing about Roku development when they started on this. Also, the original devs have not been v",
+    "pt": "Um Improvable™ Twitch app para Roku. Ainda buggy, assim sentir livre a suggest melhorias (e código e recursos). Infelizmente, o código é muito disorganized e messy because o original desenvolvedores soube nothing sobre Roku development quando eles começou em este. Também, o original devs têm não sido v",
+    "es": "Un Improvable™ Twitch app para Roku. Todavía buggy, así sentir libre a suggest mejoras (y código y funciones). Desafortunadamente, el código es muy disorganized y messy because el original desarrolladores supo nothing sobre Roku development cuándo ellos empezó en este. También, el original devs tienen no sido v"
+   },
    "versao": "0.9.00000",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Cliente Twitch não-oficial, sem licença",
+   "nota": {
+    "en": "Client Twitch not-official, without license",
+    "pt": "Cliente Twitch não-oficial, sem licença",
+    "es": "Cliente Twitch no-oficial, sin licencia"
+   },
    "poster": "pkg:/images/apps/twoku.jpg",
    "prints": [
     "pkg:/images/shots/twoku-0.jpg",
@@ -370,11 +498,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "FrozenIronSoftware",
    "creditos": "FrozenIronSoftware (GitHub) — Twitched",
-   "descricao": "Twitch app for the Roku media player The repo root can be zipped and installed onto a Roku with the developer",
+   "descricao": {
+    "en": "Twitch app for the Roku media player The repo root can be zipped and installed onto a Roku with the developer",
+    "pt": "Twitch app para o Roku mídia jogador O repo root pode ser zipped e instalou onto um Roku com o desenvolvedor",
+    "es": "Twitch app para el Roku medios jugador El repo root puede ser zipped y instaló onto un Roku con el desarrollador"
+   },
    "versao": "1.7.3017",
    "licenca": "\"Twitched\" Copyright (C) 2017 Rolando Islas, 2018 Frozen Iro",
    "status": "cuidado",
-   "nota": "Cliente Twitch, licença própria no pacote",
+   "nota": {
+    "en": "Client Twitch, license own in the package",
+    "pt": "Cliente Twitch, licença própria no pacote",
+    "es": "Cliente Twitch, licencia propia en el paquete"
+   },
    "poster": "pkg:/images/apps/twitched.jpg",
    "prints": [
     "pkg:/images/shots/twitched-0.jpg",
@@ -393,11 +529,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "agathanon",
    "creditos": "agathanon (GitHub) — fishtank-roku",
-   "descricao": "_Roku channel for watching Fishtank.live on your TV like a motherfucking boss._ This app collects **anonymous** usage data to help measure adoption and",
+   "descricao": {
+    "en": "_Roku channel for watching Fishtank.live on your TV like a motherfucking boss._ This app collects **anonymous** usage data to help measure adoption and",
+    "pt": "_Roku canal para assistir Fishtank.live em seu TV curtir um motherfucking boss._ Este app coleta **anonymous** usage dado a ajuda measure adoption e",
+    "es": "_Roku canal para ver Fishtank.live en su TV gustar un motherfucking boss._ Este app recoge **anonymous** usage dato a ayuda measure adoption y"
+   },
    "versao": "__VERSION_MAJOR__.__VERSION_MINOR__.__VERSION_BUILD__",
    "licenca": "Copyright (c) 2026 agathanonymous/agathanon/agatha. This sof",
    "status": "cuidado",
-   "nota": "Cliente Fishtank.live não-oficial",
+   "nota": {
+    "en": "Client Fishtank.live not-official",
+    "pt": "Cliente Fishtank.live não-oficial",
+    "es": "Cliente Fishtank.live no-oficial"
+   },
    "poster": "pkg:/images/apps/fishtank-live.jpg",
    "prints": [
     "pkg:/images/shots/fishtank-live-0.jpg",
@@ -416,11 +560,19 @@
    "categoria": "Música",
    "desenvolvedor": "maihde",
    "creditos": "maihde (GitHub) — roku_subsonic",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.10.141269",
    "licenca": "GPL-3.0",
    "status": "usar",
-   "nota": "Cliente Subsonic",
+   "nota": {
+    "en": "Client Subsonic",
+    "pt": "Cliente Subsonic",
+    "es": "Cliente Subsonic"
+   },
    "poster": "pkg:/images/apps/subsonic.jpg",
    "prints": [
     "pkg:/images/shots/subsonic-0.jpg",
@@ -439,11 +591,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "detain",
    "creditos": "detain (GitHub) — phlix-roku-client",
-   "descricao": "A native Roku application for the Phlix Media Server platform. Stream your media library with full playback control, seamless authentication, and progress synchronization. Press the following button sequence on your Roku remote:",
+   "descricao": {
+    "en": "A native Roku application for the Phlix Media Server platform. Stream your media library with full playback control, seamless authentication, and progress synchronization. Press the following button sequence on your Roku remote:",
+    "pt": "Um native Roku aplicação para o Phlix Mídia Servidor plataforma. Stream seu mídia biblioteca com cheio playback controle, seamless authentication, e progress synchronization. Pressionar o seguindo botão sequência em seu Roku controle:",
+    "es": "Un native Roku aplicación para el Phlix Medios Servidor plataforma. Stream su medios biblioteca con lleno playback control, seamless authentication, y progress synchronization. Presionar el siguiendo botón secuencia en su Roku control:"
+   },
    "versao": "1.0.1",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/phlix.jpg",
    "prints": [
     "pkg:/images/shots/phlix-0.jpg",
@@ -462,11 +622,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "ear9mrn",
    "creditos": "ear9mrn (GitHub) — MythRokuPlayer",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.1.00001",
    "licenca": "MythRoku 2010 Peter Nevill",
    "status": "cuidado",
-   "nota": "Cliente MythTV, licença antiga no pacote",
+   "nota": {
+    "en": "Client MythTV, license old in the package",
+    "pt": "Cliente MythTV, licença antiga no pacote",
+    "es": "Cliente MythTV, licencia antigua en el paquete"
+   },
    "poster": "pkg:/images/apps/mythtv.jpg",
    "prints": [
     "pkg:/images/shots/mythtv-0.jpg",
@@ -489,7 +657,11 @@
    "versao": "",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "HDHomeRun, sem licença",
+   "nota": {
+    "en": "HDHomeRun, without license",
+    "pt": "HDHomeRun, sem licença",
+    "es": "HDHomeRun, sin licencia"
+   },
    "poster": "pkg:/images/apps/hdhomerun-streaming-tv.jpg",
    "prints": [
     "pkg:/images/shots/hdhomerun-streaming-tv-0.jpg",
@@ -526,16 +698,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/localtv.rokuapp.json"
   },
   {
-   "nome": "Home Movie Library",
+   "nome": {
+    "en": "Home Movie Library",
+    "pt": "Biblioteca de Filmes Caseiros",
+    "es": "Biblioteca de Películas Caseras"
+   },
    "slug": "home-movie-library",
    "categoria": "Streaming",
    "desenvolvedor": "anilsarma",
    "creditos": "anilsarma (GitHub) — roku",
-   "descricao": "From the original ROKU videoplayer The videoplayer example demonstrates a hierarchical,",
+   "descricao": {
+    "en": "From the original ROKU videoplayer The videoplayer example demonstrates a hierarchical,",
+    "pt": "De o original ROKU videoplayer O videoplayer exemplo demonstrates um hierarchical,",
+    "es": "De el original ROKU videoplayer El videoplayer ejemplo demonstrates un hierarchical,"
+   },
    "versao": "1.0.00001",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Home Movie Library, sem licença",
+   "nota": {
+    "en": "Home Movie Library, without license",
+    "pt": "Home Movie Library, sem licença",
+    "es": "Biblioteca de películas caseras, sin licencia"
+   },
    "poster": "pkg:/images/apps/home-movie-library.jpg",
    "prints": [
     "pkg:/images/shots/home-movie-library-0.jpg",
@@ -554,11 +738,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "PlumMediaCenter",
    "creditos": "PlumMediaCenter (GitHub) — Roku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.0",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/plummediacenter2.jpg",
    "prints": [
     "pkg:/images/shots/plummediacenter2-0.jpg",
@@ -577,11 +769,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "sutherlandpb",
    "creditos": "sutherlandpb (GitHub) — RokuPlayer",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.00001",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/peter-s-player.jpg",
    "prints": [
     "pkg:/images/shots/peter-s-player-0.jpg",
@@ -595,12 +795,20 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/peter-s-player.rokuapp.json"
   },
   {
-   "nome": "Simple Roku Media Player",
+   "nome": {
+    "en": "Simple Roku Media Player",
+    "pt": "Player de Mídia Simples para Roku",
+    "es": "Reproductor Multimedia Simple para Roku"
+   },
    "slug": "simple-roku-media-player",
    "categoria": "Streaming",
    "desenvolvedor": "mnsrulz",
    "creditos": "mnsrulz (GitHub) — rokuMediaPlayer",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "2.2.4",
    "licenca": "MIT",
    "status": "usar",
@@ -623,7 +831,11 @@
    "categoria": "Streaming",
    "desenvolvedor": "riban-bw",
    "creditos": "riban-bw (GitHub) — ribanRokuMediaPlayer",
-   "descricao": "A media player app for the Roku which uses a simple web server to manage media assets This project provides a html media asset manager and a client application for the roku (and NowTV box) to access the media.",
+   "descricao": {
+    "en": "A media player app for the Roku which uses a simple web server to manage media assets This project provides a html media asset manager and a client application for the roku (and NowTV box) to access the media.",
+    "pt": "Um mídia jogador app para o Roku which usa um simples web servidor a manage mídia assets Este projeto fornece um html mídia asset manager e um cliente aplicação para o roku (e NowTV box) a acesso o mídia.",
+    "es": "Un medios jugador app para el Roku which usa un simple web servidor a manage medios assets Este proyecto suministra un html medios asset manager y un cliente aplicación para el roku (y NowTV box) a acceso el medios."
+   },
    "versao": "1.0.439",
    "licenca": "GPL",
    "status": "usar",
@@ -646,7 +858,11 @@
    "categoria": "Streaming",
    "desenvolvedor": "bcl",
    "creditos": "bcl (GitHub) — HMS",
-   "descricao": "Home Media Server by Brian C. Lane <bcl@brianlane.com>",
+   "descricao": {
+    "en": "Home Media Server by Brian C. Lane <bcl@brianlane.com>",
+    "pt": "Home Media Server por Brian C. Lane <bcl@brianlane.com>",
+    "es": "Home Media Server por Brian C. Lane <bcl@brianlane.com>"
+   },
    "versao": "4.0.00001",
    "licenca": "GNU LIBRARY GENERAL PUBLIC LICENSE",
    "status": "usar",
@@ -669,11 +885,19 @@
    "categoria": "Streaming",
    "desenvolvedor": "waaadim",
    "creditos": "waaadim (GitHub) — roku-internet-archive",
-   "descricao": "Run: npm install",
+   "descricao": {
+    "en": "Run: npm install",
+    "pt": "Executar: npm instalar",
+    "es": "Ejecutar: npm instalar"
+   },
    "versao": "1.0.00001",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Cliente Internet Archive, sem licença",
+   "nota": {
+    "en": "Client Internet Archive, without license",
+    "pt": "Cliente Internet Archive, sem licença",
+    "es": "Cliente Internet Archive, sin licencia"
+   },
    "poster": "pkg:/images/apps/internet-archive.jpg",
    "prints": [
     "pkg:/images/shots/internet-archive-0.jpg",
@@ -692,11 +916,19 @@
    "categoria": "Utilidades",
    "desenvolvedor": "MedievalApple",
    "creditos": "MedievalApple (GitHub) — Media-Assistant",
-   "descricao": "Media Assistant is a Roku channel that allows you to stream/play media from a URL on your Roku device through Http Post Requests called Deeplinks. 1. Enable Developer mode on your Roku by following the **Activating developer mode** section of the [Roku developer documentation](https://developer.roku",
+   "descricao": {
+    "en": "Media Assistant is a Roku channel that allows you to stream/play media from a URL on your Roku device through Http Post Requests called Deeplinks. 1. Enable Developer mode on your Roku by following the **Activating developer mode** section of the [Roku developer documentation](https://developer.roku",
+    "pt": "Media Assistant é um Roku canal que permite você a stream/tocar mídia de um URL em seu Roku dispositivo através Http Post Requests chamou Deeplinks. 1. Enable Desenvolvedor modo em seu Roku por seguindo o **Activating desenvolvedor modo** section do [Roku desenvolvedor documentation](https://developer.roku",
+    "es": "Media Assistant es un Roku canal que permite usted a stream/reproducir medios de un URL en su Roku dispositivo a través de Http Post Requests llamó Deeplinks. 1. Enable Desarrollador modo en su Roku por siguiendo el **Activating desarrollador modo** section del [Roku desarrollador documentation](https://developer.roku"
+   },
    "versao": "1.2.1",
    "licenca": "Apache-2.0",
    "status": "usar",
-   "nota": "Toca mídia via deeplink HTTP",
+   "nota": {
+    "en": "Plays media via deeplink HTTP",
+    "pt": "Toca mídia via deeplink HTTP",
+    "es": "Reproduce medios vía deeplink HTTP"
+   },
    "poster": "pkg:/images/apps/media-assistant.jpg",
    "prints": [
     "pkg:/images/shots/media-assistant-0.jpg",
@@ -715,7 +947,11 @@
    "categoria": "Utilidades",
    "desenvolvedor": "lvcabral",
    "creditos": "lvcabral (GitHub) — ha-roku-cast-app",
-   "descricao": "Roku app to allow Home Assistant integration video stream cameras and other media to Roku devices. In order to side load an application on Roku you need to follow a few steps:",
+   "descricao": {
+    "en": "Roku app to allow Home Assistant integration video stream cameras and other media to Roku devices. In order to side load an application on Roku you need to follow a few steps:",
+    "pt": "Roku app a permitir Home Assistant integration vídeo stream câmeras e outro mídia a Roku dispositivos. Em ordem a side carregar um aplicação em Roku você precisar a seguir um few passos:",
+    "es": "Roku app a permitir Home Assistant integration video stream cámaras y otro medios a Roku dispositivos. En orden a side cargar un aplicación en Roku usted necesitar a seguir un few pasos:"
+   },
    "versao": "1.0.0",
    "licenca": "MIT",
    "status": "usar",
@@ -738,11 +974,19 @@
    "categoria": "Utilidades",
    "desenvolvedor": "alexfayers",
    "creditos": "alexfayers (GitHub) — HomeAssistantRokuDashboard",
-   "descricao": "Roku's display API sucks, so this works instead of a nice lovelace dashboard. p.s. i used the [brightscript language extension](https://marketplace.visualstudio.com/items?itemName=RokuCommunity.brightscript) for vscode to develop this, and it saved me a lot of time.",
+   "descricao": {
+    "en": "Roku's display API sucks, so this works instead of a nice lovelace dashboard. p.s. i used the [brightscript language extension](https://marketplace.visualstudio.com/items?itemName=RokuCommunity.brightscript) for vscode to develop this, and it saved me a lot of time.",
+    "pt": "Roku's exibir API sucks, assim este funciona instead de um nice lovelace dashboard. p.s. eu usou o [brightscript idioma extension](https://marketplace.visualstudio.com/items?itemName=RokuCommunity.brightscript) para vscode a desenvolver este, e isso salvou me um lot de tempo.",
+    "es": "Roku's mostrar API sucks, así este funciona instead de un nice lovelace dashboard. p.s. yo usó el [brightscript idioma extension](https://marketplace.visualstudio.com/items?itemName=RokuCommunity.brightscript) para vscode a desarrollar este, y eso guardó me un lot de tiempo."
+   },
    "versao": "1.1.00001",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Dashboard Home Assistant, sem licença",
+   "nota": {
+    "en": "Dashboard Home Assistant, without license",
+    "pt": "Dashboard Home Assistant, sem licença",
+    "es": "Dashboard Home Assistant, sin licencia"
+   },
    "poster": "pkg:/images/apps/home-assistant-status.jpg",
    "prints": [
     "pkg:/images/shots/home-assistant-status-0.jpg",
@@ -761,11 +1005,19 @@
    "categoria": "TV",
    "desenvolvedor": "yoaquim",
    "creditos": "yoaquim (GitHub) — toskr",
-   "descricao": "A sideloadable Roku dev channel that aggregates publicly available live TV and radio streams from around the world. Toskr is a Roku app that lets you browse and watch free, publicly available live TV streams and listen to radio stations. It pulls channel data from [famelack-data](https://github.com/",
+   "descricao": {
+    "en": "A sideloadable Roku dev channel that aggregates publicly available live TV and radio streams from around the world. Toskr is a Roku app that lets you browse and watch free, publicly available live TV streams and listen to radio stations. It pulls channel data from [famelack-data](https://github.com/",
+    "pt": "Um sideloadable Roku dev canal que aggregates publicly disponível ao vivo TV e rádio streams de around o mundo. Toskr é um Roku app que lets você navegar e ver livre, publicly disponível ao vivo TV streams e listen a rádio estações. Isso pulls canal dado de [famelack-dado](https://github.com/",
+    "es": "Un sideloadable Roku dev canal que aggregates publicly disponible en vivo TV y radio streams de around el mundo. Toskr es un Roku app que lets usted navegar y ver libre, publicly disponible en vivo TV streams y listen a radio estaciones. Eso pulls canal dato de [famelack-dato](https://github.com/"
+   },
    "versao": "0.1.12",
    "licenca": "MIT",
    "status": "usar",
-   "nota": "TV/rádio pública mundial (famelack-data)",
+   "nota": {
+    "en": "TV/radio public mundial (famelack-date)",
+    "pt": "TV/rádio pública mundial (famelack-data)",
+    "es": "TV/radio pública mundial (famelack-fecha)"
+   },
    "poster": "pkg:/images/apps/toskr.jpg",
    "prints": [
     "pkg:/images/shots/toskr-0.jpg",
@@ -779,16 +1031,28 @@
    "codigo_url": ""
   },
   {
-   "nome": "IPTV Player",
+   "nome": {
+    "en": "IPTV Player",
+    "pt": "Player IPTV",
+    "es": "Reproductor IPTV"
+   },
    "slug": "iptv-player",
    "categoria": "IPTV",
    "desenvolvedor": "MURYLLOZ",
    "creditos": "MURYLLOZ (GitHub) — Roku-IPTV-Player",
-   "descricao": "The Simplest Application for Roku you can use to watch IPTV. Please, feel free to fork and PR. Now it's just a draft.",
+   "descricao": {
+    "en": "The Simplest Application for Roku you can use to watch IPTV. Please, feel free to fork and PR. Now it's just a draft.",
+    "pt": "O Simplest Aplicação para Roku você pode usar a ver IPTV. Por favor, sentir livre a fork e PR. Agora é apenas um rascunho.",
+    "es": "El Simplest Aplicación para Roku usted puede usar a ver IPTV. Por favor, sentir libre a fork y PR. Ahora es solo un borrador."
+   },
    "versao": "1.0.1",
    "licenca": "Creative Commons Legal Code",
    "status": "usar",
-   "nota": "Player IPTV, Creative Commons",
+   "nota": {
+    "en": "Player IPTV, Creative Commons",
+    "pt": "Jogador IPTV, Creative Commons",
+    "es": "Jugador IPTV, Creative Commons"
+   },
    "poster": "pkg:/images/apps/iptv-player.jpg",
    "prints": [
     "pkg:/images/shots/iptv-player-0.jpg"
@@ -801,16 +1065,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/iptv-player.rokuapp.json"
   },
   {
-   "nome": "m3u Player",
+   "nome": {
+    "en": "m3u Player",
+    "pt": "Player m3u",
+    "es": "Reproductor m3u"
+   },
    "slug": "m3u-player",
    "categoria": "IPTV",
    "desenvolvedor": "sudo97",
    "creditos": "sudo97 (GitHub) — Roku-IPTV",
-   "descricao": "The Simplest Application for Roku you can use to watch IPTV Please, feel free to fork and PR. Now it's just a draft",
+   "descricao": {
+    "en": "The Simplest Application for Roku you can use to watch IPTV Please, feel free to fork and PR. Now it's just a draft",
+    "pt": "O Simplest Aplicação para Roku você pode usar a ver IPTV Por favor, sentir livre a fork e PR. Agora é apenas um rascunho",
+    "es": "El Simplest Aplicación para Roku usted puede usar a ver IPTV Por favor, sentir libre a fork y PR. Ahora es solo un borrador"
+   },
    "versao": "1.0.1",
    "licenca": "BSD",
    "status": "usar",
-   "nota": "m3u Player, BSD",
+   "nota": {
+    "en": "m3u Player, BSD",
+    "pt": "m3u Jogador, BSD",
+    "es": "m3u Jugador, BSD"
+   },
    "poster": "pkg:/images/apps/m3u-player.jpg",
    "prints": [
     "pkg:/images/shots/m3u-player-0.jpg",
@@ -824,16 +1100,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/m3u-player.rokuapp.json"
   },
   {
-   "nome": "m3u Player",
+   "nome": {
+    "en": "m3u Player",
+    "pt": "Player m3u",
+    "es": "Reproductor m3u"
+   },
    "slug": "m3u-player-2",
    "categoria": "IPTV",
    "desenvolvedor": "gukandrew",
    "creditos": "gukandrew (GitHub) — roku-uiptv",
-   "descricao": "The modified version of Simplest Application for Roku you can use to watch IPTV. Supports Ukrainian interface language and Ukrainian TV channels.",
+   "descricao": {
+    "en": "The modified version of Simplest Application for Roku you can use to watch IPTV. Supports Ukrainian interface language and Ukrainian TV channels.",
+    "pt": "O modificado versão de Simplest Aplicação para Roku você pode usar a ver IPTV. Suporta Ucraniano interface idioma e Ucraniano TV canais.",
+    "es": "El modificado versión de Simplest Aplicación para Roku usted puede usar a ver IPTV. Soporta Ucraniano interfaz idioma y Ucraniano TV canales."
+   },
    "versao": "1.0.1",
    "licenca": "BSD",
    "status": "usar",
-   "nota": "m3u Player, BSD",
+   "nota": {
+    "en": "m3u Player, BSD",
+    "pt": "m3u Jogador, BSD",
+    "es": "m3u Jugador, BSD"
+   },
    "poster": "pkg:/images/apps/m3u-player-2.jpg",
    "prints": [
     "pkg:/images/shots/m3u-player-2-0.jpg",
@@ -852,11 +1140,19 @@
    "categoria": "IPTV",
    "desenvolvedor": "olumalia",
    "creditos": "olumalia (GitHub) — SimpleIPTVRoku",
-   "descricao": "A Basic Roku channel for watching IPTV on the Roku This was forked from sudo97",
+   "descricao": {
+    "en": "A Basic Roku channel for watching IPTV on the Roku This was forked from sudo97",
+    "pt": "Um Básico Roku canal para assistir IPTV na Roku Este foi forked de sudo97",
+    "es": "Un Básico Roku canal para ver IPTV en la Roku Este fue forked de sudo97"
+   },
    "versao": "1.0.1",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "FreeView Player, sem licença",
+   "nota": {
+    "en": "FreeView Player, without license",
+    "pt": "FreeView Player, sem licença",
+    "es": "FreeView Jugador, sin licencia"
+   },
    "poster": "pkg:/images/apps/freeview-player.jpg",
    "prints": [
     "pkg:/images/shots/freeview-player-0.jpg",
@@ -875,7 +1171,11 @@
    "categoria": "IPTV",
    "desenvolvedor": "Communist-Engineer",
    "creditos": "Communist-Engineer (GitHub) — Dartts-IPTV",
-   "descricao": "This application is a **player only**. You must supply your own M3U/M3U8 playlists and XMLTV EPG data. Ensure you have the legal rights to access and view any streams you configure. The developers assume no responsibility for how you use this software. ✅ **M3U/M3U8 Playlist Support** - Load IPTV pla",
+   "descricao": {
+    "en": "This application is a **player only**. You must supply your own M3U/M3U8 playlists and XMLTV EPG data. Ensure you have the legal rights to access and view any streams you configure. The developers assume no responsibility for how you use this software. ✅ **M3U/M3U8 Playlist Support** - Load IPTV pla",
+    "pt": "Este aplicação é um **jogador só**. Você deve fornecer seu próprio M3U/M3U8 playlists e XMLTV EPG dado. Garantir você têm o legal direitos a acesso e visualização qualquer streams você configurar. O desenvolvedores assumir sem responsabilidade para como você usar este software. ✅ **M3U/M3U8 Playlist Suportar** - Carregar IPTV pla",
+    "es": "Este aplicación es un **jugador solo**. Usted debe suministrar su propio M3U/M3U8 playlists y XMLTV EPG dato. Garantizar usted tienen el legal derechos a acceso y visualización cualquier streams usted configurar. El desarrolladores asumir en el responsabilidad para como usted usar este software. ✅ **M3U/M3U8 Playlist Soportar** - Cargar IPTV pla"
+   },
    "versao": "1.0.1",
    "licenca": "MIT",
    "status": "usar",
@@ -898,7 +1198,11 @@
    "categoria": "IPTV",
    "desenvolvedor": "metatech-programmer",
    "creditos": "metatech-programmer (GitHub) — iptv_roku_app",
-   "descricao": "Una aplicación completa de IPTV con gestión de múltiples listas M3U, favoritos globales, búsqueda avanzada y reproducción optimizada. roku/",
+   "descricao": {
+    "en": "A app complete of IPTV with management of multiple lists M3U, favorites global, search advanced and playback optimized. roku/",
+    "pt": "Uma aplicativo completa de IPTV com gestão de múltiplos listas M3U, favoritos globais, busca avançada e reprodução otimizada. roku/",
+    "es": "Una aplicación completa de IPTV con gestión de múltiples listas M3U, favoritos globales, búsqueda avanzada y reproducción optimizada. roku/"
+   },
    "versao": "1.2.1",
    "licenca": "MIT",
    "status": "usar",
@@ -944,11 +1248,19 @@
    "categoria": "IPTV",
    "desenvolvedor": "GilbertSilvaa",
    "creditos": "GilbertSilvaa (GitHub) — Roku-EPG-Simple",
-   "descricao": "This project aims to develop a robust and intuitive Electronic Program Guide (EPG) for the Roku platform. By utilizing the TimeGrid functionality, we provide a sophisticated solution for efficient viewing and navigation through TV schedules. This project is open source and welcomes contributions fro",
+   "descricao": {
+    "en": "This project aims to develop a robust and intuitive Electronic Program Guide (EPG) for the Roku platform. By utilizing the TimeGrid functionality, we provide a sophisticated solution for efficient viewing and navigation through TV schedules. This project is open source and welcomes contributions fro",
+    "pt": "Este projeto mira a desenvolver um robusto e intuitivo Eletrônico Guia de programação (EPG) para o Roku plataforma. Por utilizando o TimeGrid functionality, nós fornecer um sofisticado solução para eficiente viewing e navegação através TV agendas. Este projeto é open source e welcomes contributions fro",
+    "es": "Este proyecto apunta a desarrollar un robusto y intuitivo Electrónico Guía de programación (EPG) para el Roku plataforma. Por utilizando el TimeGrid functionality, nosotros suministrar un sofisticado solución para eficiente viewing y navegación a través de TV agendas. Este proyecto es open source y welcomes contributions fro"
+   },
    "versao": "1.0.00001",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Guia EPG, sem licença",
+   "nota": {
+    "en": "Guide EPG, without license",
+    "pt": "Guia EPG, sem licença",
+    "es": "Guía EPG, sin licencia"
+   },
    "poster": "pkg:/images/apps/roku-epg-simple.jpg",
    "prints": [
     "pkg:/images/shots/roku-epg-simple-0.jpg",
@@ -967,11 +1279,19 @@
    "categoria": "IPTV",
    "desenvolvedor": "Tavotv",
    "creditos": "Tavotv (GitHub) — Universal-M3U-Player-for-Roku",
-   "descricao": "📺 [TAVOTV] Un reproductor de listas IPTV (M3U) potente y ligero, diseñado específicamente para dispositivos Roku utilizando **BrightScript** y **SceneGraph**.",
+   "descricao": {
+    "en": "📺 [TAVOTV] A player of lists IPTV (M3U) powerful and lightweight, designed specifically for devices Roku utilizing **BrightScript** and **SceneGraph**.",
+    "pt": "📺 [TAVOTV] Um reprodutor de listas IPTV (M3U) potente e leve, desenhado especificamente para dispositivos Roku utilizando **BrightScript** e **SceneGraph**.",
+    "es": "📺 [TAVOTV] Un reproductor de listas IPTV (M3U) potente y ligero, diseñado específicamente para dispositivos Roku utilizando **BrightScript** y **SceneGraph**."
+   },
    "versao": "1.1.1",
    "licenca": "Copyright (c) 2026 Tavotv",
    "status": "cuidado",
-   "nota": "TAVO TV, copyright no pacote",
+   "nota": {
+    "en": "TAVO TV, copyright in the package",
+    "pt": "TAVO TV, copyright no pacote",
+    "es": "TAVO TV, copyright en el paquete"
+   },
    "poster": "pkg:/images/apps/tavo-tv.jpg",
    "prints": [
     "pkg:/images/shots/tavo-tv-0.jpg",
@@ -985,16 +1305,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/tavo-tv.rokuapp.json"
   },
   {
-   "nome": "PhotoView for Google Photos",
+   "nome": {
+    "en": "PhotoView for Google Photos",
+    "pt": "PhotoView para Google Fotos",
+    "es": "PhotoView para Google Fotos"
+   },
    "slug": "photoview-for-google-photos",
    "categoria": "Fotos",
    "desenvolvedor": "chtaylo2",
    "creditos": "chtaylo2 (GitHub) — Roku-GooglePhotos",
-   "descricao": "In early 2018, this channel went through a complete rewrite to intigrate ScreenGraph features required by Roku. The old UI features were being decommished at the end of 2018. If you enjoy this Roku channel, please remember to rate! Ratings provide a virtual word of mouth and promote more code develo",
+   "descricao": {
+    "en": "In early 2018, this channel went through a complete rewrite to intigrate ScreenGraph features required by Roku. The old UI features were being decommished at the end of 2018. If you enjoy this Roku channel, please remember to rate! Ratings provide a virtual word of mouth and promote more code develo",
+    "pt": "Em inicial 2018, este canal went através um completo rewrite a intigrate ScreenGraph recursos exigiu por Roku. O antigo UI recursos foram sendo decommished em o fim de 2018. Se você enjoy este Roku canal, por favor remember a avaliar! Ratings fornecer um virtual palavra de boca e promote mais código develo",
+    "es": "En inicial 2018, este canal went a través de un completo rewrite a intigrate ScreenGraph funciones exigió por Roku. El antiguo UI funciones fueron siendo decommished en el final de 2018. Si usted enjoy este Roku canal, por favor remember a evaluar! Ratings suministrar un virtual palabra de boca y promote más código develo"
+   },
    "versao": "5.620.20210301",
    "licenca": "MIT",
    "status": "usar",
-   "nota": "PhotoView for Google Photos",
+   "nota": {
+    "en": "PhotoView for Google Photos",
+    "pt": "PhotoView para Google Fotos",
+    "es": "PhotoView para Google Fotos"
+   },
    "poster": "pkg:/images/apps/photoview-for-google-photos.jpg",
    "prints": [
     "pkg:/images/shots/photoview-for-google-photos-0.jpg",
@@ -1013,11 +1345,19 @@
    "categoria": "Fotos",
    "desenvolvedor": "piis3",
    "creditos": "piis3 (GitHub) — smorku",
-   "descricao": "Smorku is a Roku application for browsing and viewing [SmugMug](https://www.smugmug.com) photo albums. It requires a Roku device with [development mode](https://developer.roku.com/docs/developer-program/getting-started/developer-setup.md) enabled and a SmugMug API key. This is not available in the R",
+   "descricao": {
+    "en": "Smorku is a Roku application for browsing and viewing [SmugMug](https://www.smugmug.com) photo albums. It requires a Roku device with [development mode](https://developer.roku.com/docs/developer-program/getting-started/developer-setup.md) enabled and a SmugMug API key. This is not available in the R",
+    "pt": "Smorku é um Roku aplicação para browsing e viewing [SmugMug](https://www.smugmug.com) foto álbuns. Isso exige um Roku dispositivo com [development modo](https://developer.roku.com/docs/developer-program/getting-started/developer-setup.md) enabled e um SmugMug Chave de api. Este não é disponível no R",
+    "es": "Smorku es un Roku aplicación para browsing y viewing [SmugMug](https://www.smugmug.com) foto álbumes. Eso exige un Roku dispositivo con [development modo](https://developer.roku.com/docs/developer-program/getting-started/developer-setup.md) enabled y un SmugMug Clave de API. Este no es disponible en el R"
+   },
    "versao": "1.0.00004",
    "licenca": "MIT",
    "status": "usar",
-   "nota": "SmugMug (precisa API key)",
+   "nota": {
+    "en": "SmugMug (needs API key)",
+    "pt": "SmugMug (precisa API key)",
+    "es": "SmugMug (necesita Clave de API)"
+   },
    "poster": "pkg:/images/apps/smorku.jpg",
    "prints": [
     "pkg:/images/shots/smorku-0.jpg",
@@ -1031,12 +1371,20 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/smorku.rokuapp.json"
   },
   {
-   "nome": "Unsplash Screensaver",
+   "nome": {
+    "en": "Unsplash Screensaver",
+    "pt": "Protetor de Tela Unsplash",
+    "es": "Protector de Pantalla Unsplash"
+   },
    "slug": "unsplash-screensaver",
    "categoria": "Screensaver",
    "desenvolvedor": "GabLeRoux",
    "creditos": "GabLeRoux (GitHub) — roku-unsplash-screensaver",
-   "descricao": "Ad-Free Open Source Roku Screensaver showing random images from Unsplash. 1. To enter dev mode, using your Roku remote, enter the following button sequence:",
+   "descricao": {
+    "en": "Ad-Free Open Source Roku Screensaver showing random images from Unsplash. 1. To enter dev mode, using your Roku remote, enter the following button sequence:",
+    "pt": "Ad-Livre Open Source Roku Protetor de tela showing aleatório imagens de Unsplash. 1. A entrar dev modo, usando seu Roku controle, entrar o seguindo botão sequência:",
+    "es": "Ad-Libre Open Source Roku Protector de pantalla showing aleatorio imágenes de Unsplash. 1. A entrar dev modo, usando su Roku control, entrar el siguiendo botón secuencia:"
+   },
    "versao": "1.0.0",
    "licenca": "MIT",
    "status": "usar",
@@ -1054,16 +1402,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/unsplash-screensaver.rokuapp.json"
   },
   {
-   "nome": "Ambient Mode for Roku",
+   "nome": {
+    "en": "Ambient Mode for Roku",
+    "pt": "Modo Ambiente para Roku",
+    "es": "Modo Ambiente para Roku"
+   },
    "slug": "ambientmode",
    "categoria": "Screensaver",
    "desenvolvedor": "nstevens1040",
    "creditos": "nstevens1040 (GitHub) — AmbientMode",
-   "descricao": "Just like Chromecast Ambient Mode, but for Roku. This is source code for a Roku app written in SceneGraph and BrightScript that cycles through (as of now) 55 pictures, displays the current date, time, and outdoor temperature in the lower right corner. To display current weather conditions, an API ca",
+   "descricao": {
+    "en": "Just like Chromecast Ambient Mode, but for Roku. This is source code for a Roku app written in SceneGraph and BrightScript that cycles through (as of now) 55 pictures, displays the current date, time, and outdoor temperature in the lower right corner. To display current weather conditions, an API ca",
+    "pt": "Apenas curtir Chromecast Modo ambiente, mas para Roku. Este é fonte código para um Roku app written em SceneGraph e BrightScript que cycles através (como de agora) 55 imagens, exibe o atual data, tempo, e outdoor temperatura no lower direita corner. A exibir atual clima conditions, um API ca",
+    "es": "Solo gustar Chromecast Modo ambiente, pero para Roku. Este es fuente código para un Roku app written en SceneGraph y BrightScript que cycles a través de (como de ahora) 55 imágenes, muestra el actual fecha, tiempo, y outdoor temperatura en el lower derecha corner. A mostrar actual clima conditions, un API ca"
+   },
    "versao": "",
    "licenca": "This is free and unencumbered software released into the pub",
    "status": "usar",
-   "nota": "Ambient Mode estilo Chromecast, Unlicense",
+   "nota": {
+    "en": "Ambient Mode estilo Chromecast, Unlicense",
+    "pt": "Modo ambiente estilo Chromecast, Unlicense",
+    "es": "Modo ambiente estilo Chromecast, Unlicense"
+   },
    "poster": "pkg:/images/apps/ambientmode.jpg",
    "prints": [
     "pkg:/images/shots/ambientmode-0.jpg",
@@ -1077,16 +1437,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/ambientmode.rokuapp.json"
   },
   {
-   "nome": "Roku Slideshow App",
+   "nome": {
+    "en": "Roku Slideshow App",
+    "pt": "App de Slideshow do Roku",
+    "es": "App de Slideshow de Roku"
+   },
    "slug": "roku-slideshow-app",
    "categoria": "Fotos",
    "desenvolvedor": "evanrafuse",
    "creditos": "evanrafuse (GitHub) — RokuSlideshowApp",
-   "descricao": "This app was built as a learning exercise for me. It demonstrates tasks, observers, animations, the event loop, and some front end UI stuff too. Originally it was an idea for my Lobby TV at my side job at Dal, to show announcements, reminders and resources for students. This version is slightly diff",
+   "descricao": {
+    "en": "This app was built as a learning exercise for me. It demonstrates tasks, observers, animations, the event loop, and some front end UI stuff too. Originally it was an idea for my Lobby TV at my side job at Dal, to show announcements, reminders and resources for students. This version is slightly diff",
+    "pt": "Este app foi construiu como um learning exercício para me. Isso demonstrates tarefas, observers, animações, o evento loop, e uns front fim UI stuff também. Originally isso foi um ideia para meu Lobby TV em meu side emprego em Dal, a mostrar announcements, lembretes e resources para estudantes. Este versão é slightly diff",
+    "es": "Este app fue construyó como un learning ejercicio para me. Eso demonstrates tareas, observers, animaciones, el evento loop, y unos front final UI stuff también. Originally eso fue un idea para mi Lobby TV en mi side empleo en Dal, a mostrar announcements, recordatorios y resources para estudiantes. Este versión es slightly diff"
+   },
    "versao": "1",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/roku-slideshow-app.jpg",
    "prints": [
     "pkg:/images/shots/roku-slideshow-app-0.jpg",
@@ -1100,16 +1472,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/roku-slideshow-app.rokuapp.json"
   },
   {
-   "nome": "Family Photo Slideshow",
+   "nome": {
+    "en": "Family Photo Slideshow",
+    "pt": "Slideshow de Fotos da Família",
+    "es": "Slideshow de Fotos Familiares"
+   },
    "slug": "family-photo-slideshow",
    "categoria": "Fotos",
    "desenvolvedor": "Thasgolas",
    "creditos": "Thasgolas (GitHub) — roku-photo-slideshow",
-   "descricao": "A Roku SceneGraph channel that displays photos from a remote source as a fullscreen slideshow. Experimental Roku photo slideshow application exploring AI-assisted software development and SceneGraph/BrightScript.",
+   "descricao": {
+    "en": "A Roku SceneGraph channel that displays photos from a remote source as a fullscreen slideshow. Experimental Roku photo slideshow application exploring AI-assisted software development and SceneGraph/BrightScript.",
+    "pt": "Um Roku SceneGraph canal que exibe fotos de um controle fonte como um tela cheia slideshow. Experimental Roku foto slideshow aplicação explorando AI-assisted software development e SceneGraph/BrightScript.",
+    "es": "Un Roku SceneGraph canal que muestra fotos de un control fuente como un pantalla completa slideshow. Experimental Roku foto slideshow aplicación explorando AI-assisted software development y SceneGraph/BrightScript."
+   },
    "versao": "1.0.2",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/family-photo-slideshow.jpg",
    "prints": [
     "pkg:/images/shots/family-photo-slideshow-0.jpg",
@@ -1128,7 +1512,11 @@
    "categoria": "Fotos",
    "desenvolvedor": "driazati",
    "creditos": "driazati (GitHub) — photoprism-roku-slideshow",
-   "descricao": "This is a Roku channel that displays a slideshow of every photo available from a particular PhotoPrism instance. There are only 2 screens, the slideshow and options screen. To go to the options screen, press '*' on your remote. On the first launch you will need to do this to add your PhotoPrism info",
+   "descricao": {
+    "en": "This is a Roku channel that displays a slideshow of every photo available from a particular PhotoPrism instance. There are only 2 screens, the slideshow and options screen. To go to the options screen, press '*' on your remote. On the first launch you will need to do this to add your PhotoPrism info",
+    "pt": "Este é um Roku canal que exibe um slideshow de every foto disponível de um particular PhotoPrism instance. There são só 2 telas, o slideshow e opções tela. A vão ao opções tela, pressionar '*' em seu controle. Na primeiro lançamento você testamento precisar a fazer este a adicionar seu PhotoPrism info",
+    "es": "Este es un Roku canal que muestra un slideshow de every foto disponible de un particular PhotoPrism instance. There son solo 2 pantallas, el slideshow y opciones pantalla. A van al opciones pantalla, presionar '*' en su control. En la primero lanzamiento usted testamento necesitar a del este a añadir su PhotoPrism info"
+   },
    "versao": "1.1.1",
    "licenca": "MIT",
    "status": "usar",
@@ -1151,7 +1539,11 @@
    "categoria": "Música",
    "desenvolvedor": "umitic",
    "creditos": "umitic (GitHub) — Roku-Custom-Audio-Player",
-   "descricao": "Example of Roku Custom Audio Player with progress bar, repeat option etc... Before deploying Application to Roku Device, please add \"MP3\" folder via Eclipse \"BrightScript Deployment Wizard\".",
+   "descricao": {
+    "en": "Example of Roku Custom Audio Player with progress bar, repeat option etc... Before deploying Application to Roku Device, please add \"MP3\" folder via Eclipse \"BrightScript Deployment Wizard\".",
+    "pt": "Exemplo de Roku Custom Áudio Jogador com progress bar, repeat opção etc... Antes deploying Aplicação a Roku Dispositivo, por favor adicionar \"MP3\" pasta via Eclipse \"BrightScript Deployment Mago\".",
+    "es": "Ejemplo de Roku Custom Audio Jugador con progress bar, repeat opción etc... Antes deploying Aplicación a Roku Dispositivo, por favor añadir \"MP3\" carpeta vía Eclipse \"BrightScript Deployment Mago\"."
+   },
    "versao": "1.0.0",
    "licenca": "MIT",
    "status": "usar",
@@ -1174,11 +1566,19 @@
    "categoria": "Música",
    "desenvolvedor": "nprapps",
    "creditos": "nprapps (GitHub) — roku-tinydesk",
-   "descricao": "Copyright 2013 NPR.  All rights reserved.  No part of these materials may be reproduced, modified, stored in a retrieval system, or retransmitted, in any form or by any means, electronic, mechanical or otherwise, without prior written permission from NPR. (Want to use this code? Send an email to npr",
+   "descricao": {
+    "en": "Copyright 2013 NPR.  All rights reserved.  No part of these materials may be reproduced, modified, stored in a retrieval system, or retransmitted, in any form or by any means, electronic, mechanical or otherwise, without prior written permission from NPR. (Want to use this code? Send an email to npr",
+    "pt": "Copyright 2013 NPR.  Todo direitos reserved.  Sem parte de estes materials maio ser reproduced, modificado, guardou em um retrieval sistema, ou retransmitted, em qualquer forma ou por qualquer means, eletrônico, mechanical ou otherwise, sem prior written permission de NPR. (Querer a usar este código? Enviar um e-mail a npr",
+    "es": "Copyright 2013 NPR.  Todo derechos reserved.  En el parte de estos materials mayo ser reproduced, modificado, guardó en un retrieval sistema, o retransmitted, en cualquier forma o por cualquier means, electrónico, mechanical o otherwise, sin prior written permission de NPR. (Querer a usar este código? Enviar un correo a npr"
+   },
    "versao": "1",
    "licenca": "See README.md.",
    "status": "cuidado",
-   "nota": "Tiny Desk (NPR), conferir direitos",
+   "nota": {
+    "en": "Tiny Desk (NPR), check rights",
+    "pt": "Tiny Desk (NPR), conferir direitos",
+    "es": "Tiny Desk (NPR), comprobar derechos"
+   },
    "poster": "pkg:/images/apps/tiny-desk-concerts.jpg",
    "prints": [
     "pkg:/images/shots/tiny-desk-concerts-0.jpg",
@@ -1197,7 +1597,11 @@
    "categoria": "Podcast",
    "desenvolvedor": "ubuntupodcast",
    "creditos": "ubuntupodcast (GitHub) — roku-channel",
-   "descricao": "A Roku channel for the [Ubuntu Podcast](http://ubuntupodcast.org). A lively and upbeat podcast made by members of the Ubuntu UK LoCo that includes news, discussion and interviews from the Ubuntu and Open Source communities.",
+   "descricao": {
+    "en": "A Roku channel for the [Ubuntu Podcast](http://ubuntupodcast.org). A lively and upbeat podcast made by members of the Ubuntu UK LoCo that includes news, discussion and interviews from the Ubuntu and Open Source communities.",
+    "pt": "Um Roku canal para o [Ubuntu Podcast](http://ubuntupodcast.org). Um animado e upbeat podcast feito por membros do Ubuntu UK LoCo que inclui notícia, discussão e entrevistas de o Ubuntu e Open Source comunidades.",
+    "es": "Un Roku canal para el [Ubuntu Podcast](http://ubuntupodcast.org). Un animado y upbeat podcast hecho por miembros del Ubuntu UK LoCo que incluye noticia, discusión y entrevistas de el Ubuntu y Open Source comunidades."
+   },
    "versao": "1.1.0",
    "licenca": "Copyright (c) 2016, Roku Developers",
    "status": "cuidado",
@@ -1220,7 +1624,11 @@
    "categoria": "Podcast",
    "desenvolvedor": "badvoltage",
    "creditos": "badvoltage (GitHub) — roku-app",
-   "descricao": "A Roku channel for [Bad Voltage](http://www.badvoltage.org). Every two weeks Bad Voltage delivers an amusing take on technology, Open Source, politics, music, and anything else we think is interesting, as well as interviews and reviews. The show is presented by Jono Bacon, Jeremy Garcia, Stuart Lang",
+   "descricao": {
+    "en": "A Roku channel for [Bad Voltage](http://www.badvoltage.org). Every two weeks Bad Voltage delivers an amusing take on technology, Open Source, politics, music, and anything else we think is interesting, as well as interviews and reviews. The show is presented by Jono Bacon, Jeremy Garcia, Stuart Lang",
+    "pt": "Um Roku canal para [Bad Voltage](http://www.badvoltage.org). Every dois semanas Bad Voltage entrega um divertido levar em tecnologia, Open Source, política, música, e qualquer coisa outro nós pensar é interessante, como bem como entrevistas e avaliações. O mostrar é apresentou por Jono Bacon, Jeremy Garcia, Stuart Lang",
+    "es": "Un Roku canal para [Bad Voltage](http://www.badvoltage.org). Every dos semanas Bad Voltage entrega un divertido llevar en tecnología, Open Source, política, música, y cualquier cosa otro nosotros pensar es interesante, como bien como entrevistas y reseñas. El mostrar es presentó por Jono Bacon, Jeremy Garcia, Stuart Lang"
+   },
    "versao": "1.0.7",
    "licenca": "Copyright (c) 2016, Roku Developers",
    "status": "cuidado",
@@ -1243,7 +1651,11 @@
    "categoria": "Podcast",
    "desenvolvedor": "cbojar",
    "creditos": "cbojar (GitHub) — jb-roku",
-   "descricao": "Just imagine sitting back on your couch, turning on your flat-screen, and watching Chris and Matt discuss the battle lines being drawn between the Wayland and Mir camps (maybe even in a monkey suit) in crisp 720p HD. That dream is now a reality, thanks to Roku and the [Jupiter Broadcasting][jb] Roku",
+   "descricao": {
+    "en": "Just imagine sitting back on your couch, turning on your flat-screen, and watching Chris and Matt discuss the battle lines being drawn between the Wayland and Mir camps (maybe even in a monkey suit) in crisp 720p HD. That dream is now a reality, thanks to Roku and the [Jupiter Broadcasting][jb] Roku",
+    "pt": "Apenas imaginar sentado de volta em seu couch, turning em seu flat-tela, e assistir Chris e Matt discutir o batalha linhas sendo atraído entre o Wayland e Mir camps (talvez até em um macaco terno) em crisp 720p HD. Que sonho é agora um realidade, obrigado a Roku e o [Jupiter Broadcasting][jb] Roku",
+    "es": "Solo imaginar sentado de vuelta en su couch, turning en su flat-pantalla, y ver Chris y Matt discutir el batalla líneas siendo atraído entre el Wayland y Mir camps (quizás incluso en un mono traje) en crisp 720p HD. Que sueño es ahora un realidad, gracias a Roku y el [Jupiter Broadcasting][jb] Roku"
+   },
    "versao": "1.5.140121",
    "licenca": "Copyright (c) 2012 Roku, CBojar",
    "status": "cuidado",
@@ -1266,7 +1678,11 @@
    "categoria": "Notícias",
    "desenvolvedor": "henningSaul",
    "creditos": "henningSaul (GitHub) — tagesschau-on-roku",
-   "descricao": "================================== Also, my code is very likely oudated/obsolete and I have not tested it for a number of years.",
+   "descricao": {
+    "en": "================================== Also, my code is very likely oudated/obsolete and I have not tested it for a number of years.",
+    "pt": "================================== Também, meu código é muito likely oudated/obsolete e Eu têm não testado isso para um número de anos.",
+    "es": "================================== También, mi código es muy likely oudated/obsolete y Yo tienen no probado eso para un número de años."
+   },
    "versao": "1.7.0",
    "licenca": "Apache-2.0",
    "status": "usar",
@@ -1289,11 +1705,19 @@
    "categoria": "TV",
    "desenvolvedor": "thorbenprimke",
    "creditos": "thorbenprimke (GitHub) — ZDFMediathekRoku",
-   "descricao": "Why? I often find myself watching ZDF Mediathek. Mostly for the crime shows. Before buying a Roku, I",
+   "descricao": {
+    "en": "Why? I often find myself watching ZDF Mediathek. Mostly for the crime shows. Before buying a Roku, I",
+    "pt": "Por que? Eu frequentemente encontrar myself assistir ZDF Mediathek. Mostly para o crime mostra. Antes buying um Roku, Eu",
+    "es": "Por qué? Yo frecuentemente encontrar myself ver ZDF Mediathek. Mostly para el crime muestra. Antes buying un Roku, Yo"
+   },
    "versao": "1.2.0",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "ZDF Mediathek, sem licença",
+   "nota": {
+    "en": "ZDF Mediathek, without license",
+    "pt": "ZDF Mediathek, sem licença",
+    "es": "ZDF Mediathek, sin licencia"
+   },
    "poster": "pkg:/images/apps/zdf-mediathek.jpg",
    "prints": [
     "pkg:/images/shots/zdf-mediathek-0.jpg",
@@ -1312,11 +1736,19 @@
    "categoria": "TV",
    "desenvolvedor": "Axel-Erfurt",
    "creditos": "Axel-Erfurt (GitHub) — ARD-Livestreams-for-Roku-Express",
-   "descricao": "Since the official ARD app keeps causing problems with the live streams, I created this. To activate developer mode on your Roku device, follow these steps:",
+   "descricao": {
+    "en": "Since the official ARD app keeps causing problems with the live streams, I created this. To activate developer mode on your Roku device, follow these steps:",
+    "pt": "Desde o oficial ARD app mantém causing problemas com o ao vivo streams, Eu criou este. A ativar desenvolvedor modo em seu Roku dispositivo, seguir estes passos:",
+    "es": "Desde el oficial ARD app mantiene causing problemas con el en vivo streams, Yo creó este. A activar desarrollador modo en su Roku dispositivo, seguir estos pasos:"
+   },
    "versao": "1.0.0",
    "licenca": "Developer Tools License Agreement: https://docs.roku.com/doc",
    "status": "cuidado",
-   "nota": "ARD Livestreams",
+   "nota": {
+    "en": "ARD Livestreams",
+    "pt": "ARD Ao vivo",
+    "es": "ARD Transmisiones en vivo"
+   },
    "poster": "pkg:/images/apps/livestreams.jpg",
    "prints": [
     "pkg:/images/shots/livestreams-0.jpg",
@@ -1335,11 +1767,19 @@
    "categoria": "TV",
    "desenvolvedor": "roonie",
    "creditos": "roonie (GitHub) — roku-npo-nederland1",
-   "descricao": "This idea behind this app is to get the full range of the NPO streams to work on the roku. To install the app, download it in the roku apps store on your roku device, roku1 >",
+   "descricao": {
+    "en": "This idea behind this app is to get the full range of the NPO streams to work on the roku. To install the app, download it in the roku apps store on your roku device, roku1 >",
+    "pt": "Este ideia behind este app é a get o cheio range do NPO streams a funcionar na roku. A instalar o app, download isso no roku apps loja em seu roku dispositivo, roku1 >",
+    "es": "Este idea behind este app es a get el lleno range del NPO streams a funcionar en la roku. A instalar el app, download eso en el roku apps tienda en su roku dispositivo, roku1 >"
+   },
    "versao": "1.0.00000",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Nederland 1, sem licença",
+   "nota": {
+    "en": "Nederland 1, without license",
+    "pt": "Nederland 1, sem licença",
+    "es": "Nederland 1, sin licencia"
+   },
    "poster": "pkg:/images/apps/nederland-1.jpg",
    "prints": [
     "pkg:/images/shots/nederland-1-0.jpg",
@@ -1358,11 +1798,19 @@
    "categoria": "TV",
    "desenvolvedor": "upggr",
    "creditos": "upggr (GitHub) — GreekTV-Roku",
-   "descricao": "This is a client for ROKU that feeds from greektv.upg.gr based on openrkn",
+   "descricao": {
+    "en": "This is a client for ROKU that feeds from greektv.upg.gr based on openrkn",
+    "pt": "Este é um cliente para ROKU que feeds de greektv.upg.gr based em openrkn",
+    "es": "Este es un cliente para ROKU que feeds de greektv.upg.gr based en openrkn"
+   },
    "versao": "2.2.1.0221",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "GreekTV, sem licença",
+   "nota": {
+    "en": "GreekTV, without license",
+    "pt": "GreekTV, sem licença",
+    "es": "GreekTV, sin licencia"
+   },
    "poster": "pkg:/images/apps/greektv.jpg",
    "prints": [
     "pkg:/images/shots/greektv-0.jpg",
@@ -1376,16 +1824,28 @@
    "codigo_url": ""
   },
   {
-   "nome": "Video Player",
+   "nome": {
+    "en": "Video Player",
+    "pt": "Player de Vídeo",
+    "es": "Reproductor de Video"
+   },
    "slug": "video-player",
    "categoria": "Notícias",
    "desenvolvedor": "guardian",
    "creditos": "guardian (GitHub) — roku",
-   "descricao": "The Guardian on Roku ====================",
+   "descricao": {
+    "en": "The Guardian on Roku ====================",
+    "pt": "O Guardian em Roku ====================",
+    "es": "El Guardian en Roku ===================="
+   },
    "versao": "1.1.1",
    "licenca": "Developer Tools License Agreement: https://docs.roku.com/doc",
    "status": "cuidado",
-   "nota": "The Guardian, sem licença declarada",
+   "nota": {
+    "en": "The Guardian, without license declarada",
+    "pt": "The Guardian, sem licença declarada",
+    "es": "El Guardian, sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/video-player.jpg",
    "prints": [
     "pkg:/images/shots/video-player-0.jpg",
@@ -1404,7 +1864,11 @@
    "categoria": "Notícias",
    "desenvolvedor": "sunlightlabs",
    "creditos": "sunlightlabs (GitHub) — roku-house",
-   "descricao": "Roku app to stream HouseLive.gov to the Roku",
+   "descricao": {
+    "en": "Roku app to stream HouseLive.gov to the Roku",
+    "pt": "Roku app a stream HouseLive.gov ao Roku",
+    "es": "Roku app a stream HouseLive.gov al Roku"
+   },
    "versao": "1.0.00001",
    "licenca": "MIT",
    "status": "usar",
@@ -1427,11 +1891,19 @@
    "categoria": "TV",
    "desenvolvedor": "jordanmueller",
    "creditos": "jordanmueller (GitHub) — roku_channel",
-   "descricao": "Generic Roku Channel =================",
+   "descricao": {
+    "en": "Generic Roku Channel =================",
+    "pt": "Generic Roku Canal =================",
+    "es": "Generic Roku Canal ================="
+   },
    "versao": "",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Harvard TV, sem licença",
+   "nota": {
+    "en": "Harvard TV, without license",
+    "pt": "Harvard TV, sem licença",
+    "es": "Harvard TV, sin licencia"
+   },
    "poster": "pkg:/images/apps/harvard-tv.jpg",
    "prints": [
     "pkg:/images/shots/harvard-tv-0.jpg",
@@ -1450,11 +1922,19 @@
    "categoria": "Rádio",
    "desenvolvedor": "wnyc",
    "creditos": "wnyc (GitHub) — roku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "New York Public Radio, sem licença",
+   "nota": {
+    "en": "New York Public Radio, without license",
+    "pt": "New York Public Radio, sem licença",
+    "es": "New York Público Radio, sin licencia"
+   },
    "poster": "pkg:/images/apps/new-york-public-radio.jpg",
    "prints": [
     "pkg:/images/apps/new-york-public-radio.jpg"
@@ -1467,16 +1947,28 @@
    "codigo_url": ""
   },
   {
-   "nome": "Classic Horror Movies by: ParkerDataLink.com",
+   "nome": {
+    "en": "Classic Horror Movies by: ParkerDataLink.com",
+    "pt": "Filmes Clássicos de Terror por: ParkerDataLink.com",
+    "es": "Películas Clásicas de Terror por: ParkerDataLink.com"
+   },
    "slug": "classic-horror-movies-by-parkerdatalink-com",
    "categoria": "Filmes",
    "desenvolvedor": "parker-pdl",
    "creditos": "parker-pdl (GitHub) — classic-horror-movies-roku",
-   "descricao": "A Roku (SceneGraph / BrightScript) channel streaming 100+ public-domain horror, sci-fi, silent, and creature-feature films from the Internet Archive, with a",
+   "descricao": {
+    "en": "A Roku (SceneGraph / BrightScript) channel streaming 100+ public-domain horror, sci-fi, silent, and creature-feature films from the Internet Archive, with a",
+    "pt": "Um Roku (SceneGraph / BrightScript) canal streaming 100+ domínio-público terror, sci-fi, mudo, e criatura-recurso filmes de o Internet Archive, com um",
+    "es": "Un Roku (SceneGraph / BrightScript) canal streaming 100+ dominio-público terror, sci-fi, mudo, y criatura-función películas de el Internet Archive, con un"
+   },
    "versao": "1.1.00002",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Filmes clássicos de terror; conferir direitos dos filmes",
+   "nota": {
+    "en": "Classic horror movies; check rights of the movies",
+    "pt": "Filmes clássicos de terror; conferir direitos dos filmes",
+    "es": "Películas clásicas de terror; comprobar derechos de los películas"
+   },
    "poster": "pkg:/images/apps/classic-horror-movies-by-parkerdatalink-com.jpg",
    "prints": [
     "pkg:/images/shots/classic-horror-movies-by-parkerdatalink-com-0.jpg",
@@ -1495,11 +1987,19 @@
    "categoria": "TV",
    "desenvolvedor": "BYUI-Web",
    "creditos": "BYUI-Web (GitHub) — BYU-I-Roku-Channel",
-   "descricao": "BYU-I-Roku-Channel ==================",
+   "descricao": {
+    "en": "BYU-I-Roku-Channel ==================",
+    "pt": "BYU-Eu-Roku-Canal ==================",
+    "es": "BYU-Yo-Roku-Canal =================="
+   },
    "versao": "1.0.101105",
    "licenca": "MIT",
    "status": "usar",
-   "nota": "Canal BYU-Idaho",
+   "nota": {
+    "en": "Channel BYU-Idaho",
+    "pt": "Canal BYU-Idaho",
+    "es": "Canal BYU-Idaho"
+   },
    "poster": "pkg:/images/apps/byu-idaho-roku-channel.jpg",
    "prints": [
     "pkg:/images/shots/byu-idaho-roku-channel-0.jpg"
@@ -1517,11 +2017,19 @@
    "categoria": "Utilidades",
    "desenvolvedor": "gokulpulikkal",
    "creditos": "gokulpulikkal (GitHub) — RokuWeatherApp",
-   "descricao": "WeatherNow is a Roku weather app that displays the current weather for a selected city. It was created only for study purposes. The same App you can find in tvOS platform aswell. Feel free to [check it out](https://github.com/gokulpulikkal/WeatherNow-tvOS-). These instructions will get you a copy of",
+   "descricao": {
+    "en": "WeatherNow is a Roku weather app that displays the current weather for a selected city. It was created only for study purposes. The same App you can find in tvOS platform aswell. Feel free to [check it out](https://github.com/gokulpulikkal/WeatherNow-tvOS-). These instructions will get you a copy of",
+    "pt": "WeatherNow é um Roku clima app que exibe o atual clima para um selecionou cidade. Isso foi criou só para study purposes. O mesmo App você pode encontrar em tvOS plataforma aswell. Sentir livre a [conferir isso fora](https://github.com/gokulpulikkal/WeatherNow-tvOS-). Estes instructions testamento get você um copiar de",
+    "es": "WeatherNow es un Roku clima app que muestra el actual clima para un seleccionó ciudad. Eso fue creó solo para study purposes. El mismo App usted puede encontrar en tvOS plataforma aswell. Sentir libre a [comprobar eso fuera](https://github.com/gokulpulikkal/WeatherNow-tvOS-). Estos instructions testamento get usted un copiar de"
+   },
    "versao": "1.0.00001",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "WeatherNow, sem licença",
+   "nota": {
+    "en": "WeatherNow, without license",
+    "pt": "WeatherNow, sem licença",
+    "es": "WeatherNow, sin licencia"
+   },
    "poster": "pkg:/images/apps/weathernow.jpg",
    "prints": [
     "pkg:/images/shots/weathernow-0.jpg",
@@ -1535,16 +2043,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/weathernow.rokuapp.json"
   },
   {
-   "nome": "Weather Maps",
+   "nome": {
+    "en": "Weather Maps",
+    "pt": "Mapas do Clima",
+    "es": "Mapas del Clima"
+   },
    "slug": "weather-maps",
    "categoria": "Utilidades",
    "desenvolvedor": "swisspol",
    "creditos": "swisspol (GitHub) — Roku-Apps",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.0",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Weather Maps, sem licença",
+   "nota": {
+    "en": "Weather Maps, without license",
+    "pt": "Weather Maps, sem licença",
+    "es": "Mapas del clima, sin licencia"
+   },
    "poster": "pkg:/images/apps/weather-maps.jpg",
    "prints": [
     "pkg:/images/shots/weather-maps-0.jpg",
@@ -1558,16 +2078,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/weather-maps.rokuapp.json"
   },
   {
-   "nome": "Roku Calculator",
+   "nome": {
+    "en": "Roku Calculator",
+    "pt": "Calculadora Roku",
+    "es": "Calculadora Roku"
+   },
    "slug": "roku-calculator",
    "categoria": "Utilidades",
    "desenvolvedor": "evanrafuse",
    "creditos": "evanrafuse (GitHub) — rokuCalculator",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.1.1",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Calculadora, sem licença",
+   "nota": {
+    "en": "Calculator, without license",
+    "pt": "Calculadora, sem licença",
+    "es": "Calculadora, sin licencia"
+   },
    "poster": "pkg:/images/apps/roku-calculator.jpg",
    "prints": [
     "pkg:/images/shots/roku-calculator-0.jpg",
@@ -1586,11 +2118,19 @@
    "categoria": "Utilidades",
    "desenvolvedor": "KeithAPetrone",
    "creditos": "KeithAPetrone (GitHub) — RokuCalendar",
-   "descricao": "A dedicated digital wall calendar and photo slideshow app for Roku devices. Designed to be an \"always-on\" display for your home. Before deploying, you must create a configuration file:",
+   "descricao": {
+    "en": "A dedicated digital wall calendar and photo slideshow app for Roku devices. Designed to be an \"always-on\" display for your home. Before deploying, you must create a configuration file:",
+    "pt": "Um dedicado digital parede calendário e foto slideshow app para Roku dispositivos. Desenhado a ser um \"sempre ligado\" exibir para seu início. Antes deploying, você deve criar um configuration arquivo:",
+    "es": "Un dedicado digital pared calendario y foto slideshow app para Roku dispositivos. Diseñado a ser un \"siempre encendido\" mostrar para su inicio. Antes deploying, usted debe crear un configuration archivo:"
+   },
    "versao": "1.0.1",
    "licenca": "Não declarada",
    "status": "cuidado",
-   "nota": "Calendário, sem licença",
+   "nota": {
+    "en": "Calendar, without license",
+    "pt": "Calendário, sem licença",
+    "es": "Calendario, sin licencia"
+   },
    "poster": "pkg:/images/apps/rokucalendar.jpg",
    "prints": [
     "pkg:/images/apps/rokucalendar.jpg"
@@ -1608,11 +2148,19 @@
    "categoria": "Utilidades",
    "desenvolvedor": "tinnickels",
    "creditos": "tinnickels (GitHub) — RokuCal",
-   "descricao": "A system that displays Google Calendar events on a Roku TV with high contrast design for vision accessibility. 1. Install Composer dependencies:",
+   "descricao": {
+    "en": "A system that displays Google Calendar events on a Roku TV with high contrast design for vision accessibility. 1. Install Composer dependencies:",
+    "pt": "Um sistema que exibe Google Calendário eventos em um Roku TV com alto contraste projetar para visão accessibility. 1. Instalar Compositor dependencies:",
+    "es": "Un sistema que muestra Google Calendario eventos en un Roku TV con alto contraste diseñar para visión accessibility. 1. Instalar Compositor dependencies:"
+   },
    "versao": "1.0.1",
    "licenca": "GPL-3.0",
    "status": "usar",
-   "nota": "Calendário GPL",
+   "nota": {
+    "en": "Calendar GPL",
+    "pt": "Calendário GPL",
+    "es": "Calendario GPL"
+   },
    "poster": "pkg:/images/apps/rokucal.jpg",
    "prints": [
     "pkg:/images/apps/rokucal.jpg"
@@ -1630,11 +2178,19 @@
    "categoria": "Utilidades",
    "desenvolvedor": "KasperGam",
    "creditos": "KasperGam (GitHub) — EmojiOnRoku",
-   "descricao": "This project is a port of the Twitter Emoji Project, [Twemoji](https://twemoji.twitter.com/). The aim of this project is to provide Emoji support on Roku using scenegraph and brightscript.",
+   "descricao": {
+    "en": "This project is a port of the Twitter Emoji Project, [Twemoji](https://twemoji.twitter.com/). The aim of this project is to provide Emoji support on Roku using scenegraph and brightscript.",
+    "pt": "Este projeto é um porta do Twitter Emoji Projeto, [Twemoji](https://twemoji.twitter.com/). O mirar de este projeto é a fornecer Emoji suportar em Roku usando scenegraph e brightscript.",
+    "es": "Este proyecto es un puerto del Twitter Emoji Proyecto, [Twemoji](https://twemoji.twitter.com/). El apuntar de este proyecto es a suministrar Emoji soportar en Roku usando scenegraph y brightscript."
+   },
    "versao": "1.0.1",
    "licenca": "Copyright (c) 2020 Kasper Gammeltoft and other contributors",
    "status": "cuidado",
-   "nota": "Sem licença declarada",
+   "nota": {
+    "en": "No license declared",
+    "pt": "Sem licença declarada",
+    "es": "Sin licencia declarada"
+   },
    "poster": "pkg:/images/apps/emojionroku.jpg",
    "prints": [
     "pkg:/images/shots/emojionroku-0.jpg",
@@ -1648,16 +2204,28 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/emojionroku.rokuapp.json"
   },
   {
-   "nome": "POPRISM Web Browser",
+   "nome": {
+    "en": "POPRISM Web Browser",
+    "pt": "Navegador Web POPRISM",
+    "es": "Navegador Web POPRISM"
+   },
    "slug": "poprism-web-browser",
    "categoria": "Utilidades",
    "desenvolvedor": "claudiulodro",
    "creditos": "claudiulodro (GitHub) — poprism-web-browser",
-   "descricao": "The first and only real web browser for Roku devices. Installed on over 250,000 Roku devices! https://channelstore.roku.com/details/72711/poprism-web-browser",
+   "descricao": {
+    "en": "The first and only real web browser for Roku devices. Installed on over 250,000 Roku devices! https://channelstore.roku.com/details/72711/poprism-web-browser",
+    "pt": "O primeiro e só real web navegador para Roku dispositivos. Instalou em sobre 250,000 Roku dispositivos! https://channelstore.roku.com/details/72711/poprism-web-browser",
+    "es": "El primero y solo real web navegador para Roku dispositivos. Instaló en sobre 250,000 Roku dispositivos! https://channelstore.roku.com/details/72711/poprism-web-browser"
+   },
    "versao": "1.0.101105",
    "licenca": "MIT",
    "status": "usar",
-   "nota": "Navegador web POPRISM",
+   "nota": {
+    "en": "Browser web POPRISM",
+    "pt": "Navegador web POPRISM",
+    "es": "Navegador web POPRISM"
+   },
    "poster": "pkg:/images/apps/poprism-web-browser.jpg",
    "prints": [
     "pkg:/images/shots/poprism-web-browser-0.jpg",
@@ -1676,7 +2244,11 @@
    "categoria": "TV",
    "desenvolvedor": "thedavidhoffman",
    "creditos": "thedavidhoffman (GitHub) — abs-tv-roku",
-   "descricao": "This project is open source, and contributions are welcome. If you're interested in improving this app, please consider opening an issue or pull request here rather than creating a separate forked version. Keeping development centered in this repository helps avoid duplicate work, makes improvements",
+   "descricao": {
+    "en": "This project is open source, and contributions are welcome. If you're interested in improving this app, please consider opening an issue or pull request here rather than creating a separate forked version. Keeping development centered in this repository helps avoid duplicate work, makes improvements",
+    "pt": "Este projeto é open source, e contributions são receber bem. Se você é interested em improving este app, por favor consider opening um issue ou pull request aqui rather than creating um separate forked versão. Keeping development centered em este repositório ajuda avoid duplicate funcionar, makes melhorias",
+    "es": "Este proyecto es open source, y contributions son dar la bienvenida. Si usted es interested en improving este app, por favor consider opening un issue o pull request aquí rather than creating un separate forked versión. Keeping development centered en este repositorio ayuda avoid duplicate funcionar, makes mejoras"
+   },
    "versao": "1.1.2",
    "licenca": "GPL-3.0",
    "status": "usar",
@@ -1699,11 +2271,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/samarths82008",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/samarths82008 — Roku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.1",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "IP Naruto / anime de terceiros",
+   "nota": {
+    "en": "IP Naruto / anime third-party",
+    "pt": "IP Naruto / anime de terceiros",
+    "es": "IP Naruto / anime de terceros"
+   },
    "poster": "pkg:/images/apps/carl-s-naruto-app.jpg",
    "prints": [
     "pkg:/images/shots/carl-s-naruto-app-0.jpg",
@@ -1722,11 +2302,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/lvcabral",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/lvcabral — Prince-of-Persia-Roku",
-   "descricao": "Port for Roku by Marcelo Lv Cabral",
+   "descricao": {
+    "en": "Port for Roku by Marcelo Lv Cabral",
+    "pt": "Porta para Roku por Marcelo Lv Cabral",
+    "es": "Puerto para Roku por Marcelo Lv Cabral"
+   },
    "versao": "0.21.4077",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "IP Prince of Persia",
+   "nota": {
+    "en": "IP Prince of Persia",
+    "pt": "IP Príncipe de Persia",
+    "es": "IP Príncipe de Persia"
+   },
    "poster": "pkg:/images/apps/prince-of-persia.jpg",
    "prints": [
     "pkg:/images/shots/prince-of-persia-0.jpg",
@@ -1745,11 +2333,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/lvcabral",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/lvcabral — Moon-Patrol-Roku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "0.4.508",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "IP Moon Patrol",
+   "nota": {
+    "en": "IP Moon Patrol",
+    "pt": "IP Lua Patrulha",
+    "es": "IP Luna Patrulla"
+   },
    "poster": "pkg:/images/apps/moon-patrol.jpg",
    "prints": [
     "pkg:/images/shots/moon-patrol-0.jpg",
@@ -1768,7 +2364,11 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/lvcabral",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/lvcabral — Lode-Runner-Roku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "0.18.707",
    "licenca": "Não declarada",
    "status": "terceiros",
@@ -1791,7 +2391,11 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/h4091",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/h4091 — Donkey-Kong-Roku",
-   "descricao": "Roku remake of the Classic Arcade Game",
+   "descricao": {
+    "en": "Roku remake of the Classic Arcade Game",
+    "pt": "Roku remake do Clássico Arcade Jogo",
+    "es": "Roku remake del Clásico Arcade Juego"
+   },
    "versao": "0.12.765",
    "licenca": "Não declarada",
    "status": "terceiros",
@@ -1814,7 +2418,11 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/danab0103",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/danab0103 — first-roku-app",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.2.00002",
    "licenca": "Não declarada",
    "status": "terceiros",
@@ -1832,12 +2440,20 @@
    "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/pokemonapp.rokuapp.json"
   },
   {
-   "nome": "Pokemon Application",
+   "nome": {
+    "en": "Pokemon Application",
+    "pt": "Aplicativo Pokemon",
+    "es": "Aplicación Pokemon"
+   },
    "slug": "pokemon-application",
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/Agilefreaks",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/Agilefreaks — roku-image-presenter",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.00001",
    "licenca": "Não declarada",
    "status": "terceiros",
@@ -1860,7 +2476,11 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/helterwho",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/helterwho — rokuDex",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "4.2.303",
    "licenca": "Não declarada",
    "status": "terceiros",
@@ -1883,11 +2503,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/gregorysteele",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/gregorysteele — roku-streaming",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.0",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "Clone Netflix / marca de terceiros",
+   "nota": {
+    "en": "Clone Netflix / marks third-party",
+    "pt": "Clone Netflix / marca de terceiros",
+    "es": "Clone Netflix / marca de terceros"
+   },
    "poster": "pkg:/images/apps/netflix-gregorysteele.jpg",
    "prints": [
     "pkg:/images/shots/netflix-gregorysteele-0.jpg",
@@ -1906,11 +2534,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/xoceunder",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/xoceunder — Netflix",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.0",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "Clone Netflix / marca de terceiros",
+   "nota": {
+    "en": "Clone Netflix / marks third-party",
+    "pt": "Clone Netflix / marca de terceiros",
+    "es": "Clone Netflix / marca de terceros"
+   },
    "poster": "pkg:/images/apps/netflix-xoceunder.jpg",
    "prints": [
     "pkg:/images/shots/netflix-xoceunder-0.jpg",
@@ -1929,11 +2565,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/xoceunder",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/xoceunder — IPTVSmartersProRoku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "3.0.00001",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "Marca IPTV Smarters Pro",
+   "nota": {
+    "en": "Marks IPTV Smarters Pro",
+    "pt": "Marca IPTV Smarters Pro",
+    "es": "Marca IPTV Smarters Pro"
+   },
    "poster": "pkg:/images/apps/iptv-smarters-pro-xoceunder.jpg",
    "prints": [
     "pkg:/images/shots/iptv-smarters-pro-xoceunder-0.jpg",
@@ -1952,11 +2596,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/stregea",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/stregea — living_room_devices",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.00001",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "Disney / marca de terceiros",
+   "nota": {
+    "en": "Disney / marks third-party",
+    "pt": "Disney / marca de terceiros",
+    "es": "Disney / marca de terceros"
+   },
    "poster": "pkg:/images/apps/disney-living-room-devices.jpg",
    "prints": [
     "pkg:/images/shots/disney-living-room-devices-0.jpg",
@@ -1975,11 +2627,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/mrgbpjpy",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/mrgbpjpy — roku-scenegraph-mvvm-app",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.00001",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "ESPN / marca de terceiros",
+   "nota": {
+    "en": "ESPN / marks third-party",
+    "pt": "ESPN / marca de terceiros",
+    "es": "ESPN / marca de terceros"
+   },
    "poster": "pkg:/images/apps/espnadvancedprototype.jpg",
    "prints": [
     "pkg:/images/shots/espnadvancedprototype-0.jpg",
@@ -1998,11 +2658,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/shailendramishra-dct",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/shailendramishra-dct — RokuPOC",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.0",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "Marvel / marca de terceiros",
+   "nota": {
+    "en": "Marvel / marks third-party",
+    "pt": "Marvel / marca de terceiros",
+    "es": "Marvel / marca de terceros"
+   },
    "poster": "pkg:/images/apps/marvel-comics-amdocs.jpg",
    "prints": [
     "pkg:/images/shots/marvel-comics-amdocs-0.jpg",
@@ -2021,11 +2689,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/ericbezanson",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/ericbezanson — rokuNFL",
-   "descricao": "A Scene Graph Markup Demo",
+   "descricao": {
+    "en": "A Scene Graph Markup Demo",
+    "pt": "Um Cena Graph Markup Demo",
+    "es": "Un Escena Graph Markup Demo"
+   },
    "versao": "1.1.00001",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "NFL / marca de terceiros",
+   "nota": {
+    "en": "NFL / marks third-party",
+    "pt": "NFL / marca de terceiros",
+    "es": "NFL / marca de terceros"
+   },
    "poster": "pkg:/images/apps/roku-nfl.jpg",
    "prints": [
     "pkg:/images/shots/roku-nfl-0.jpg",
@@ -2044,11 +2720,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/shefben",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/shefben — roku_hydrahd",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.1",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "HydraHD: provável streaming pirata",
+   "nota": {
+    "en": "HydraHD: provável streaming pirate",
+    "pt": "HydraHD: provável streaming pirata",
+    "es": "HydraHD: provável streaming pirata"
+   },
    "poster": "pkg:/images/apps/hydrahd.jpg",
    "prints": [
     "pkg:/images/shots/hydrahd-0.jpg",
@@ -2067,7 +2751,11 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/ljunkie",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/ljunkie — rarflix",
-   "descricao": "The best personal and online content streaming app!",
+   "descricao": {
+    "en": "The best personal and online content streaming app!",
+    "pt": "O best pessoal e online conteúdo streaming app!",
+    "es": "El best personal y online contenido streaming app!"
+   },
    "versao": "3.2.6",
    "licenca": "Não declarada",
    "status": "terceiros",
@@ -2090,11 +2778,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/slheavner",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/slheavner — sams-masters-app",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.7.0",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "Masters.com: autor relatou IP block",
+   "nota": {
+    "en": "Masters.com: author reported IP block",
+    "pt": "Masters.com: autor relatou IP block",
+    "es": "Masters.com: autor relató IP bloquear"
+   },
    "poster": "pkg:/images/apps/masters.jpg",
    "prints": [
     "pkg:/images/shots/masters-0.jpg",
@@ -2113,11 +2809,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/lenninIbarrraGonzalez",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/lenninIbarrraGonzalez — cineclub-roku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.1",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "CineClub: conferir origem dos filmes",
+   "nota": {
+    "en": "CineClub: check origin of the movies",
+    "pt": "CineClub: conferir origem dos filmes",
+    "es": "CineClub: comprobar origen de los películas"
+   },
    "poster": "pkg:/images/apps/cineclub.jpg",
    "prints": [
     "pkg:/images/shots/cineclub-0.jpg",
@@ -2136,11 +2840,19 @@
    "categoria": "Terceiros",
    "desenvolvedor": "/home/hatch/workspace/roku-store/extraido/build/unreal998",
    "creditos": "/home/hatch/workspace/roku-store/extraido/build/unreal998 — Crossy-Road-Game-Roku",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "1.0.0",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "Clone Crossy Road",
+   "nota": {
+    "en": "Clone Crossy Road",
+    "pt": "Clone Crossy Estrada",
+    "es": "Clone Crossy Carretera"
+   },
    "poster": "pkg:/images/apps/crossy-road-roku-lesson-1.jpg",
    "prints": [
     "pkg:/images/shots/crossy-road-roku-lesson-1-0.jpg",
@@ -2159,11 +2871,19 @@
    "categoria": "IPTV",
    "desenvolvedor": "ToSmartUsers",
    "creditos": "ToSmartUsers — IPTVSmartersProRokuApp_3.0.0-ToSmartUsers",
-   "descricao": "Sem descrição.",
+   "descricao": {
+    "en": "No description.",
+    "pt": "Sem descrição.",
+    "es": "Sin descripción."
+   },
    "versao": "3.0.00001",
    "licenca": "Não declarada",
    "status": "terceiros",
-   "nota": "Marca IPTV Smarters Pro; enviado por AZULKIAROD",
+   "nota": {
+    "en": "Marks IPTV Smarters Pro; enviado by AZULKIAROD",
+    "pt": "Marca IPTV Smarters Pro; enviado por AZULKIAROD",
+    "es": "Marca IPTV Smarters Pro; enviado por AZULKIAROD"
+   },
    "poster": "pkg:/images/apps/iptv-smarters-pro-3-0-0.jpg",
    "prints": [
     "pkg:/images/shots/iptv-smarters-pro-3-0-0-0.jpg",

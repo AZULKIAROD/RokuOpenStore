@@ -30,6 +30,9 @@ Melhorias no código da loja (`loja/`) também são bem-vindas por PR: BrightScr
 - **Nunca commite chave de desenvolvedor Roku** (`.key`, senha, etc.) — o `.gitignore` já bloqueia, mas confira antes do push.
 - Autor querendo correção de crédito ou remoção do seu app: abra issue com o template **"Bug, correção ou remoção"** que a gente resolve.
 
+
+- **Idiomas:** a loja é EN/PT/ES (inglês por padrão). Se puder, envie os textos do app nos 3 idiomas no formato `{"en": "...", "pt": "...", "es": "..."}` ou via `idiomas.textos` + `"@chave"` (especificação no README). Só um idioma também serve — declare em `idiomas.suportados` e o resto usa fallback.
+
 ## Issues
 
 Bugs da loja, app que não abre, crédito errado, pedido de remoção: abra uma issue.

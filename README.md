@@ -190,6 +190,39 @@ neste repositório em `apps-codigo/<slug>.rokuapp.json`:
 `titulo`), `alert` (`texto`), `setText` (`id`, `texto`).
 Item de lista/grade com `url` abre o vídeo/áudio direto; com `acao`, executa a ação.
 
+
+### Idiomas (i18n): English / Português / Español
+
+A loja abre em **inglês por padrão**. No botão **Language** no topo (ou tecla
+Info) dá para escolher **English, Português ou Español** — a escolha fica
+salva no registry da TV e vale para a loja inteira e para os subapps.
+
+Num `.rokuapp.json`, declare os idiomas e traduza os textos de um destes jeitos:
+
+```json
+{
+  "idiomas": {"padrao": "en", "suportados": ["en", "pt", "es"],
+              "textos": {"canais": {"en": "Channels", "pt": "Canais", "es": "Canales"}}},
+  "descricao": {"en": "Live TV channels", "pt": "Canais de TV ao vivo", "es": "Canales de TV en vivo"},
+  "telas": [{"id": "home", "elementos": [
+    {"tipo": "button", "texto": "@canais", "acao": {"tipo": "navigate", "tela": "canais"}},
+    {"tipo": "label", "texto": {"en": "Welcome", "pt": "Bem-vindo", "es": "Bienvenido"}}
+  ]}]
+}
+```
+
+- Qualquer campo de texto exibido (`texto`, `titulo`, `descricao`, `botao`,
+  `exemplo`, `modelo`, `nome`...) aceita **string** (vale para todos),
+  **objeto `{"en","pt","es"}`** ou **`"@chave"`** de `idiomas.textos`.
+- Fallback: idioma escolhido → `en` → `pt` → `es`. Nome próprio, título de
+  filme/canal e código podem ficar string única.
+- O interpretador passa o idioma ao app: `{idioma}` e `{lang}` funcionam em
+  textos e URLs (ex.: `https://exemplo.com/feed?lang={idioma}`).
+- No `catalogo.json`, `nome`/`descricao`/`nota` também aceitam objeto
+  `{"en","pt","es"}`; a busca encontra o app em qualquer idioma.
+- Contribuidor: envie o app já com os 3 idiomas se puder; se só tiver um,
+  declare em `idiomas.suportados` — o resto cai no fallback.
+
 ### Converter um app original
 
 ```bash

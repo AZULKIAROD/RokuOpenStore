@@ -4,6 +4,13 @@
 ' verdade em tempo real: CreateObject("roSGNode", ...) para cada elemento.
 ' Limite honesto: isto interpreta o subconjunto declarativo do formato,
 ' nao BrightScript arbitrario (a Roku nao tem eval de codigo baixado).
+'
+' i18n: campo de interface "idioma" ("en" padrao, "pt", "es"), passado
+' pela loja. O app pode declarar "idiomas": {"padrao","suportados",
+' "textos":{"chave":{"en","pt","es"}}} e qualquer campo de texto exibido
+' pode ser string, objeto {"en","pt","es"} ou "@chave" (idiomas.textos).
+' Fallback: idioma escolhido -> en -> pt -> es -> string original.
+' Variaveis {idioma} e {lang} funcionam em textos e URLs (substituir).
 
 sub init()
     m.raiz = m.top.findNode("raiz")
@@ -20,14 +27,26 @@ sub init()
     m.baseTmp = ""
     m.variaveis = {}
     m.jogo = invalid
+    m.idioma = "en"
+    m.textos = textosInternos()
+end sub
+
+sub idiomaMudou()
+    novo = m.top.idioma
+    if novo = "pt" or novo = "es" or novo = "en" then m.idioma = novo
+    ' Se o app ja esta aberto, remonta a tela atual no novo idioma.
+    if m.app <> invalid and m.pilha <> invalid and m.pilha.Count() > 0 then
+        mostrarTela(m.pilha[m.pilha.Count() - 1])
+    end if
 end sub
 
 sub iniciar()
     print "[RokuOpenStore] interpretador: iniciar"
+    if m.top.idioma = "pt" or m.top.idioma = "es" or m.top.idioma = "en" then m.idioma = m.top.idioma
     m.app = m.top.appData
     if m.app = invalid then
         print "[RokuOpenStore] ERRO: appData invalido"
-        m.aviso.text = "Erro: dados do app invalidos. Voltar retorna a loja."
+        m.aviso.text = textoInterno("erroDados")
         return
     end if
     print "[RokuOpenStore] app: " + valor(m.app.slug, "?")
@@ -63,10 +82,16 @@ sub decodificarAssets()
             destino = m.baseTmp + caminho
             criarPastas(destino)
             ba = CreateObject("roByteArray")
-            if ba.FromBase64String(dadosB64) then
-                ba.WriteFile(destino)
+            ' FromBase64String retorna Void (nao Boolean): usar o retorno
+            ' num if gera runtime error &he9 (uninitialized variable).
+            ' Chama como statement e valida pelo tamanho decodificado.
+            ba.FromBase64String(dadosB64)
+            if ba.Count() > 0 then
+                if not ba.WriteFile(destino) then
+                    print "[RokuOpenStore] ERRO gravando asset: " + destino
+                end if
             else
-                print "[RokuOpenStore] ERRO decodificando asset: " + caminho
+                print "[RokuOpenStore] ERRO decodificando asset (0 bytes): " + caminho
             end if
         end if
     end for
@@ -85,17 +110,170 @@ sub criarPastas(destino as string)
     end for
 end sub
 
+' ---------- i18n ----------
+function textosInternos() as object
+    return {
+        en: {
+            erroDados: "Error: invalid app data. Back returns to the store."
+            erroTela: "Error: screen not found in the app file: {tela} (Back returns)"
+            carregando: "Loading..."
+            abrir: "Open"
+            voltarFechaVideo: "Back closes the video and returns to the app."
+            servidorNaoRespondeu: "The app server did not respond: {url}"
+            clima: "Weather"
+            vento: "wind"
+            vezDo: "{jogador}'s turn"
+            venceu: "{jogador} wins!"
+            empate: "Draw!"
+            reiniciar: "Restart"
+            digiteConfirme: "Type and confirm:"
+            continuar: "Continue"
+            controlesJogo: "arrow keys move, OK action, Back exits"
+            pontos: "Score"
+            voltarSai: "Back exits"
+            fimDeJogo: "Game over!"
+            bateu: "Crashed!"
+            bateuCano: "Hit the pipe!"
+            chegouSaida: "Reached the exit!"
+            explodiu: "It blew up on you!"
+            invasores: "Invaders landed!"
+            pegouTodas: "Got them all!"
+            moedas: "Coins"
+            atravessou: "You crossed!"
+            atropelado: "Run over!"
+            bateuParede: "Hit the wall!"
+        }
+        pt: {
+            erroDados: "Erro: dados do app invalidos. Voltar retorna a loja."
+            erroTela: "Erro: tela nao encontrada no arquivo do app: {tela} (Voltar retorna)"
+            carregando: "Carregando..."
+            abrir: "Abrir"
+            voltarFechaVideo: "Voltar fecha o video e retorna ao app."
+            servidorNaoRespondeu: "Servidor do app nao respondeu: {url}"
+            clima: "Clima"
+            vento: "vento"
+            vezDo: "Vez do {jogador}"
+            venceu: "{jogador} venceu!"
+            empate: "Empate!"
+            reiniciar: "Reiniciar"
+            digiteConfirme: "Digite e confirme:"
+            continuar: "Continuar"
+            controlesJogo: "setas movem, OK acao, Voltar sai"
+            pontos: "Pontos"
+            voltarSai: "Voltar sai"
+            fimDeJogo: "Fim de jogo!"
+            bateu: "Bateu!"
+            bateuCano: "Bateu no cano!"
+            chegouSaida: "Chegou na saida!"
+            explodiu: "Explodiu em voce!"
+            invasores: "Invasores pousaram!"
+            pegouTodas: "Pegou todas!"
+            moedas: "Moedas"
+            atravessou: "Atravessou!"
+            atropelado: "Atropelado!"
+            bateuParede: "Bateu na parede!"
+        }
+        es: {
+            erroDados: "Error: datos de la app no válidos. Atrás vuelve a la tienda."
+            erroTela: "Error: pantalla no encontrada en el archivo de la app: {tela} (Atrás vuelve)"
+            carregando: "Cargando..."
+            abrir: "Abrir"
+            voltarFechaVideo: "Atrás cierra el video y vuelve a la app."
+            servidorNaoRespondeu: "El servidor de la app no respondió: {url}"
+            clima: "Clima"
+            vento: "viento"
+            vezDo: "Turno de {jogador}"
+            venceu: "¡{jogador} ganó!"
+            empate: "¡Empate!"
+            reiniciar: "Reiniciar"
+            digiteConfirme: "Escribe y confirma:"
+            continuar: "Continuar"
+            controlesJogo: "flechas mueven, OK acción, Atrás sale"
+            pontos: "Puntos"
+            voltarSai: "Atrás sale"
+            fimDeJogo: "¡Fin del juego!"
+            bateu: "¡Chocaste!"
+            bateuCano: "¡Chocaste con el tubo!"
+            chegouSaida: "¡Llegaste a la salida!"
+            explodiu: "¡Explotó en ti!"
+            invasores: "¡Los invasores aterrizaron!"
+            pegouTodas: "¡Las agarraste todas!"
+            moedas: "Monedas"
+            atravessou: "¡Cruzaste!"
+            atropelado: "¡Atropellado!"
+            bateuParede: "¡Chocaste con la pared!"
+        }
+    }
+end function
+
+function textoInterno(chave as string) as string
+    tabela = m.textos[m.idioma]
+    if tabela <> invalid and tabela[chave] <> invalid then return tabela[chave]
+    if m.textos.en[chave] <> invalid then return m.textos.en[chave]
+    return chave
+end function
+
+function textoSimples(v as dynamic) as string
+    if v = invalid then return ""
+    tipoValor = Type(v)
+    if tipoValor = "String" or tipoValor = "roString" then return v
+    if tipoValor = "Boolean" or tipoValor = "roBoolean" then
+        if v then return "true"
+        return "false"
+    end if
+    if tipoValor = "roAssociativeArray" or tipoValor = "roArray" then return ""
+    return Str(v).Trim()
+end function
+
+' Resolve texto exibido: string, {en,pt,es} ou "@chave" de
+' idiomas.textos. Fallback: escolhido -> en -> pt -> es -> original.
+function resolverTexto(v as dynamic) as string
+    return resolverTextoNivel(v, 0)
+end function
+
+function resolverTextoNivel(v as dynamic, nivel as integer) as string
+    if v = invalid then return ""
+    if Type(v) = "roAssociativeArray" then
+        for each lang in [m.idioma, "en", "pt", "es"]
+            candidato = v[lang]
+            if candidato <> invalid then
+                texto = resolverTextoNivel(candidato, nivel + 1)
+                if texto <> "" then return texto
+            end if
+        end for
+        return ""
+    end if
+    if Type(v) = "roArray" then return ""
+    texto = textoSimples(v)
+    if nivel < 4 and Len(texto) > 1 and Left(texto, 1) = "@" then
+        if m.app <> invalid and m.app.idiomas <> invalid and m.app.idiomas.textos <> invalid then
+            entrada = m.app.idiomas.textos[Mid(texto, 2)]
+            if entrada <> invalid then return resolverTextoNivel(entrada, nivel + 1)
+        end if
+    end if
+    return substituir(texto)
+end function
+
+' resolverTexto com padrao (ja traduzido pelo chamador) se vier vazio.
+function textoOu(v as dynamic, padrao as string) as string
+    resolvido = resolverTexto(v)
+    if resolvido = "" then return padrao
+    return resolvido
+end function
+
 function substituir(texto as string) as string
     resultado = texto
     for each chave in m.variaveis
-        resultado = resultado.Replace("{" + chave + "}", m.variaveis[chave])
+        resultado = resultado.Replace("{" + chave + "}", textoSimples(m.variaveis[chave]))
     end for
+    resultado = resultado.Replace("{idioma}", m.idioma)
+    resultado = resultado.Replace("{lang}", m.idioma)
     return resultado
 end function
 
 function resolverUri(uri as dynamic) as string
     if uri = invalid then return ""
-    texto = substituir(uri)
+    texto = resolverTexto(uri)
     if Left(texto, 6) = "asset:" then return m.baseTmp + Mid(texto, 7)
     return texto
 end function
@@ -114,7 +292,7 @@ sub mostrarTela(idTela as string)
     tela = acharTela(idTela)
     if tela = invalid then
         print "[RokuOpenStore] ERRO: tela nao encontrada: " + idTela
-        m.aviso.text = "Erro: tela nao encontrada no arquivo do app: " + idTela + " (Voltar retorna)"
+        m.aviso.text = textoInterno("erroTela").Replace("{tela}", idTela)
         return
     end if
     pararTimers()
@@ -168,7 +346,7 @@ sub criarElemento(el as object)
         posicionar(no, el)
         no.width = num(el.w, 800)
         no.height = num(el.h, 60)
-        no.text = valor(el.texto, "")
+        no.text = resolverTexto(el.texto)
         no.font = "font:" + valor(el.fonte, "MediumSystemFont")
         no.color = valor(el.cor, "#FFFFFF")
         no.wrap = true
@@ -199,7 +377,7 @@ sub criarElemento(el as object)
         no.id = valor(el.id, "btn" + Str(m.focaveis.Count()))
         posicionar(no, el)
         no.minWidth = num(el.w, 320)
-        no.text = valor(el.texto, "Abrir")
+        no.text = textoOu(el.texto, textoInterno("abrir"))
         no.observeField("buttonSelected", "botaoApertado")
         m.raiz.AppendChild(no)
         registrar(no, el, true)
@@ -221,12 +399,12 @@ sub criarElemento(el as object)
         no.wrap = true
         no.font = "font:" + valor(el.fonte, "MediumSystemFont")
         no.color = valor(el.cor, "#FFFFFF")
-        no.text = valor(el.texto, "Carregando...")
+        no.text = textoOu(el.texto, textoInterno("carregando"))
         m.raiz.AppendChild(no)
         registrar(no, el, false)
         buscarTexto(el, no)
     else if tipo = "video" then
-        abrirVideo(valor(el.uri, ""), valor(el.titulo, ""))
+        abrirVideo(el.uri, el.titulo)
     else if tipo = "tictactoe" then
         criarJogoVelha(el)
     else if tipo = "calculator" then
@@ -275,13 +453,13 @@ sub preencherLista(no as object, itens as object)
     acoes = []
     for each item in itens
         filho = raiz.CreateChild("ContentNode")
-        filho.title = valor(item.titulo, "")
-        filho.description = valor(item.descricao, "")
+        filho.title = resolverTexto(item.titulo)
+        filho.description = resolverTexto(item.descricao)
         if item.poster <> invalid then filho.hdPosterUrl = resolverUri(item.poster)
         if item.acao <> invalid then
             acoes.Push(item.acao)
         else if item.url <> invalid then
-            acoes.Push({tipo: "openVideo", url: item.url, titulo: valor(item.titulo, "")})
+            acoes.Push({tipo: "openVideo", url: item.url, titulo: item.titulo})
         else
             acoes.Push(invalid)
         end if
@@ -303,12 +481,14 @@ sub botaoApertado(evento as object)
 end sub
 
 
-function montarTemplate(modelo as string, registro as object) as string
-    resultado = substituir(modelo)
+function montarTemplate(modelo as dynamic, registro as object) as string
+    resultado = resolverTexto(modelo)
     for each chave in registro
         valorCampo = registro[chave]
-        if valorCampo <> invalid and Type(valorCampo) <> "roAssociativeArray" and Type(valorCampo) <> "roArray" then
-            resultado = resultado.Replace("{" + chave + "}", Str(valorCampo).Trim())
+        if valorCampo <> invalid and Type(valorCampo) <> "roArray" then
+            ' resolverTexto: string como esta, numero vira texto e
+            ' objeto {en,pt,es} resolve no idioma escolhido.
+            resultado = resultado.Replace("{" + chave + "}", resolverTexto(valorCampo))
         end if
     end for
     return resultado
@@ -316,15 +496,15 @@ end function
 
 function urlDoRegistro(el as object, registro as object) as object
     if el.urlTemplate <> invalid then return montarTemplate(el.urlTemplate, registro)
-    urlFinal = campoProfundo(registro, valor(el.campoUrl, "url"))
-    if urlFinal <> invalid and el.urlPrefixo <> invalid and Left(urlFinal, 4) <> "http" then urlFinal = substituir(el.urlPrefixo) + urlFinal
+    urlFinal = resolverTexto(campoProfundo(registro, valor(el.campoUrl, "url")))
+    if urlFinal <> "" and el.urlPrefixo <> invalid and Left(urlFinal, 4) <> "http" then urlFinal = resolverTexto(el.urlPrefixo) + urlFinal
     return urlFinal
 end function
 
 function posterDoRegistro(el as object, registro as object) as object
     if el.posterTemplate <> invalid then return montarTemplate(el.posterTemplate, registro)
-    posterFinal = campoProfundo(registro, valor(el.campoPoster, "poster"))
-    if posterFinal <> invalid and el.posterPrefixo <> invalid and Left(posterFinal, 4) <> "http" then posterFinal = el.posterPrefixo + posterFinal
+    posterFinal = resolverTexto(campoProfundo(registro, valor(el.campoPoster, "poster")))
+    if posterFinal <> "" and el.posterPrefixo <> invalid and Left(posterFinal, 4) <> "http" then posterFinal = resolverTexto(el.posterPrefixo) + posterFinal
     return posterFinal
 end function
 
@@ -338,12 +518,12 @@ sub executarAcao(acao as object)
     else if tipo = "back" then
         voltar()
     else if tipo = "openVideo" or tipo = "openAudio" then
-        abrirVideo(valor(acao.url, ""), valor(acao.titulo, ""))
+        abrirVideo(acao.url, acao.titulo)
     else if tipo = "alert" then
-        m.aviso.text = valor(acao.texto, "")
+        m.aviso.text = resolverTexto(acao.texto)
     else if tipo = "setText" then
         alvo = m.porId[acao.id]
-        if alvo <> invalid then alvo.text = valor(acao.texto, "")
+        if alvo <> invalid then alvo.text = resolverTexto(acao.texto)
     end if
 end sub
 
@@ -362,12 +542,13 @@ sub voltar()
 end sub
 
 ' ---------- video / audio ----------
-sub abrirVideo(url as string, titulo as string)
+sub abrirVideo(urlBruta as dynamic, tituloBruto as dynamic)
+    url = resolverTexto(urlBruta)
     if url = "" then return
     fecharVideo()
     conteudo = CreateObject("roSGNode", "ContentNode")
     conteudo.url = resolverUri(url)
-    conteudo.title = titulo
+    conteudo.title = resolverTexto(tituloBruto)
     if Instr(1, LCase(url), ".m3u8") > 0 then
         conteudo.streamFormat = "hls"
     else if Instr(1, LCase(url), ".mp3") > 0 then
@@ -383,7 +564,7 @@ sub abrirVideo(url as string, titulo as string)
     m.videoHost.visible = true
     m.video.control = "play"
     m.video.setFocus(true)
-    m.aviso.text = "Voltar fecha o video e retorna ao app."
+    m.aviso.text = textoInterno("voltarFechaVideo")
 end sub
 
 sub fecharVideo()
@@ -398,7 +579,7 @@ end sub
 ' ---------- HTTP (fetchText / fetchList / fetchM3u / fetchRss) ----------
 sub buscarTexto(el as object, no as object)
     tarefa = CreateObject("roSGNode", "FetchTask")
-    tarefa.url = substituir(valor(el.url, ""))
+    tarefa.url = resolverTexto(el.url)
     m.fetchPendente = {tarefa: tarefa, elemento: el, no: no, modo: "texto"}
     tarefa.observeField("resultado", "fetchChegou")
     tarefa.control = "RUN"
@@ -406,7 +587,7 @@ end sub
 
 sub buscarLista(el as object)
     tarefa = CreateObject("roSGNode", "FetchTask")
-    tarefa.url = substituir(valor(el.url, ""))
+    tarefa.url = resolverTexto(el.url)
     m.fetchPendente = {tarefa: tarefa, elemento: el, modo: el.tipo}
     tarefa.observeField("resultado", "fetchChegou")
     tarefa.control = "RUN"
@@ -418,16 +599,16 @@ sub fetchChegou()
     texto = pendente.tarefa.resultado
     el = pendente.elemento
     if texto = invalid or texto = "" then
-        m.aviso.text = "Servidor do app nao respondeu: " + valor(el.url, "")
+        m.aviso.text = textoInterno("servidorNaoRespondeu").Replace("{url}", resolverTexto(el.url))
         return
     end if
     if pendente.modo = "texto" then
         dados = ParseJson(texto)
         resultado = texto
         if dados <> invalid and el.caminho <> invalid then
-            resultado = Str(extrairCaminho(dados, el.caminho))
+            resultado = resolverTexto(extrairCaminho(dados, el.caminho))
         end if
-        modelo = valor(el.modelo, "{valor}")
+        modelo = textoOu(el.modelo, "{valor}")
         pendente.no.text = modelo.Replace("{valor}", resultado)
     else if pendente.modo = "fetchList" then
         dados = ParseJson(texto)
@@ -436,8 +617,8 @@ sub fetchChegou()
         if lista <> invalid then
             for each registro in lista
                 itens.Push({
-                    titulo: Str(campoProfundo(registro, valor(el.campoTitulo, "title"))),
-                    descricao: Str(campoProfundo(registro, valor(el.campoDescricao, "description"))),
+                    titulo: resolverTexto(campoProfundo(registro, valor(el.campoTitulo, "title"))),
+                    descricao: resolverTexto(campoProfundo(registro, valor(el.campoDescricao, "description"))),
                     poster: posterDoRegistro(el, registro),
                     url: urlDoRegistro(el, registro)
                 })
@@ -452,8 +633,8 @@ sub fetchChegou()
         if lista <> invalid then
             for each registro in lista
                 itens.Push({
-                    titulo: Str(campoProfundo(registro, valor(el.campoTitulo, "title"))),
-                    descricao: Str(campoProfundo(registro, valor(el.campoDescricao, "description"))),
+                    titulo: resolverTexto(campoProfundo(registro, valor(el.campoTitulo, "title"))),
+                    descricao: resolverTexto(campoProfundo(registro, valor(el.campoDescricao, "description"))),
                     poster: posterDoRegistro(el, registro),
                     url: urlDoRegistro(el, registro)
                 })
@@ -486,7 +667,7 @@ sub fetchChegou()
         dados = ParseJson(texto)
         if dados <> invalid and dados.current_weather <> invalid then
             cw = dados.current_weather
-            pendente.no.text = valor(el.cidade, "Clima") + ": " + Str(cw.temperature).Trim() + " C, vento " + Str(cw.windspeed).Trim() + " km/h"
+            pendente.no.text = textoOu(el.cidade, textoInterno("clima")) + ": " + Str(cw.temperature).Trim() + " C, " + textoInterno("vento") + " " + Str(cw.windspeed).Trim() + " km/h"
         end if
     else if pendente.modo = "fetchM3u" then
         itens = []
@@ -624,7 +805,7 @@ sub criarJogoVelha(el as object)
     status.translation = [num(el.x, 660), num(el.y, 120)]
     status.width = 700
     status.font = "font:MediumBoldSystemFont"
-    status.text = "Vez do X"
+    status.text = textoInterno("vezDo").Replace("{jogador}", "X")
     m.raiz.AppendChild(status)
     m.velhaStatus = status
     for i = 0 to 8
@@ -643,7 +824,7 @@ sub criarJogoVelha(el as object)
     reiniciar.id = "velhaReiniciar"
     reiniciar.translation = [num(el.x, 660), num(el.y, 120) + 600]
     reiniciar.minWidth = 400
-    reiniciar.text = "Reiniciar"
+    reiniciar.text = textoInterno("reiniciar")
     reiniciar.observeField("buttonSelected", "velhaReiniciar")
     m.raiz.AppendChild(reiniciar)
     m.focaveis.Push(reiniciar)
@@ -659,13 +840,13 @@ sub velhaJogada(evento as object)
     vencedor = velhaVencedor()
     if vencedor <> "" then
         m.velhaFim = true
-        m.velhaStatus.text = vencedor + " venceu!"
+        m.velhaStatus.text = textoInterno("venceu").Replace("{jogador}", vencedor)
     else if velhaCheia() then
         m.velhaFim = true
-        m.velhaStatus.text = "Empate!"
+        m.velhaStatus.text = textoInterno("empate")
     else
         if m.velhaVez = "X" then m.velhaVez = "O" else m.velhaVez = "X"
-        m.velhaStatus.text = "Vez do " + m.velhaVez
+        m.velhaStatus.text = textoInterno("vezDo").Replace("{jogador}", m.velhaVez)
     end if
 end sub
 
@@ -812,14 +993,14 @@ sub criarInputText(el as object)
     rotulo.translation = [num(el.x, 120), num(el.y, 200)]
     rotulo.width = 1400
     rotulo.font = "font:MediumBoldSystemFont"
-    rotulo.text = valor(el.texto, "Digite e confirme:")
+    rotulo.text = textoOu(el.texto, textoInterno("digiteConfirme"))
     m.raiz.AppendChild(rotulo)
     caixa = CreateObject("roSGNode", "TextEditBox")
     caixa.id = valor(el.id, "inputText")
     caixa.translation = [num(el.x, 120), num(el.y, 200) + 70]
     caixa.width = num(el.w, 900)
-    caixa.hintText = valor(el.exemplo, "http://192.168.0.10:8096")
-    if el.valorInicial <> invalid then caixa.text = el.valorInicial
+    caixa.hintText = textoOu(el.exemplo, "http://192.168.0.10:8096")
+    if el.valorInicial <> invalid then caixa.text = resolverTexto(el.valorInicial)
     m.raiz.AppendChild(caixa)
     teclado = CreateObject("roSGNode", "MiniKeyboard")
     teclado.translation = [num(el.x, 120), num(el.y, 200) + 150]
@@ -829,7 +1010,7 @@ sub criarInputText(el as object)
     botao.id = "inputConfirmar"
     botao.translation = [num(el.x, 120) + 760, num(el.y, 200) + 150]
     botao.minWidth = 360
-    botao.text = valor(el.botao, "Continuar")
+    botao.text = textoOu(el.botao, textoInterno("continuar"))
     botao.observeField("buttonSelected", "inputConfirmado")
     m.raiz.AppendChild(botao)
     m.focaveis.Push(teclado)
@@ -878,7 +1059,7 @@ sub criarClima(el as object)
     no.width = 1400
     no.height = 120
     no.font = "font:MediumBoldSystemFont"
-    no.text = valor(el.cidade, "Clima") + ": carregando..."
+    no.text = textoOu(el.cidade, textoInterno("clima")) + ": " + textoInterno("carregando")
     m.raiz.AppendChild(no)
     registrar(no, el, false)
     tarefa = CreateObject("roSGNode", "FetchTask")
@@ -911,7 +1092,7 @@ end function
 
 sub criarJogo(el as object, tipoJogo as string)
     m.jogo = {tipo: tipoJogo, pontos: 0, fim: false}
-    m.jogoStatus = rotuloJogo(valor(el.titulo, tipoJogo) + " - setas movem, OK acao, Voltar sai", 80, 40)
+    m.jogoStatus = rotuloJogo(textoOu(el.titulo, tipoJogo) + " - " + textoInterno("controlesJogo"), 80, 40)
     if tipoJogo = "sudoku" then jogoSudoku()
     if tipoJogo = "tetris" then jogoTetris()
     if tipoJogo = "flappy" then jogoFlappy()
@@ -936,7 +1117,7 @@ end sub
 
 sub jogoFim(texto as string)
     m.jogo.fim = true
-    m.jogoStatus.text = texto + " Pontos: " + Str(m.jogo.pontos).Trim() + " (Voltar sai)"
+    m.jogoStatus.text = texto + " " + textoInterno("pontos") + ": " + Str(m.jogo.pontos).Trim() + " (" + textoInterno("voltarSai") + ")"
 end sub
 
 function jogoTecla(key as string) as boolean
@@ -1038,7 +1219,7 @@ sub tetrisNovaPeca()
     m.jogo.forma = formas[Rnd(5) - 1]
     m.jogo.pecaX = 4
     m.jogo.pecaY = 0
-    if tetrisColide(0, 0) then jogoFim("Fim de jogo!")
+    if tetrisColide(0, 0) then jogoFim(textoInterno("fimDeJogo"))
 end sub
 
 function tetrisColide(dx as integer, dy as integer) as boolean
@@ -1106,7 +1287,7 @@ sub tetrisLimparLinhas()
         end for
         if cheia then
             m.jogo.pontos = m.jogo.pontos + 100
-            m.jogoStatus.text = "Tetris - pontos: " + Str(m.jogo.pontos).Trim()
+            m.jogoStatus.text = "Tetris - " + textoInterno("pontos") + ": " + Str(m.jogo.pontos).Trim()
             yy = y
             while yy > 0
                 for x = 0 to 9
@@ -1137,7 +1318,7 @@ sub flappyTick()
     m.jogo.velY = m.jogo.velY + 1.6
     m.jogo.y = m.jogo.y + m.jogo.velY
     if m.jogo.y < 0 or m.jogo.y > 1000 then
-        jogoFim("Bateu!")
+        jogoFim(textoInterno("bateu"))
         return
     end if
     m.jogo.passaro.translation = [400, m.jogo.y]
@@ -1147,13 +1328,13 @@ sub flappyTick()
             cano.x = 1920
             cano.vao = 180 + Rnd(420)
             m.jogo.pontos = m.jogo.pontos + 1
-            m.jogoStatus.text = "Flappy - pontos: " + Str(m.jogo.pontos).Trim()
+            m.jogoStatus.text = "Flappy - " + textoInterno("pontos") + ": " + Str(m.jogo.pontos).Trim()
         end if
         cano.topo.translation = [cano.x, 0]
         cano.topo.height = cano.vao
         cano.baixo.translation = [cano.x, cano.vao + 300]
         cano.baixo.height = 1080 - cano.vao - 300
-        if cano.x < 464 and cano.x + 110 > 400 and (m.jogo.y < cano.vao or m.jogo.y + 48 > cano.vao + 300) then jogoFim("Bateu no cano!")
+        if cano.x < 464 and cano.x + 110 > 400 and (m.jogo.y < cano.vao or m.jogo.y + 48 > cano.vao + 300) then jogoFim(textoInterno("bateuCano"))
     end for
 end sub
 
@@ -1190,7 +1371,7 @@ function bomberTecla(key as string) as boolean
         m.jogo.cx = nx
         m.jogo.cy = ny
         m.jogo.heroi.translation = [420 + nx * 84, 150 + ny * 84]
-        if nx = 11 and ny = 7 then jogoFim("Chegou na saida!")
+        if nx = 11 and ny = 7 then jogoFim(textoInterno("chegouSaida"))
     end if
     return true
 end function
@@ -1199,7 +1380,7 @@ sub bomberTick()
     if m.jogo.bomba = invalid then return
     m.jogo.bomba.tempo = m.jogo.bomba.tempo - 1
     if m.jogo.bomba.tempo <= 0 then
-        if Abs(m.jogo.cx - m.jogo.bomba.x) + Abs(m.jogo.cy - m.jogo.bomba.y) <= 1 then jogoFim("Explodiu em voce!")
+        if Abs(m.jogo.cx - m.jogo.bomba.x) + Abs(m.jogo.cy - m.jogo.bomba.y) <= 1 then jogoFim(textoInterno("explodiu"))
         m.raiz.RemoveChild(m.jogo.bomba.no)
         m.jogo.bomba = invalid
         m.jogo.pontos = m.jogo.pontos + 10
@@ -1232,7 +1413,7 @@ sub shooterTick()
     for each inimigo in m.jogo.inimigos
         inimigo.y = inimigo.y + 9
         inimigo.no.translation = [inimigo.x, inimigo.y]
-        if inimigo.y > 900 then jogoFim("Invasores pousaram!")
+        if inimigo.y > 900 then jogoFim(textoInterno("invasores"))
     end for
     for each tiro in m.jogo.tiros
         tiro.y = tiro.y - 34
@@ -1243,7 +1424,7 @@ sub shooterTick()
                 inimigo.no.visible = false
                 tiro.y = -100
                 m.jogo.pontos = m.jogo.pontos + 50
-                m.jogoStatus.text = "Shooter - pontos: " + Str(m.jogo.pontos).Trim()
+                m.jogoStatus.text = "Shooter - " + textoInterno("pontos") + ": " + Str(m.jogo.pontos).Trim()
             end if
         end for
     end for
@@ -1292,8 +1473,8 @@ sub platformerTick()
         if moeda.no.visible and Abs(m.jogo.x - moeda.x) < 60 and Abs(m.jogo.y - moeda.y) < 90 then
             moeda.no.visible = false
             m.jogo.pontos = m.jogo.pontos + 100
-            m.jogoStatus.text = "Moedas! Pontos: " + Str(m.jogo.pontos).Trim()
-            if m.jogo.pontos >= 300 then jogoFim("Pegou todas!")
+            m.jogoStatus.text = textoInterno("moedas") + "! " + textoInterno("pontos") + ": " + Str(m.jogo.pontos).Trim()
+            if m.jogo.pontos >= 300 then jogoFim(textoInterno("pegouTodas"))
         end if
     end for
 end sub
@@ -1319,7 +1500,7 @@ function crossyTecla(key as string) as boolean
     if key = "left" and m.jogo.cx > 0 then m.jogo.cx = m.jogo.cx - 1
     if key = "right" and m.jogo.cx < 12 then m.jogo.cx = m.jogo.cx + 1
     m.jogo.heroi.translation = [420 + m.jogo.cx * 90, 140 + m.jogo.cy * 100]
-    if m.jogo.cy = 0 then jogoFim("Atravessou!")
+    if m.jogo.cy = 0 then jogoFim(textoInterno("atravessou"))
     return true
 end function
 
@@ -1329,14 +1510,14 @@ sub crossyTick()
         if carro.x > 1950 then carro.x = -180
         carro.no.translation = [carro.x, 150 + carro.pista * 100]
         heroiX = 420 + m.jogo.cx * 90
-        if carro.pista = m.jogo.cy and heroiX > carro.x - 60 and heroiX < carro.x + 150 then jogoFim("Atropelado!")
+        if carro.pista = m.jogo.cy and heroiX > carro.x - 60 and heroiX < carro.x + 150 then jogoFim(textoInterno("atropelado"))
     end for
 end sub
 
 sub criarSlideshowUrl(el as object)
     criarSlideshow({id: valor(el.id, "slideshowUrl"), x: num(el.x, 160), y: num(el.y, 90), w: num(el.w, 1600), h: num(el.h, 900), intervalo: num(el.intervalo, 6), imagens: [""]})
     tarefa = CreateObject("roSGNode", "FetchTask")
-    tarefa.url = substituir(valor(el.url, ""))
+    tarefa.url = resolverTexto(el.url)
     m.fetchPendente = {tarefa: tarefa, elemento: el, modo: "slideshowUrl"}
     tarefa.observeField("resultado", "fetchChegou")
     tarefa.control = "RUN"
@@ -1371,13 +1552,13 @@ end function
 sub snakeTick()
     cabeca = [m.jogo.corpo[0][0] + m.jogo.dx, m.jogo.corpo[0][1] + m.jogo.dy]
     if cabeca[0] < 0 or cabeca[0] > 19 or cabeca[1] < 0 or cabeca[1] > 13 then
-        jogoFim("Bateu na parede!")
+        jogoFim(textoInterno("bateuParede"))
         return
     end if
     m.jogo.corpo.Unshift(cabeca)
     if cabeca[0] = m.jogo.comida[0] and cabeca[1] = m.jogo.comida[1] then
         m.jogo.pontos = m.jogo.pontos + 10
-        m.jogoStatus.text = "Snake - pontos: " + Str(m.jogo.pontos).Trim()
+        m.jogoStatus.text = "Snake - " + textoInterno("pontos") + ": " + Str(m.jogo.pontos).Trim()
         m.jogo.comida = [Rnd(20) - 1, Rnd(14) - 1]
         m.jogo.comidaNo.translation = [460 + m.jogo.comida[0] * 52, 160 + m.jogo.comida[1] * 52]
     else

@@ -2,6 +2,7 @@
 <component name="Interpretador" extends="Group">
   <interface>
     <field id="appData" type="assocarray" onChange="iniciar"/>
+    <field id="idioma" type="string" value="en" onChange="idiomaMudou"/>
     <field id="sair" type="boolean" value="false"/>
   </interface>
   <script type="text/brightscript" uri="pkg:/components/Interpretador.brs"/>

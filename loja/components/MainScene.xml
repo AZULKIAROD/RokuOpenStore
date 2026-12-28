@@ -4,8 +4,9 @@
   <children>
     <Rectangle width="1920" height="1080" color="#120A30"/>
     <Label text="Roku Open Store" translation="[60,35]" font="font:LargeBoldSystemFont" color="#FFFFFF"/>
-    <Label id="status" text="Carregando catálogo..." translation="[60,95]" font="font:SmallSystemFont" color="#B9A8FF"/>
-    <Button id="btnBusca" text="Buscar no servidor" translation="[1500,40]" minWidth="340"/>
+    <Label id="status" text="Loading catalog..." translation="[60,95]" font="font:SmallSystemFont" color="#B9A8FF"/>
+    <Button id="btnIdioma" text="Language: English" translation="[1150,40]" minWidth="320"/>
+    <Button id="btnBusca" text="Search the server" translation="[1500,40]" minWidth="340"/>
     <LabelList id="categorias" translation="[60,170]" itemSize="[300,56]" numRows="13" color="#FFFFFF" focusedColor="#FFFFFF"/>
     <MarkupGrid id="grade" translation="[410,170]" itemSize="[280,245]" itemSpacing="[18,18]" numColumns="5" numRows="3" itemComponentName="AppItem" drawFocusFeedback="true"/>
     <Group id="detalhe" visible="false">
@@ -15,9 +16,15 @@
       <Poster id="dPrint1" translation="[660,150]" width="560" height="315" loadDisplayMode="scaleToFit"/>
       <Label id="dDesc" translation="[70,500]" width="1250" height="220" wrap="true" font="font:MediumSystemFont"/>
       <Label id="dMeta" translation="[70,740]" width="1250" height="180" wrap="true" font="font:SmallSystemFont" color="#CFC6FF"/>
-      <Button id="btnAbrir" text="Abrir" translation="[1400,500]" minWidth="360"/>
-      <Button id="btnVoltar" text="Voltar" translation="[1400,590]" minWidth="360"/>
+      <Button id="btnAbrir" text="Open" translation="[1400,500]" minWidth="360"/>
+      <Button id="btnVoltar" text="Back" translation="[1400,590]" minWidth="360"/>
       <Label id="dStatus" translation="[1400,700]" width="430" height="200" wrap="true" font="font:SmallSystemFont" color="#FFD166"/>
+    </Group>
+    <Group id="idiomaTela" visible="false">
+      <Rectangle width="1920" height="1080" color="#0B0620"/>
+      <Label id="idiomaTitulo" text="Choose language" translation="[660,220]" width="600" horizAlign="center" font="font:LargeBoldSystemFont" color="#FFFFFF"/>
+      <LabelList id="idiomaLista" translation="[660,360]" itemSize="[600,64]" numRows="3" color="#FFFFFF" focusedColor="#FFFFFF"/>
+      <Label id="idiomaDica" text="OK selects - Back returns" translation="[660,600]" width="600" horizAlign="center" font="font:SmallSystemFont" color="#B9A8FF"/>
     </Group>
     <Group id="appHost" visible="false"/>
   </children>
