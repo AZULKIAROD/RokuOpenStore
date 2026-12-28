@@ -11,6 +11,7 @@ sub init()
     if m.config = invalid then m.config = {catalogo_url: "", base_url: ""}
     m.grade.observeField("itemSelected", "abrirDetalhe")
     m.categorias.observeField("itemSelected", "mudarCategoria")
+    m.categorias.observeField("itemFocused", "categoriaFocada")
     m.top.findNode("btnBusca").observeField("buttonSelected", "abrirBusca")
     m.top.findNode("btnAbrir").observeField("buttonSelected", "abrirApp")
     m.top.findNode("btnVoltar").observeField("buttonSelected", "fecharDetalhe")
@@ -87,6 +88,12 @@ sub montarCategorias()
     end for
     m.categorias.content = raiz
     m.nomesCategorias = nomes
+end sub
+
+sub categoriaFocada()
+    ' Troca de secao automatica ao descer/subir no menu, sem OK.
+    idx = m.categorias.itemFocused
+    if idx >= 0 and m.nomesCategorias <> invalid and idx < m.nomesCategorias.Count() then filtrar(m.nomesCategorias[idx])
 end sub
 
 sub mudarCategoria()
@@ -185,6 +192,11 @@ sub abrirApp()
     url = ""
     if m.atual.codigo_url <> invalid then url = m.atual.codigo_url
     if url = "" and m.config.base_url <> invalid then url = m.config.base_url + "apps-codigo/" + m.atual.slug + ".rokuapp.json"
+    embutido = lerJson("pkg:/data/apps/" + m.atual.slug + ".rokuapp.json")
+    if embutido <> invalid then
+        abrirInterpretador(embutido)
+        return
+    end if
     m.top.findNode("dStatus").text = "Buscando o codigo do app no servidor (GitHub)..."
     m.fetchApp = CreateObject("roSGNode", "FetchTask")
     m.fetchApp.url = url
@@ -204,6 +216,10 @@ sub codigoChegou()
         m.top.findNode("dStatus").text = "Nao consegui baixar o codigo do app nem achar a copia embutida."
         return
     end if
+    abrirInterpretador(dados)
+end sub
+
+sub abrirInterpretador(dados as object)
     m.appHost.RemoveChildrenIndex(m.appHost.GetChildCount(), 0)
     interpretador = CreateObject("roSGNode", "Interpretador")
     interpretador.observeField("sair", "appFechou")
@@ -232,6 +248,16 @@ function onKeyEvent(key as string, press as boolean) as boolean
         end if
         if m.detalhe.visible then
             fecharDetalhe()
+            return true
+        end if
+    end if
+    if m.detalhe.visible and not m.appHost.visible then
+        if key = "down" and m.top.findNode("btnAbrir").hasFocus() then
+            m.top.findNode("btnVoltar").setFocus(true)
+            return true
+        end if
+        if key = "up" and m.top.findNode("btnVoltar").hasFocus() then
+            m.top.findNode("btnAbrir").setFocus(true)
             return true
         end if
     end if

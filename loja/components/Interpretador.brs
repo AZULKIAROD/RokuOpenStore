@@ -18,6 +18,8 @@ sub init()
     m.timers = []
     m.video = invalid
     m.baseTmp = ""
+    m.variaveis = {}
+    m.jogo = invalid
 end sub
 
 sub iniciar()
@@ -64,9 +66,17 @@ sub criarPastas(destino as string)
     end for
 end sub
 
+function substituir(texto as string) as string
+    resultado = texto
+    for each chave in m.variaveis
+        resultado = resultado.Replace("{" + chave + "}", m.variaveis[chave])
+    end for
+    return resultado
+end function
+
 function resolverUri(uri as dynamic) as string
     if uri = invalid then return ""
-    texto = uri
+    texto = substituir(uri)
     if Left(texto, 6) = "asset:" then return m.baseTmp + Mid(texto, 7)
     return texto
 end function
@@ -199,6 +209,20 @@ sub criarElemento(el as object)
         criarJogoVelha(el)
     else if tipo = "calculator" then
         criarCalculadora(el)
+    else if tipo = "inputText" then
+        criarInputText(el)
+    else if tipo = "fetchXmlList" then
+        criarLista(el, "list")
+        buscarLista(el)
+    else if tipo = "fetchJsonGrid" then
+        criarLista(el, "grid")
+        buscarLista(el)
+    else if tipo = "slideshowUrl" then
+        criarSlideshowUrl(el)
+    else if tipo = "weather" then
+        criarClima(el)
+    else if tipo = "sudoku" or tipo = "tetris" or tipo = "flappy" or tipo = "bomber" or tipo = "shooter" or tipo = "platformer" or tipo = "crossy" or tipo = "snake" then
+        criarJogo(el, tipo)
     end if
 end sub
 
@@ -255,6 +279,28 @@ sub botaoApertado(evento as object)
     no = evento.GetRoSGNode()
     executarAcao(m.acoes[no.id])
 end sub
+
+
+function montarTemplate(modelo as string, registro as object) as string
+    resultado = substituir(modelo)
+    for each chave in registro
+        valorCampo = registro[chave]
+        if valorCampo <> invalid and Type(valorCampo) <> "roAssociativeArray" and Type(valorCampo) <> "roArray" then
+            resultado = resultado.Replace("{" + chave + "}", Str(valorCampo).Trim())
+        end if
+    end for
+    return resultado
+end function
+
+function urlDoRegistro(el as object, registro as object) as object
+    if el.urlTemplate <> invalid then return montarTemplate(el.urlTemplate, registro)
+    return registro[valor(el.campoUrl, "url")]
+end function
+
+function posterDoRegistro(el as object, registro as object) as object
+    if el.posterTemplate <> invalid then return montarTemplate(el.posterTemplate, registro)
+    return registro[valor(el.campoPoster, "poster")]
+end function
 
 ' ---------- acoes declarativas ----------
 sub executarAcao(acao as object)
@@ -326,7 +372,7 @@ end sub
 ' ---------- HTTP (fetchText / fetchList / fetchM3u / fetchRss) ----------
 sub buscarTexto(el as object, no as object)
     tarefa = CreateObject("roSGNode", "FetchTask")
-    tarefa.url = valor(el.url, "")
+    tarefa.url = substituir(valor(el.url, ""))
     m.fetchPendente = {tarefa: tarefa, elemento: el, no: no, modo: "texto"}
     tarefa.observeField("resultado", "fetchChegou")
     tarefa.control = "RUN"
@@ -334,7 +380,7 @@ end sub
 
 sub buscarLista(el as object)
     tarefa = CreateObject("roSGNode", "FetchTask")
-    tarefa.url = valor(el.url, "")
+    tarefa.url = substituir(valor(el.url, ""))
     m.fetchPendente = {tarefa: tarefa, elemento: el, modo: el.tipo}
     tarefa.observeField("resultado", "fetchChegou")
     tarefa.control = "RUN"
@@ -366,13 +412,56 @@ sub fetchChegou()
                 itens.Push({
                     titulo: Str(registro[valor(el.campoTitulo, "title")]),
                     descricao: Str(registro[valor(el.campoDescricao, "description")]),
-                    poster: registro[valor(el.campoPoster, "poster")],
-                    url: registro[valor(el.campoUrl, "url")]
+                    poster: posterDoRegistro(el, registro),
+                    url: urlDoRegistro(el, registro)
                 })
             end for
         end if
         alvo = m.porId[el.id]
         if alvo <> invalid then preencherLista(alvo, itens)
+    else if pendente.modo = "fetchJsonGrid" then
+        dados = ParseJson(texto)
+        lista = extrairCaminho(dados, valor(el.caminho, ""))
+        itens = []
+        if lista <> invalid then
+            for each registro in lista
+                itens.Push({
+                    titulo: Str(registro[valor(el.campoTitulo, "title")]),
+                    descricao: Str(registro[valor(el.campoDescricao, "description")]),
+                    poster: posterDoRegistro(el, registro),
+                    url: urlDoRegistro(el, registro)
+                })
+            end for
+        end if
+        alvo = m.porId[el.id]
+        if alvo <> invalid then preencherLista(alvo, itens)
+    else if pendente.modo = "fetchXmlList" then
+        itens = []
+        xml = CreateObject("roXMLElement")
+        if xml.Parse(texto) then coletarItensXml(xml, itens)
+        alvo = m.porId[el.id]
+        if alvo <> invalid then preencherLista(alvo, itens)
+    else if pendente.modo = "slideshowUrl" then
+        dados = ParseJson(texto)
+        lista = extrairCaminho(dados, valor(el.caminho, ""))
+        imagens = []
+        if lista <> invalid then
+            for each registro in lista
+                img = registro[valor(el.campoImagem, "url")]
+                if img <> invalid then imagens.Push(img)
+            end for
+        end if
+        if imagens.Count() > 0 then
+            m.slideImagens = imagens
+            m.slideIdx = 0
+            m.slideNo.uri = imagens[0]
+        end if
+    else if pendente.modo = "weather" then
+        dados = ParseJson(texto)
+        if dados <> invalid and dados.current_weather <> invalid then
+            cw = dados.current_weather
+            pendente.no.text = valor(el.cidade, "Clima") + ": " + Str(cw.temperature).Trim() + " C, vento " + Str(cw.windspeed).Trim() + " km/h"
+        end if
     else if pendente.modo = "fetchM3u" then
         itens = []
         tituloAtual = ""
@@ -638,6 +727,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
         voltar()
         return true
     end if
+    if m.jogo <> invalid and jogoTecla(key) then return true
     if key = "up" or key = "down" or key = "left" or key = "right" then
         return moverFoco(key)
     end if
@@ -678,3 +768,583 @@ function moverFoco(direcao as string) as boolean
     end if
     return false
 end function
+
+' ---------- input de texto (servidor, usuario, busca) ----------
+sub criarInputText(el as object)
+    rotulo = CreateObject("roSGNode", "Label")
+    rotulo.translation = [num(el.x, 120), num(el.y, 200)]
+    rotulo.width = 1400
+    rotulo.font = "font:MediumBoldSystemFont"
+    rotulo.text = valor(el.texto, "Digite e confirme:")
+    m.raiz.AppendChild(rotulo)
+    caixa = CreateObject("roSGNode", "TextEditBox")
+    caixa.id = valor(el.id, "inputText")
+    caixa.translation = [num(el.x, 120), num(el.y, 200) + 70]
+    caixa.width = num(el.w, 900)
+    caixa.hintText = valor(el.exemplo, "http://192.168.0.10:8096")
+    if el.valorInicial <> invalid then caixa.text = el.valorInicial
+    m.raiz.AppendChild(caixa)
+    teclado = CreateObject("roSGNode", "MiniKeyboard")
+    teclado.translation = [num(el.x, 120), num(el.y, 200) + 150]
+    teclado.textEditBox = caixa
+    m.raiz.AppendChild(teclado)
+    botao = CreateObject("roSGNode", "Button")
+    botao.id = "inputConfirmar"
+    botao.translation = [num(el.x, 120) + 760, num(el.y, 200) + 150]
+    botao.minWidth = 360
+    botao.text = valor(el.botao, "Continuar")
+    botao.observeField("buttonSelected", "inputConfirmado")
+    m.raiz.AppendChild(botao)
+    m.focaveis.Push(teclado)
+    m.focaveis.Push(botao)
+    m.inputEl = el
+    m.inputCaixa = caixa
+    registrar(caixa, el, false)
+end sub
+
+sub inputConfirmado()
+    if m.inputEl = invalid then return
+    variavel = valor(m.inputEl.variavel, "entrada")
+    textoDigitado = m.inputCaixa.text
+    if textoDigitado = invalid then textoDigitado = ""
+    m.variaveis[variavel] = textoDigitado.Trim()
+    if m.inputEl.acaoApos <> invalid then executarAcao(m.inputEl.acaoApos)
+end sub
+
+' ---------- XML generico (MRSS/RSS) ----------
+sub coletarItensXml(noXml as object, itens as object)
+    nomeNo = LCase(noXml.GetName())
+    if nomeNo = "item" or nomeNo = "entry" then
+        tituloItem = ""
+        urlItem = ""
+        posterItem = invalid
+        for each campo in noXml.GetChildElements()
+            nomeCampo = LCase(campo.GetName())
+            if nomeCampo = "title" then tituloItem = campo.GetText()
+            if nomeCampo = "enclosure" then urlItem = campo.GetAttributes().url
+            if Instr(1, nomeCampo, "content") > 0 and campo.GetAttributes().url <> invalid then urlItem = campo.GetAttributes().url
+            if Instr(1, nomeCampo, "thumbnail") > 0 then posterItem = campo.GetAttributes().url
+        end for
+        if urlItem <> invalid and urlItem <> "" then itens.Push({titulo: tituloItem, descricao: "", poster: posterItem, url: urlItem})
+        return
+    end if
+    for each filho in noXml.GetChildElements()
+        coletarItensXml(filho, itens)
+    end for
+end sub
+
+' ---------- clima (Open-Meteo, sem chave) ----------
+sub criarClima(el as object)
+    no = CreateObject("roSGNode", "Label")
+    no.id = valor(el.id, "clima")
+    posicionar(no, el)
+    no.width = 1400
+    no.height = 120
+    no.font = "font:MediumBoldSystemFont"
+    no.text = valor(el.cidade, "Clima") + ": carregando..."
+    m.raiz.AppendChild(no)
+    registrar(no, el, false)
+    tarefa = CreateObject("roSGNode", "FetchTask")
+    tarefa.url = "https://api.open-meteo.com/v1/forecast?latitude=" + Str(num(el.lat, -23.55)).Trim() + "&longitude=" + Str(num(el.lon, -46.63)).Trim() + "&current_weather=true"
+    m.fetchPendente = {tarefa: tarefa, elemento: el, no: no, modo: "weather"}
+    tarefa.observeField("resultado", "fetchChegou")
+    tarefa.control = "RUN"
+end sub
+
+' ---------- jogos (recriacoes jogaveis dos legados) ----------
+function retangulo(x as float, y as float, w as float, h as float, cor as string) as object
+    no = CreateObject("roSGNode", "Rectangle")
+    no.translation = [x, y]
+    no.width = w
+    no.height = h
+    no.color = cor
+    m.raiz.AppendChild(no)
+    return no
+end function
+
+function rotuloJogo(texto as string, x as float, y as float) as object
+    no = CreateObject("roSGNode", "Label")
+    no.translation = [x, y]
+    no.width = 1500
+    no.font = "font:MediumBoldSystemFont"
+    no.text = texto
+    m.raiz.AppendChild(no)
+    return no
+end function
+
+sub criarJogo(el as object, tipoJogo as string)
+    m.jogo = {tipo: tipoJogo, pontos: 0, fim: false}
+    m.jogoStatus = rotuloJogo(valor(el.titulo, tipoJogo) + " - setas movem, OK acao, Voltar sai", 80, 40)
+    if tipoJogo = "sudoku" then jogoSudoku()
+    if tipoJogo = "tetris" then jogoTetris()
+    if tipoJogo = "flappy" then jogoFlappy()
+    if tipoJogo = "bomber" then jogoBomber()
+    if tipoJogo = "shooter" then jogoShooter()
+    if tipoJogo = "platformer" then jogoPlatformer()
+    if tipoJogo = "crossy" then jogoCrossy()
+    if tipoJogo = "snake" then jogoSnake()
+    if tipoJogo <> "sudoku" then
+        timer = CreateObject("roSGNode", "Timer")
+        timer.duration = 0.12
+        timer.repeat = true
+        timer.observeField("fire", "jogoTick")
+        timer.control = "start"
+        m.timers.Push(timer)
+        m.raiz.AppendChild(timer)
+    end if
+    focoJogo = retangulo(0, 0, 4, 4, "#101028")
+    focoJogo.id = "focoJogo"
+    m.focaveis.Push(focoJogo)
+end sub
+
+sub jogoFim(texto as string)
+    m.jogo.fim = true
+    m.jogoStatus.text = texto + " Pontos: " + Str(m.jogo.pontos).Trim() + " (Voltar sai)"
+end sub
+
+function jogoTecla(key as string) as boolean
+    if m.jogo = invalid or m.jogo.fim then return false
+    t = m.jogo.tipo
+    if t = "sudoku" then return sudokuTecla(key)
+    if t = "tetris" then return tetrisTecla(key)
+    if t = "flappy" and key = "OK" then
+        m.jogo.velY = -14
+        return true
+    end if
+    if t = "bomber" then return bomberTecla(key)
+    if t = "shooter" then return shooterTecla(key)
+    if t = "platformer" then return platformerTecla(key)
+    if t = "crossy" then return crossyTecla(key)
+    if t = "snake" then return snakeTecla(key)
+    return false
+end function
+
+sub jogoTick()
+    if m.jogo = invalid or m.jogo.fim then return
+    t = m.jogo.tipo
+    if t = "tetris" then tetrisTick()
+    if t = "flappy" then flappyTick()
+    if t = "bomber" then bomberTick()
+    if t = "shooter" then shooterTick()
+    if t = "platformer" then platformerTick()
+    if t = "crossy" then crossyTick()
+    if t = "snake" then snakeTick()
+end sub
+
+' Sudoku: grade 9x9, cursor com setas, OK cicla numero
+sub jogoSudoku()
+    m.jogo.grade = [5,3,0,0,7,0,0,0,0, 6,0,0,1,9,5,0,0,0, 0,9,8,0,0,0,0,6,0, 8,0,0,0,6,0,0,0,3, 4,0,0,8,0,3,0,0,1, 7,0,0,0,2,0,0,0,6, 0,6,0,0,0,0,2,8,0, 0,0,0,4,1,9,0,0,5, 0,0,0,0,8,0,0,7,9]
+    m.jogo.fixo = []
+    for each v in m.jogo.grade
+        m.jogo.fixo.Push(v <> 0)
+    end for
+    m.jogo.cx = 0
+    m.jogo.cy = 0
+    m.jogo.celulas = []
+    for i = 0 to 80
+        coluna = i mod 9
+        linha = Int(i / 9)
+        caixa = retangulo(560 + coluna * 88, 140 + linha * 88, 82, 82, "#222244")
+        texto = rotuloJogo("", 585 + coluna * 88, 155 + linha * 88)
+        m.jogo.celulas.Push({caixa: caixa, texto: texto})
+    end for
+    sudokuDesenhar()
+end sub
+
+sub sudokuDesenhar()
+    for i = 0 to 80
+        celula = m.jogo.celulas[i]
+        v = m.jogo.grade[i]
+        if v = 0 then celula.texto.text = "" else celula.texto.text = Str(v).Trim()
+        if (i mod 9) = m.jogo.cx and Int(i / 9) = m.jogo.cy then
+            celula.caixa.color = "#7B2FF7"
+        else if m.jogo.fixo[i] then
+            celula.caixa.color = "#333355"
+        else
+            celula.caixa.color = "#222244"
+        end if
+    end for
+end sub
+
+function sudokuTecla(key as string) as boolean
+    if key = "left" and m.jogo.cx > 0 then m.jogo.cx = m.jogo.cx - 1
+    if key = "right" and m.jogo.cx < 8 then m.jogo.cx = m.jogo.cx + 1
+    if key = "up" and m.jogo.cy > 0 then m.jogo.cy = m.jogo.cy - 1
+    if key = "down" and m.jogo.cy < 8 then m.jogo.cy = m.jogo.cy + 1
+    if key = "OK" then
+        idx = m.jogo.cy * 9 + m.jogo.cx
+        if not m.jogo.fixo[idx] then m.jogo.grade[idx] = (m.jogo.grade[idx] + 1) mod 10
+    end if
+    sudokuDesenhar()
+    return true
+end function
+
+' Tetris simplificado 10x18
+sub jogoTetris()
+    m.jogo.campo = []
+    for i = 0 to 179
+        m.jogo.campo.Push(0)
+    end for
+    m.jogo.celulas = []
+    for i = 0 to 179
+        m.jogo.celulas.Push(retangulo(660 + (i mod 10) * 44, 120 + Int(i / 10) * 44, 40, 40, "#181830"))
+    end for
+    m.jogo.pecaX = 4
+    m.jogo.pecaY = 0
+    m.jogo.forma = [[0,0],[1,0],[0,1],[1,1]]
+    m.jogo.tique = 0
+    tetrisDesenhar()
+end sub
+
+sub tetrisNovaPeca()
+    formas = [[[0,0],[1,0],[2,0],[3,0]], [[0,0],[1,0],[0,1],[1,1]], [[0,0],[1,0],[2,0],[1,1]], [[0,0],[0,1],[1,1],[2,1]], [[1,0],[2,0],[0,1],[1,1]]]
+    m.jogo.forma = formas[Rnd(5) - 1]
+    m.jogo.pecaX = 4
+    m.jogo.pecaY = 0
+    if tetrisColide(0, 0) then jogoFim("Fim de jogo!")
+end sub
+
+function tetrisColide(dx as integer, dy as integer) as boolean
+    for each bloco in m.jogo.forma
+        x = m.jogo.pecaX + bloco[0] + dx
+        y = m.jogo.pecaY + bloco[1] + dy
+        if x < 0 or x > 9 or y > 17 then return true
+        if y >= 0 and m.jogo.campo[y * 10 + x] = 1 then return true
+    end for
+    return false
+end function
+
+sub tetrisDesenhar()
+    for i = 0 to 179
+        if m.jogo.campo[i] = 1 then m.jogo.celulas[i].color = "#00C2FF" else m.jogo.celulas[i].color = "#181830"
+    end for
+    for each bloco in m.jogo.forma
+        x = m.jogo.pecaX + bloco[0]
+        y = m.jogo.pecaY + bloco[1]
+        if y >= 0 and y < 18 then m.jogo.celulas[y * 10 + x].color = "#FFD166"
+    end for
+end sub
+
+function tetrisTecla(key as string) as boolean
+    if key = "left" and not tetrisColide(-1, 0) then m.jogo.pecaX = m.jogo.pecaX - 1
+    if key = "right" and not tetrisColide(1, 0) then m.jogo.pecaX = m.jogo.pecaX + 1
+    if key = "down" and not tetrisColide(0, 1) then m.jogo.pecaY = m.jogo.pecaY + 1
+    if key = "OK" then
+        nova = []
+        for each bloco in m.jogo.forma
+            nova.Push([-bloco[1], bloco[0]])
+        end for
+        antiga = m.jogo.forma
+        m.jogo.forma = nova
+        if tetrisColide(0, 0) then m.jogo.forma = antiga
+    end if
+    tetrisDesenhar()
+    return true
+end function
+
+sub tetrisTick()
+    m.jogo.tique = m.jogo.tique + 1
+    if m.jogo.tique < 4 then return
+    m.jogo.tique = 0
+    if tetrisColide(0, 1) then
+        for each bloco in m.jogo.forma
+            x = m.jogo.pecaX + bloco[0]
+            y = m.jogo.pecaY + bloco[1]
+            if y >= 0 then m.jogo.campo[y * 10 + x] = 1
+        end for
+        tetrisLimparLinhas()
+        tetrisNovaPeca()
+    else
+        m.jogo.pecaY = m.jogo.pecaY + 1
+    end if
+    tetrisDesenhar()
+end sub
+
+sub tetrisLimparLinhas()
+    y = 17
+    while y >= 0
+        cheia = true
+        for x = 0 to 9
+            if m.jogo.campo[y * 10 + x] = 0 then cheia = false
+        end for
+        if cheia then
+            m.jogo.pontos = m.jogo.pontos + 100
+            m.jogoStatus.text = "Tetris - pontos: " + Str(m.jogo.pontos).Trim()
+            yy = y
+            while yy > 0
+                for x = 0 to 9
+                    m.jogo.campo[yy * 10 + x] = m.jogo.campo[(yy - 1) * 10 + x]
+                end for
+                yy = yy - 1
+            end while
+        else
+            y = y - 1
+        end if
+    end while
+end sub
+
+' Flappy: OK bate asa
+sub jogoFlappy()
+    m.jogo.passaro = retangulo(400, 500, 64, 48, "#FFD166")
+    m.jogo.y = 500.0
+    m.jogo.velY = 0.0
+    m.jogo.canos = []
+    for i = 0 to 2
+        topo = retangulo(1200 + i * 550, 0, 110, 350, "#2ECC71")
+        baixo = retangulo(1200 + i * 550, 650, 110, 430, "#2ECC71")
+        m.jogo.canos.Push({x: 1200 + i * 550, vao: 350, topo: topo, baixo: baixo})
+    end for
+end sub
+
+sub flappyTick()
+    m.jogo.velY = m.jogo.velY + 1.6
+    m.jogo.y = m.jogo.y + m.jogo.velY
+    if m.jogo.y < 0 or m.jogo.y > 1000 then
+        jogoFim("Bateu!")
+        return
+    end if
+    m.jogo.passaro.translation = [400, m.jogo.y]
+    for each cano in m.jogo.canos
+        cano.x = cano.x - 14
+        if cano.x < -120 then
+            cano.x = 1920
+            cano.vao = 180 + Rnd(420)
+            m.jogo.pontos = m.jogo.pontos + 1
+            m.jogoStatus.text = "Flappy - pontos: " + Str(m.jogo.pontos).Trim()
+        end if
+        cano.topo.translation = [cano.x, 0]
+        cano.topo.height = cano.vao
+        cano.baixo.translation = [cano.x, cano.vao + 300]
+        cano.baixo.height = 1080 - cano.vao - 300
+        if cano.x < 464 and cano.x + 110 > 400 and (m.jogo.y < cano.vao or m.jogo.y + 48 > cano.vao + 300) then jogoFim("Bateu no cano!")
+    end for
+end sub
+
+' Bomber: grade, OK solta bomba
+sub jogoBomber()
+    m.jogo.cx = 1
+    m.jogo.cy = 1
+    m.jogo.bomba = invalid
+    m.jogo.blocos = {}
+    for x = 0 to 12
+        for y = 0 to 8
+            if x = 0 or y = 0 or x = 12 or y = 8 or (x mod 2 = 0 and y mod 2 = 0) then
+                retangulo(420 + x * 84, 150 + y * 84, 80, 80, "#444466")
+                m.jogo.blocos[Str(x).Trim() + "," + Str(y).Trim()] = true
+            end if
+        end for
+    end for
+    m.jogo.heroi = retangulo(420 + 84, 150 + 84, 70, 70, "#FF6B6B")
+    m.jogo.alvo = retangulo(420 + 11 * 84, 150 + 7 * 84, 70, 70, "#FFD166")
+end sub
+
+function bomberTecla(key as string) as boolean
+    nx = m.jogo.cx
+    ny = m.jogo.cy
+    if key = "left" then nx = nx - 1
+    if key = "right" then nx = nx + 1
+    if key = "up" then ny = ny - 1
+    if key = "down" then ny = ny + 1
+    if key = "OK" and m.jogo.bomba = invalid then
+        m.jogo.bomba = {x: m.jogo.cx, y: m.jogo.cy, tempo: 14, no: retangulo(420 + m.jogo.cx * 84 + 15, 150 + m.jogo.cy * 84 + 15, 50, 50, "#111111")}
+        return true
+    end if
+    if m.jogo.blocos[Str(nx).Trim() + "," + Str(ny).Trim()] = invalid then
+        m.jogo.cx = nx
+        m.jogo.cy = ny
+        m.jogo.heroi.translation = [420 + nx * 84, 150 + ny * 84]
+        if nx = 11 and ny = 7 then jogoFim("Chegou na saida!")
+    end if
+    return true
+end function
+
+sub bomberTick()
+    if m.jogo.bomba = invalid then return
+    m.jogo.bomba.tempo = m.jogo.bomba.tempo - 1
+    if m.jogo.bomba.tempo <= 0 then
+        if Abs(m.jogo.cx - m.jogo.bomba.x) + Abs(m.jogo.cy - m.jogo.bomba.y) <= 1 then jogoFim("Explodiu em voce!")
+        m.raiz.RemoveChild(m.jogo.bomba.no)
+        m.jogo.bomba = invalid
+        m.jogo.pontos = m.jogo.pontos + 10
+    end if
+end sub
+
+' Shooter: setas movem, OK atira
+sub jogoShooter()
+    m.jogo.x = 900.0
+    m.jogo.nave = retangulo(900, 920, 90, 60, "#00C2FF")
+    m.jogo.inimigos = []
+    m.jogo.tiros = []
+    m.jogo.tique = 0
+end sub
+
+function shooterTecla(key as string) as boolean
+    if key = "left" and m.jogo.x > 60 then m.jogo.x = m.jogo.x - 60
+    if key = "right" and m.jogo.x < 1770 then m.jogo.x = m.jogo.x + 60
+    if key = "OK" then m.jogo.tiros.Push({x: m.jogo.x + 40, y: 900.0, no: retangulo(m.jogo.x + 40, 900, 10, 34, "#FFD166")})
+    m.jogo.nave.translation = [m.jogo.x, 920]
+    return true
+end function
+
+sub shooterTick()
+    m.jogo.tique = m.jogo.tique + 1
+    if m.jogo.tique mod 10 = 0 then
+        ex = 100 + Rnd(1700)
+        m.jogo.inimigos.Push({x: ex, y: 80.0, no: retangulo(ex, 80, 70, 50, "#FF6B6B")})
+    end if
+    for each inimigo in m.jogo.inimigos
+        inimigo.y = inimigo.y + 9
+        inimigo.no.translation = [inimigo.x, inimigo.y]
+        if inimigo.y > 900 then jogoFim("Invasores pousaram!")
+    end for
+    for each tiro in m.jogo.tiros
+        tiro.y = tiro.y - 34
+        tiro.no.translation = [tiro.x, tiro.y]
+        for each inimigo in m.jogo.inimigos
+            if tiro.x > inimigo.x and tiro.x < inimigo.x + 70 and tiro.y < inimigo.y + 50 and tiro.y > inimigo.y - 40 then
+                inimigo.y = 2000
+                inimigo.no.visible = false
+                tiro.y = -100
+                m.jogo.pontos = m.jogo.pontos + 50
+                m.jogoStatus.text = "Shooter - pontos: " + Str(m.jogo.pontos).Trim()
+            end if
+        end for
+    end for
+end sub
+
+' Platformer: setas andam, OK pula, pegue as moedas
+sub jogoPlatformer()
+    retangulo(0, 980, 1920, 100, "#2ECC71")
+    retangulo(300, 780, 420, 36, "#8B5E3C")
+    retangulo(900, 600, 420, 36, "#8B5E3C")
+    retangulo(1400, 420, 420, 36, "#8B5E3C")
+    m.jogo.moedas = []
+    for each mx in [480, 1080, 1580]
+        m.jogo.moedas.Push({x: mx, y: 700, no: retangulo(mx, 700, 36, 36, "#FFD166")})
+    end for
+    m.jogo.moedas[1].y = 520
+    m.jogo.moedas[1].no.translation = [1080, 520]
+    m.jogo.moedas[2].y = 340
+    m.jogo.moedas[2].no.translation = [1580, 340]
+    m.jogo.x = 120.0
+    m.jogo.y = 900.0
+    m.jogo.velY = 0.0
+    m.jogo.heroi = retangulo(120, 900, 56, 80, "#FF6B6B")
+end sub
+
+function platformerTecla(key as string) as boolean
+    if key = "left" and m.jogo.x > 20 then m.jogo.x = m.jogo.x - 44
+    if key = "right" and m.jogo.x < 1840 then m.jogo.x = m.jogo.x + 44
+    if key = "OK" and m.jogo.velY = 0 then m.jogo.velY = -30
+    return true
+end function
+
+sub platformerTick()
+    m.jogo.velY = m.jogo.velY + 3
+    m.jogo.y = m.jogo.y + m.jogo.velY
+    chao = 900.0
+    if m.jogo.x > 300 and m.jogo.x < 720 then chao = 700.0
+    if m.jogo.x > 900 and m.jogo.x < 1320 then chao = 520.0
+    if m.jogo.x > 1400 and m.jogo.x < 1820 then chao = 340.0
+    if m.jogo.y >= chao then
+        m.jogo.y = chao
+        m.jogo.velY = 0
+    end if
+    m.jogo.heroi.translation = [m.jogo.x, m.jogo.y]
+    for each moeda in m.jogo.moedas
+        if moeda.no.visible and Abs(m.jogo.x - moeda.x) < 60 and Abs(m.jogo.y - moeda.y) < 90 then
+            moeda.no.visible = false
+            m.jogo.pontos = m.jogo.pontos + 100
+            m.jogoStatus.text = "Moedas! Pontos: " + Str(m.jogo.pontos).Trim()
+            if m.jogo.pontos >= 300 then jogoFim("Pegou todas!")
+        end if
+    end for
+end sub
+
+' Crossy: atravesse as pistas
+sub jogoCrossy()
+    m.jogo.cx = 6
+    m.jogo.cy = 8
+    m.jogo.carros = []
+    for pista = 1 to 7
+        retangulo(0, 140 + pista * 100, 1920, 92, "#333344")
+        for c = 0 to 2
+            carroX = (c * 650 + pista * 170) mod 1920
+            m.jogo.carros.Push({x: carroX, pista: pista, vel: 10 + pista * 3, no: retangulo(carroX, 150 + pista * 100, 150, 70, "#FF6B6B")})
+        end for
+    end for
+    m.jogo.heroi = retangulo(420 + 6 * 90, 140 + 8 * 100, 64, 64, "#FFD166")
+end sub
+
+function crossyTecla(key as string) as boolean
+    if key = "up" and m.jogo.cy > 0 then m.jogo.cy = m.jogo.cy - 1
+    if key = "down" and m.jogo.cy < 8 then m.jogo.cy = m.jogo.cy + 1
+    if key = "left" and m.jogo.cx > 0 then m.jogo.cx = m.jogo.cx - 1
+    if key = "right" and m.jogo.cx < 12 then m.jogo.cx = m.jogo.cx + 1
+    m.jogo.heroi.translation = [420 + m.jogo.cx * 90, 140 + m.jogo.cy * 100]
+    if m.jogo.cy = 0 then jogoFim("Atravessou!")
+    return true
+end function
+
+sub crossyTick()
+    for each carro in m.jogo.carros
+        carro.x = carro.x + carro.vel
+        if carro.x > 1950 then carro.x = -180
+        carro.no.translation = [carro.x, 150 + carro.pista * 100]
+        heroiX = 420 + m.jogo.cx * 90
+        if carro.pista = m.jogo.cy and heroiX > carro.x - 60 and heroiX < carro.x + 150 then jogoFim("Atropelado!")
+    end for
+end sub
+
+sub criarSlideshowUrl(el as object)
+    criarSlideshow({id: valor(el.id, "slideshowUrl"), x: num(el.x, 160), y: num(el.y, 90), w: num(el.w, 1600), h: num(el.h, 900), intervalo: num(el.intervalo, 6), imagens: [""]})
+    tarefa = CreateObject("roSGNode", "FetchTask")
+    tarefa.url = substituir(valor(el.url, ""))
+    m.fetchPendente = {tarefa: tarefa, elemento: el, modo: "slideshowUrl"}
+    tarefa.observeField("resultado", "fetchChegou")
+    tarefa.control = "RUN"
+end sub
+
+' Snake
+sub jogoSnake()
+    m.jogo.corpo = [[8,6],[7,6],[6,6]]
+    m.jogo.dx = 1
+    m.jogo.dy = 0
+    m.jogo.comida = [14,6]
+    m.jogo.nos = []
+    m.jogo.comidaNo = retangulo(460 + 14 * 52, 160 + 6 * 52, 46, 46, "#FF6B6B")
+    snakeDesenhar()
+end sub
+sub snakeDesenhar()
+    for each no in m.jogo.nos
+        m.raiz.RemoveChild(no)
+    end for
+    m.jogo.nos = []
+    for each parte in m.jogo.corpo
+        m.jogo.nos.Push(retangulo(460 + parte[0] * 52, 160 + parte[1] * 52, 46, 46, "#2ECC71"))
+    end for
+end sub
+function snakeTecla(key as string) as boolean
+    if key = "left" and m.jogo.dx = 0 then m.jogo.dx = -1 : m.jogo.dy = 0
+    if key = "right" and m.jogo.dx = 0 then m.jogo.dx = 1 : m.jogo.dy = 0
+    if key = "up" and m.jogo.dy = 0 then m.jogo.dy = -1 : m.jogo.dx = 0
+    if key = "down" and m.jogo.dy = 0 then m.jogo.dy = 1 : m.jogo.dx = 0
+    return true
+end function
+sub snakeTick()
+    cabeca = [m.jogo.corpo[0][0] + m.jogo.dx, m.jogo.corpo[0][1] + m.jogo.dy]
+    if cabeca[0] < 0 or cabeca[0] > 19 or cabeca[1] < 0 or cabeca[1] > 13 then
+        jogoFim("Bateu na parede!")
+        return
+    end if
+    m.jogo.corpo.Unshift(cabeca)
+    if cabeca[0] = m.jogo.comida[0] and cabeca[1] = m.jogo.comida[1] then
+        m.jogo.pontos = m.jogo.pontos + 10
+        m.jogoStatus.text = "Snake - pontos: " + Str(m.jogo.pontos).Trim()
+        m.jogo.comida = [Rnd(20) - 1, Rnd(14) - 1]
+        m.jogo.comidaNo.translation = [460 + m.jogo.comida[0] * 52, 160 + m.jogo.comida[1] * 52]
+    else
+        m.jogo.corpo.Pop()
+    end if
+    snakeDesenhar()
+end sub
