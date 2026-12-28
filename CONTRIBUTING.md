@@ -9,7 +9,7 @@ Qualquer pessoa pode enviar o seu app/jogo Roku para a loja, corrigir o catálog
 2. Preencha: **nome do app, desenvolvedor, link do projeto, licença, descrição, categoria, versão e prints** (arraste as imagens na issue).
 3. A gente confere a licença, converte o app para ComponentLibrary, gera o `.pkg` assinado com a chave da loja, adiciona ao `catalogo.json` e ao `CREDITOS.md` — com o crédito para você, e o seu app mantendo a licença original dele.
 
-Não precisa saber BrightScript nem gerar pacote nenhum: mandou o link do projeto e os prints, o resto é com a gente.
+Não precisa saber BrightScript nem gerar pacote nenhum: mandou o link do projeto e os prints, o resto é com a gente. Se preferir, envie o app já convertido em `.rokuapp.json` (especificação no README) por Issue ou PR em `apps-codigo/`.
 
 ## Caminho 2 — Pull Request
 

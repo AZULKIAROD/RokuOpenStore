@@ -17,7 +17,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/tic-tac-toe.pkg",
    "componente": "MainScene",
-   "zip": "tic-tac-toe.zip"
+   "zip": "tic-tac-toe.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/tic-tac-toe.rokuapp.json"
   },
   {
    "nome": "Roku Sudoku",
@@ -38,7 +40,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/roku-sudoku.pkg",
    "componente": "MainScene",
-   "zip": "roku-sudoku.zip"
+   "zip": "roku-sudoku.zip",
+   "formato": "legado"
   },
   {
    "nome": "FlappyBat",
@@ -60,7 +63,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/flappybat.pkg",
    "componente": "MainScene",
-   "zip": "flappybat.zip"
+   "zip": "flappybat.zip",
+   "formato": "legado"
   },
   {
    "nome": "Bombermin",
@@ -82,7 +86,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/bombermin.pkg",
    "componente": "MainScene",
-   "zip": "bombermin.zip"
+   "zip": "bombermin.zip",
+   "formato": "legado"
   },
   {
    "nome": "Retaliate",
@@ -104,7 +109,8 @@
    "destaque": true,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/retaliate.pkg",
    "componente": "MainScene",
-   "zip": "retaliate.zip"
+   "zip": "retaliate.zip",
+   "formato": "legado"
   },
   {
    "nome": "Space Seek",
@@ -126,7 +132,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/space-seek.pkg",
    "componente": "MainScene",
-   "zip": "space-seek.zip"
+   "zip": "space-seek.zip",
+   "formato": "legado"
   },
   {
    "nome": "Gameboy-Emulator",
@@ -145,7 +152,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/gameboy-emulator.pkg",
    "componente": "MainScene",
-   "zip": "gameboy-emulator.zip"
+   "zip": "gameboy-emulator.zip",
+   "formato": "legado"
   },
   {
    "nome": "RokuTetris",
@@ -164,7 +172,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/rokutetris.pkg",
    "componente": "MainScene",
-   "zip": "rokutetris.zip"
+   "zip": "rokutetris.zip",
+   "formato": "legado"
   },
   {
    "nome": "ScreenGraph Fusion",
@@ -186,7 +195,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/screengraph-fusion.pkg",
    "componente": "MainScene",
-   "zip": "screengraph-fusion.zip"
+   "zip": "screengraph-fusion.zip",
+   "formato": "legado"
   },
   {
    "nome": "Emby",
@@ -208,7 +218,8 @@
    "destaque": true,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/emby.pkg",
    "componente": "MainScene",
-   "zip": "emby.zip"
+   "zip": "emby.zip",
+   "formato": "legado"
   },
   {
    "nome": "Jellyfin",
@@ -230,7 +241,8 @@
    "destaque": true,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/jellyfin.pkg",
    "componente": "MainScene",
-   "zip": "jellyfin.zip"
+   "zip": "jellyfin.zip",
+   "formato": "legado"
   },
   {
    "nome": "Immich Lounge",
@@ -252,7 +264,8 @@
    "destaque": true,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/immich-lounge.pkg",
    "componente": "MainScene",
-   "zip": "immich-lounge.zip"
+   "zip": "immich-lounge.zip",
+   "formato": "legado"
   },
   {
    "nome": "Odysee Unofficial",
@@ -274,7 +287,8 @@
    "destaque": true,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/odysee-unofficial.pkg",
    "componente": "MainScene",
-   "zip": "odysee-unofficial.zip"
+   "zip": "odysee-unofficial.zip",
+   "formato": "legado"
   },
   {
    "nome": "put.io",
@@ -296,7 +310,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/put-io.pkg",
    "componente": "MainScene",
-   "zip": "put-io.zip"
+   "zip": "put-io.zip",
+   "formato": "legado"
   },
   {
    "nome": "Hydravion",
@@ -318,7 +333,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/hydravion.pkg",
    "componente": "MainScene",
-   "zip": "hydravion.zip"
+   "zip": "hydravion.zip",
+   "formato": "legado"
   },
   {
    "nome": "Twoku",
@@ -340,7 +356,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/twoku.pkg",
    "componente": "MainScene",
-   "zip": "twoku.zip"
+   "zip": "twoku.zip",
+   "formato": "legado"
   },
   {
    "nome": "Twitched",
@@ -362,7 +379,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/twitched.pkg",
    "componente": "MainScene",
-   "zip": "twitched.zip"
+   "zip": "twitched.zip",
+   "formato": "legado"
   },
   {
    "nome": "Fishtank.live",
@@ -384,7 +402,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/fishtank-live.pkg",
    "componente": "MainScene",
-   "zip": "fishtank-live.zip"
+   "zip": "fishtank-live.zip",
+   "formato": "legado"
   },
   {
    "nome": "Subsonic",
@@ -406,7 +425,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/subsonic.pkg",
    "componente": "MainScene",
-   "zip": "subsonic.zip"
+   "zip": "subsonic.zip",
+   "formato": "legado"
   },
   {
    "nome": "Phlix",
@@ -428,7 +448,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/phlix.pkg",
    "componente": "MainScene",
-   "zip": "phlix.zip"
+   "zip": "phlix.zip",
+   "formato": "legado"
   },
   {
    "nome": "MythTV",
@@ -450,7 +471,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/mythtv.pkg",
    "componente": "MainScene",
-   "zip": "mythtv.zip"
+   "zip": "mythtv.zip",
+   "formato": "legado"
   },
   {
    "nome": "HDHomeRun Streaming TV",
@@ -472,7 +494,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/hdhomerun-streaming-tv.pkg",
    "componente": "MainScene",
-   "zip": "hdhomerun-streaming-tv.zip"
+   "zip": "hdhomerun-streaming-tv.zip",
+   "formato": "legado"
   },
   {
    "nome": "localTV",
@@ -494,7 +517,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/localtv.pkg",
    "componente": "MainScene",
-   "zip": "localtv.zip"
+   "zip": "localtv.zip",
+   "formato": "legado"
   },
   {
    "nome": "Home Movie Library",
@@ -516,7 +540,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/home-movie-library.pkg",
    "componente": "MainScene",
-   "zip": "home-movie-library.zip"
+   "zip": "home-movie-library.zip",
+   "formato": "legado"
   },
   {
    "nome": "PlumMediaCenter2",
@@ -538,7 +563,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/plummediacenter2.pkg",
    "componente": "MainScene",
-   "zip": "plummediacenter2.zip"
+   "zip": "plummediacenter2.zip",
+   "formato": "legado"
   },
   {
    "nome": "Peter's Player",
@@ -560,7 +586,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/peter-s-player.pkg",
    "componente": "MainScene",
-   "zip": "peter-s-player.zip"
+   "zip": "peter-s-player.zip",
+   "formato": "legado"
   },
   {
    "nome": "Simple Roku Media Player",
@@ -582,7 +609,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/simple-roku-media-player.pkg",
    "componente": "MainScene",
-   "zip": "simple-roku-media-player.zip"
+   "zip": "simple-roku-media-player.zip",
+   "formato": "legado"
   },
   {
    "nome": "riban Video",
@@ -604,7 +632,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/riban-video.pkg",
    "componente": "MainScene",
-   "zip": "riban-video.zip"
+   "zip": "riban-video.zip",
+   "formato": "legado"
   },
   {
    "nome": "Home Media Server",
@@ -626,7 +655,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/home-media-server.pkg",
    "componente": "MainScene",
-   "zip": "home-media-server.zip"
+   "zip": "home-media-server.zip",
+   "formato": "legado"
   },
   {
    "nome": "Internet Archive",
@@ -648,7 +678,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/internet-archive.pkg",
    "componente": "MainScene",
-   "zip": "internet-archive.zip"
+   "zip": "internet-archive.zip",
+   "formato": "legado"
   },
   {
    "nome": "Media Assistant",
@@ -670,7 +701,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/media-assistant.pkg",
    "componente": "MainScene",
-   "zip": "media-assistant.zip"
+   "zip": "media-assistant.zip",
+   "formato": "legado"
   },
   {
    "nome": "Home Assistant Cast",
@@ -692,7 +724,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/home-assistant-cast.pkg",
    "componente": "MainScene",
-   "zip": "home-assistant-cast.zip"
+   "zip": "home-assistant-cast.zip",
+   "formato": "legado"
   },
   {
    "nome": "Home Assistant Status",
@@ -714,7 +747,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/home-assistant-status.pkg",
    "componente": "MainScene",
-   "zip": "home-assistant-status.zip"
+   "zip": "home-assistant-status.zip",
+   "formato": "legado"
   },
   {
    "nome": "Toskr",
@@ -736,7 +770,8 @@
    "destaque": true,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/toskr.pkg",
    "componente": "MainScene",
-   "zip": "toskr.zip"
+   "zip": "toskr.zip",
+   "formato": "legado"
   },
   {
    "nome": "IPTV Player",
@@ -757,7 +792,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/iptv-player.pkg",
    "componente": "MainScene",
-   "zip": "iptv-player.zip"
+   "zip": "iptv-player.zip",
+   "formato": "legado"
   },
   {
    "nome": "m3u Player",
@@ -779,7 +815,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/m3u-player.pkg",
    "componente": "MainScene",
-   "zip": "m3u-player.zip"
+   "zip": "m3u-player.zip",
+   "formato": "legado"
   },
   {
    "nome": "m3u Player",
@@ -801,7 +838,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/m3u-player-2.pkg",
    "componente": "MainScene",
-   "zip": "m3u-player-2.zip"
+   "zip": "m3u-player-2.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/m3u-player-2.rokuapp.json"
   },
   {
    "nome": "FreeView Player",
@@ -823,7 +862,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/freeview-player.pkg",
    "componente": "MainScene",
-   "zip": "freeview-player.zip"
+   "zip": "freeview-player.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/freeview-player.rokuapp.json"
   },
   {
    "nome": "Dartt's IPTV",
@@ -845,7 +886,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/dartt-s-iptv.pkg",
    "componente": "MainScene",
-   "zip": "dartt-s-iptv.zip"
+   "zip": "dartt-s-iptv.zip",
+   "formato": "legado"
   },
   {
    "nome": "Ultimate IPTV 2026",
@@ -867,7 +909,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/ultimate-iptv-2026.pkg",
    "componente": "MainScene",
-   "zip": "ultimate-iptv-2026.zip"
+   "zip": "ultimate-iptv-2026.zip",
+   "formato": "legado"
   },
   {
    "nome": "smoothStreams",
@@ -889,7 +932,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/smoothstreams.pkg",
    "componente": "MainScene",
-   "zip": "smoothstreams.zip"
+   "zip": "smoothstreams.zip",
+   "formato": "legado"
   },
   {
    "nome": "ROKU EPG SIMPLE",
@@ -911,7 +955,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/roku-epg-simple.pkg",
    "componente": "MainScene",
-   "zip": "roku-epg-simple.zip"
+   "zip": "roku-epg-simple.zip",
+   "formato": "legado"
   },
   {
    "nome": "TAVO TV",
@@ -933,7 +978,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/tavo-tv.pkg",
    "componente": "MainScene",
-   "zip": "tavo-tv.zip"
+   "zip": "tavo-tv.zip",
+   "formato": "legado"
   },
   {
    "nome": "PhotoView for Google Photos",
@@ -955,7 +1001,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/photoview-for-google-photos.pkg",
    "componente": "MainScene",
-   "zip": "photoview-for-google-photos.zip"
+   "zip": "photoview-for-google-photos.zip",
+   "formato": "legado"
   },
   {
    "nome": "Smorku",
@@ -977,7 +1024,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/smorku.pkg",
    "componente": "MainScene",
-   "zip": "smorku.zip"
+   "zip": "smorku.zip",
+   "formato": "legado"
   },
   {
    "nome": "Unsplash Screensaver",
@@ -999,7 +1047,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/unsplash-screensaver.pkg",
    "componente": "MainScene",
-   "zip": "unsplash-screensaver.zip"
+   "zip": "unsplash-screensaver.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/unsplash-screensaver.rokuapp.json"
   },
   {
    "nome": "Ambient Mode for Roku",
@@ -1021,7 +1071,8 @@
    "destaque": true,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/ambientmode.pkg",
    "componente": "MainScene",
-   "zip": "ambientmode.zip"
+   "zip": "ambientmode.zip",
+   "formato": "legado"
   },
   {
    "nome": "Roku Slideshow App",
@@ -1043,7 +1094,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/roku-slideshow-app.pkg",
    "componente": "MainScene",
-   "zip": "roku-slideshow-app.zip"
+   "zip": "roku-slideshow-app.zip",
+   "formato": "legado"
   },
   {
    "nome": "Family Photo Slideshow",
@@ -1065,7 +1117,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/family-photo-slideshow.pkg",
    "componente": "MainScene",
-   "zip": "family-photo-slideshow.zip"
+   "zip": "family-photo-slideshow.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/family-photo-slideshow.rokuapp.json"
   },
   {
    "nome": "PussViewer",
@@ -1087,7 +1141,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/pussviewer.pkg",
    "componente": "MainScene",
-   "zip": "pussviewer.zip"
+   "zip": "pussviewer.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/pussviewer.rokuapp.json"
   },
   {
    "nome": "Custom Audio Player",
@@ -1109,7 +1165,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/custom-audio-player.pkg",
    "componente": "MainScene",
-   "zip": "custom-audio-player.zip"
+   "zip": "custom-audio-player.zip",
+   "formato": "legado"
   },
   {
    "nome": "Tiny Desk Concerts",
@@ -1131,7 +1188,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/tiny-desk-concerts.pkg",
    "componente": "MainScene",
-   "zip": "tiny-desk-concerts.zip"
+   "zip": "tiny-desk-concerts.zip",
+   "formato": "legado"
   },
   {
    "nome": "Ubuntu Podcast",
@@ -1153,7 +1211,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/ubuntu-podcast.pkg",
    "componente": "MainScene",
-   "zip": "ubuntu-podcast.zip"
+   "zip": "ubuntu-podcast.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/ubuntu-podcast.rokuapp.json"
   },
   {
    "nome": "Bad Voltage",
@@ -1175,7 +1235,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/bad-voltage.pkg",
    "componente": "MainScene",
-   "zip": "bad-voltage.zip"
+   "zip": "bad-voltage.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/bad-voltage.rokuapp.json"
   },
   {
    "nome": "Jupiter Broadcasting",
@@ -1197,7 +1259,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/jupiter-broadcasting.pkg",
    "componente": "MainScene",
-   "zip": "jupiter-broadcasting.zip"
+   "zip": "jupiter-broadcasting.zip",
+   "formato": "legado"
   },
   {
    "nome": "tagesschau",
@@ -1219,7 +1282,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/tagesschau.pkg",
    "componente": "MainScene",
-   "zip": "tagesschau.zip"
+   "zip": "tagesschau.zip",
+   "formato": "legado"
   },
   {
    "nome": "ZDF Mediathek",
@@ -1241,7 +1305,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/zdf-mediathek.pkg",
    "componente": "MainScene",
-   "zip": "zdf-mediathek.zip"
+   "zip": "zdf-mediathek.zip",
+   "formato": "legado"
   },
   {
    "nome": "Livestreams",
@@ -1263,7 +1328,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/livestreams.pkg",
    "componente": "MainScene",
-   "zip": "livestreams.zip"
+   "zip": "livestreams.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/livestreams.rokuapp.json"
   },
   {
    "nome": "Nederland 1",
@@ -1285,7 +1352,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/nederland-1.pkg",
    "componente": "MainScene",
-   "zip": "nederland-1.zip"
+   "zip": "nederland-1.zip",
+   "formato": "legado"
   },
   {
    "nome": "GreekTV",
@@ -1307,7 +1375,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/greektv.pkg",
    "componente": "MainScene",
-   "zip": "greektv.zip"
+   "zip": "greektv.zip",
+   "formato": "legado"
   },
   {
    "nome": "Video Player",
@@ -1329,7 +1398,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/video-player.pkg",
    "componente": "MainScene",
-   "zip": "video-player.zip"
+   "zip": "video-player.zip",
+   "formato": "legado"
   },
   {
    "nome": "Sunlight Foundation Congressional Video Stream",
@@ -1351,7 +1421,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/sunlight-foundation-congressional-video-stream.pkg",
    "componente": "MainScene",
-   "zip": "sunlight-foundation-congressional-video-stream.zip"
+   "zip": "sunlight-foundation-congressional-video-stream.zip",
+   "formato": "legado"
   },
   {
    "nome": "Harvard TV",
@@ -1373,7 +1444,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/harvard-tv.pkg",
    "componente": "MainScene",
-   "zip": "harvard-tv.zip"
+   "zip": "harvard-tv.zip",
+   "formato": "legado"
   },
   {
    "nome": "New York Public Radio",
@@ -1392,7 +1464,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/new-york-public-radio.pkg",
    "componente": "MainScene",
-   "zip": "new-york-public-radio.zip"
+   "zip": "new-york-public-radio.zip",
+   "formato": "legado"
   },
   {
    "nome": "Classic Horror Movies by: ParkerDataLink.com",
@@ -1414,7 +1487,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/classic-horror-movies-by-parkerdatalink-com.pkg",
    "componente": "MainScene",
-   "zip": "classic-horror-movies-by-parkerdatalink-com.zip"
+   "zip": "classic-horror-movies-by-parkerdatalink-com.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/classic-horror-movies-by-parkerdatalink-com.rokuapp.json"
   },
   {
    "nome": "BYU-Idaho Roku Channel",
@@ -1435,7 +1510,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/byu-idaho-roku-channel.pkg",
    "componente": "MainScene",
-   "zip": "byu-idaho-roku-channel.zip"
+   "zip": "byu-idaho-roku-channel.zip",
+   "formato": "legado"
   },
   {
    "nome": "WeatherNow",
@@ -1457,7 +1533,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/weathernow.pkg",
    "componente": "MainScene",
-   "zip": "weathernow.zip"
+   "zip": "weathernow.zip",
+   "formato": "legado"
   },
   {
    "nome": "Weather Maps",
@@ -1479,7 +1556,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/weather-maps.pkg",
    "componente": "MainScene",
-   "zip": "weather-maps.zip"
+   "zip": "weather-maps.zip",
+   "formato": "legado"
   },
   {
    "nome": "Roku Calculator",
@@ -1501,7 +1579,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/roku-calculator.pkg",
    "componente": "MainScene",
-   "zip": "roku-calculator.zip"
+   "zip": "roku-calculator.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/roku-calculator.rokuapp.json"
   },
   {
    "nome": "RokuCalendar",
@@ -1520,7 +1600,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/rokucalendar.pkg",
    "componente": "MainScene",
-   "zip": "rokucalendar.zip"
+   "zip": "rokucalendar.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/rokucalendar.rokuapp.json"
   },
   {
    "nome": "RokuCal",
@@ -1539,7 +1621,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/rokucal.pkg",
    "componente": "MainScene",
-   "zip": "rokucal.zip"
+   "zip": "rokucal.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/rokucal.rokuapp.json"
   },
   {
    "nome": "EmojiOnRoku",
@@ -1561,7 +1645,9 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/emojionroku.pkg",
    "componente": "MainScene",
-   "zip": "emojionroku.zip"
+   "zip": "emojionroku.zip",
+   "formato": "rokuapp",
+   "codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/emojionroku.rokuapp.json"
   },
   {
    "nome": "POPRISM Web Browser",
@@ -1583,7 +1669,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/poprism-web-browser.pkg",
    "componente": "MainScene",
-   "zip": "poprism-web-browser.zip"
+   "zip": "poprism-web-browser.zip",
+   "formato": "legado"
   },
   {
    "nome": "ABSTV",
@@ -1605,7 +1692,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/abstv.pkg",
    "componente": "MainScene",
-   "zip": "abstv.zip"
+   "zip": "abstv.zip",
+   "formato": "legado"
   },
   {
    "nome": "Carl's Naruto App",
@@ -1627,7 +1715,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/carl-s-naruto-app.pkg",
    "componente": "MainScene",
-   "zip": "carl-s-naruto-app.zip"
+   "zip": "carl-s-naruto-app.zip",
+   "formato": "legado"
   },
   {
    "nome": "Prince of Persia",
@@ -1649,7 +1738,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/prince-of-persia.pkg",
    "componente": "MainScene",
-   "zip": "prince-of-persia.zip"
+   "zip": "prince-of-persia.zip",
+   "formato": "legado"
   },
   {
    "nome": "Moon Patrol",
@@ -1671,7 +1761,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/moon-patrol.pkg",
    "componente": "MainScene",
-   "zip": "moon-patrol.zip"
+   "zip": "moon-patrol.zip",
+   "formato": "legado"
   },
   {
    "nome": "Lode Runner",
@@ -1693,7 +1784,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/lode-runner.pkg",
    "componente": "MainScene",
-   "zip": "lode-runner.zip"
+   "zip": "lode-runner.zip",
+   "formato": "legado"
   },
   {
    "nome": "Donkey Kong",
@@ -1715,7 +1807,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/donkey-kong.pkg",
    "componente": "MainScene",
-   "zip": "donkey-kong.zip"
+   "zip": "donkey-kong.zip",
+   "formato": "legado"
   },
   {
    "nome": "PokemonApp",
@@ -1737,7 +1830,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/pokemonapp.pkg",
    "componente": "MainScene",
-   "zip": "pokemonapp.zip"
+   "zip": "pokemonapp.zip",
+   "formato": "legado"
   },
   {
    "nome": "Pokemon Application",
@@ -1759,7 +1853,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/pokemon-application.pkg",
    "componente": "MainScene",
-   "zip": "pokemon-application.zip"
+   "zip": "pokemon-application.zip",
+   "formato": "legado"
   },
   {
    "nome": "Roku Dex",
@@ -1781,7 +1876,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/roku-dex.pkg",
    "componente": "MainScene",
-   "zip": "roku-dex.zip"
+   "zip": "roku-dex.zip",
+   "formato": "legado"
   },
   {
    "nome": "Netflix",
@@ -1803,7 +1899,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/netflix-gregorysteele.pkg",
    "componente": "MainScene",
-   "zip": "netflix-gregorysteele.zip"
+   "zip": "netflix-gregorysteele.zip",
+   "formato": "legado"
   },
   {
    "nome": "Netflix",
@@ -1825,7 +1922,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/netflix-xoceunder.pkg",
    "componente": "MainScene",
-   "zip": "netflix-xoceunder.zip"
+   "zip": "netflix-xoceunder.zip",
+   "formato": "legado"
   },
   {
    "nome": "IPTV Smarters Pro",
@@ -1847,7 +1945,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/iptv-smarters-pro-xoceunder.pkg",
    "componente": "MainScene",
-   "zip": "iptv-smarters-pro-xoceunder.zip"
+   "zip": "iptv-smarters-pro-xoceunder.zip",
+   "formato": "legado"
   },
   {
    "nome": "Disney - Living Room Devices",
@@ -1869,7 +1968,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/disney-living-room-devices.pkg",
    "componente": "MainScene",
-   "zip": "disney-living-room-devices.zip"
+   "zip": "disney-living-room-devices.zip",
+   "formato": "legado"
   },
   {
    "nome": "ESPNAdvancedPrototype",
@@ -1891,7 +1991,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/espnadvancedprototype.pkg",
    "componente": "MainScene",
-   "zip": "espnadvancedprototype.zip"
+   "zip": "espnadvancedprototype.zip",
+   "formato": "legado"
   },
   {
    "nome": "Marvel comics - Amdocs",
@@ -1913,7 +2014,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/marvel-comics-amdocs.pkg",
    "componente": "MainScene",
-   "zip": "marvel-comics-amdocs.zip"
+   "zip": "marvel-comics-amdocs.zip",
+   "formato": "legado"
   },
   {
    "nome": "Roku NFL",
@@ -1935,7 +2037,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/roku-nfl.pkg",
    "componente": "MainScene",
-   "zip": "roku-nfl.zip"
+   "zip": "roku-nfl.zip",
+   "formato": "legado"
   },
   {
    "nome": "HydraHD",
@@ -1957,7 +2060,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/hydrahd.pkg",
    "componente": "MainScene",
-   "zip": "hydrahd.zip"
+   "zip": "hydrahd.zip",
+   "formato": "legado"
   },
   {
    "nome": "RARflix",
@@ -1979,7 +2083,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/rarflix.pkg",
    "componente": "MainScene",
-   "zip": "rarflix.zip"
+   "zip": "rarflix.zip",
+   "formato": "legado"
   },
   {
    "nome": "Sam's Masters App",
@@ -2001,7 +2106,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/masters.pkg",
    "componente": "MainScene",
-   "zip": "masters.zip"
+   "zip": "masters.zip",
+   "formato": "legado"
   },
   {
    "nome": "CineClub",
@@ -2023,7 +2129,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/cineclub.pkg",
    "componente": "MainScene",
-   "zip": "cineclub.zip"
+   "zip": "cineclub.zip",
+   "formato": "legado"
   },
   {
    "nome": "Roku Lesson 1",
@@ -2045,7 +2152,8 @@
    "destaque": false,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/crossy-road-roku-lesson-1.pkg",
    "componente": "MainScene",
-   "zip": "crossy-road-roku-lesson-1.zip"
+   "zip": "crossy-road-roku-lesson-1.zip",
+   "formato": "legado"
   },
   {
    "nome": "IPTV Smarters Pro",
@@ -2067,7 +2175,8 @@
    "destaque": true,
    "pkg_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/pkgs/iptv-smarters-pro-3-0-0.pkg",
    "componente": "MainScene",
-   "zip": "iptv-smarters-pro-3-0-0.zip"
+   "zip": "iptv-smarters-pro-3-0-0.zip",
+   "formato": "legado"
   }
  ]
 }

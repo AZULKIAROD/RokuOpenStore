@@ -51,6 +51,19 @@ sub recebeuServidor()
     end if
     dados = ParseJson(texto)
     if dados <> invalid and dados.apps <> invalid and dados.apps.Count() > 0 then
+        ' Poster/prints: sempre os embutidos no zip (pkg:/). Os remotos do
+        ' GitHub ainda nao foram subidos e dariam 404 (logo nao aparecia).
+        embutidos = {}
+        for each app in m.apps
+            embutidos[app.slug] = app
+        end for
+        for each app in dados.apps
+            local = embutidos[app.slug]
+            if local <> invalid then
+                if local.poster <> invalid and local.poster <> "" then app.poster = local.poster
+                if local.prints <> invalid and local.prints.Count() > 0 then app.prints = local.prints
+            end if
+        end for
         m.apps = dados.apps
         montarCategorias()
         filtrar("Destaques")
@@ -106,6 +119,9 @@ sub preencherGrade()
 end sub
 
 function resolver(url as string) as string
+    ' URL remota de imagem do repo -> copia embutida no zip
+    posicao = Instr(1, url, "/images/")
+    if posicao > 0 then return "pkg:" + Mid(url, posicao)
     if Left(url, 4) = "http" or Left(url, 4) = "pkg:" then return url
     if m.config.base_url <> invalid then return m.config.base_url + url
     return url
@@ -162,33 +178,46 @@ end sub
 
 sub abrirApp()
     if m.atual = invalid then return
+    if m.atual.formato <> "rokuapp" then
+        m.top.findNode("dStatus").text = "Este app ainda nao foi convertido para o formato .rokuapp.json (interpretado pela loja, sem package). O codigo original esta no GitHub em apps-codigo/ aguardando conversao."
+        return
+    end if
     url = ""
-    if m.atual.pkg_url <> invalid then url = m.atual.pkg_url
-    if url = "" and m.config.base_url <> invalid then url = m.config.base_url + "pkgs/" + m.atual.slug + ".pkg"
-    m.top.findNode("dStatus").text = "Baixando do servidor e abrindo..." + Chr(10) + url
-    m.lib = CreateObject("roSGNode", "ComponentLibrary")
-    m.lib.id = m.atual.slug
-    m.lib.observeField("loadStatus", "libCarregou")
-    m.lib.uri = url
+    if m.atual.codigo_url <> invalid then url = m.atual.codigo_url
+    if url = "" and m.config.base_url <> invalid then url = m.config.base_url + "apps-codigo/" + m.atual.slug + ".rokuapp.json"
+    m.top.findNode("dStatus").text = "Buscando o codigo do app no servidor (GitHub)..."
+    m.fetchApp = CreateObject("roSGNode", "FetchTask")
+    m.fetchApp.url = url
+    m.fetchApp.observeField("resultado", "codigoChegou")
+    m.fetchApp.control = "RUN"
 end sub
 
-sub libCarregou()
-    status = m.lib.loadStatus
-    if status = "ready" then
-        componente = "MainScene"
-        if m.atual.componente <> invalid and m.atual.componente <> "" then componente = m.atual.componente
-        tela = CreateObject("roSGNode", m.atual.slug + ":" + componente)
-        if tela = invalid then
-            m.top.findNode("dStatus").text = "Biblioteca carregou, mas o componente " + componente + " não foi encontrado."
-            return
-        end if
-        m.appHost.AppendChild(tela)
-        m.appHost.visible = true
-        m.detalhe.visible = false
-        tela.setFocus(true)
-    else if status = "failed" then
-        m.top.findNode("dStatus").text = "Não consegui abrir. O servidor precisa ter o .pkg assinado com a mesma chave da loja em pkgs/" + m.atual.slug + ".pkg (veja o README)."
+sub codigoChegou()
+    texto = m.fetchApp.resultado
+    dados = invalid
+    if texto <> invalid and texto <> "" then dados = ParseJson(texto)
+    if dados = invalid then
+        ' Servidor fora do ar: usa a copia embutida no zip da loja.
+        dados = lerJson("pkg:/data/apps/" + m.atual.slug + ".rokuapp.json")
     end if
+    if dados = invalid then
+        m.top.findNode("dStatus").text = "Nao consegui baixar o codigo do app nem achar a copia embutida."
+        return
+    end if
+    m.appHost.RemoveChildrenIndex(m.appHost.GetChildCount(), 0)
+    interpretador = CreateObject("roSGNode", "Interpretador")
+    interpretador.observeField("sair", "appFechou")
+    m.appHost.AppendChild(interpretador)
+    m.appHost.visible = true
+    m.detalhe.visible = false
+    interpretador.appData = dados
+end sub
+
+sub appFechou()
+    m.appHost.visible = false
+    m.appHost.RemoveChildrenIndex(m.appHost.GetChildCount(), 0)
+    m.detalhe.visible = true
+    m.top.findNode("btnAbrir").setFocus(true)
 end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean

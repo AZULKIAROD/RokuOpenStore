@@ -39,3 +39,5 @@ assignees: ''
 - [ ] O app é BrightScript/SceneGraph e pode ser convertido em ComponentLibrary.
 - [ ] Entendo que ele será reempacotado como `.pkg` assinado com a chave da loja para rodar dentro dela (veja o README).
 - [ ] O crédito vai para mim como desenvolvedor, e meu app mantém a licença original dele.
+
+- [ ] (Opcional) App já convertido em `.rokuapp.json` anexado — a loja interpreta direto, sem package

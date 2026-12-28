@@ -126,3 +126,82 @@ O código da loja é **MIT** © AZULKIAROD — veja [LICENSE](LICENSE).
 Os apps do catálogo pertencem aos seus autores e mantêm suas licenças originais — veja [CREDITOS.md](CREDITOS.md).
 
 Roku, Roku TV e SceneGraph são marcas da Roku, Inc. Este projeto não é afiliado à Roku.
+
+---
+
+## Formato `.rokuapp.json` — a loja como interpretadora (sem package)
+
+A Roku **não tem eval**: código BrightScript baixado da internet não executa, e
+ComponentLibrary dinâmica exige `.pkg` assinado com a mesma chave da loja.
+Então a RokuOpenStore usa um **formato próprio de app, em texto**, hospedado
+neste repositório em `apps-codigo/<slug>.rokuapp.json`:
+
+- Ao apertar **Abrir**, a loja baixa o arquivo do GitHub, **interpreta em tempo
+  real** e monta a interface com nós SceneGraph de verdade
+  (`CreateObject("roSGNode", ...)`): telas, foco/controle remoto, navegação,
+  listas/grades, vídeo/áudio (nó `Video`), slideshow, relógio, requisições
+  HTTP (JSON, M3U, RSS) e ações declarativas.
+- O arquivo contém **tudo do app original como texto**: metadados, créditos,
+  licença, telas/ações e os **assets binários (imagens, áudios, fontes)
+  embutidos em base64**. Na TV, a loja decodifica para `tmp:/rokuapp/<slug>/`
+  e usa nos nós (`uri: "asset:images/logo.png"`). Base64 infla ~33% — app com
+  1 MB de imagens vira ~1,33 MB de texto.
+- Se o servidor falhar, a loja usa a cópia embutida no zip
+  (`data/apps/<slug>.rokuapp.json`).
+- **Limite honesto:** o interpretador cobre o subconjunto declarativo abaixo,
+  não BrightScript arbitrário dos zips originais. App complexo (login, DRM,
+  engine de jogo próprio) precisa ser convertido para telas/ações ou continua
+  listado como `formato: legado` aguardando conversão.
+
+### Especificação (rokuapp/1)
+
+```json
+{
+  "formato": "rokuapp/1",
+  "nome": "Meu App", "slug": "meu-app",
+  "desenvolvedor": "Você", "creditos": "Você (GitHub)", "licenca": "MIT",
+  "versao": "1.0.0", "descricao": "...", "telaInicial": "home",
+  "telas": [{
+    "id": "home", "fundo": "#101028", "foco": "lista",
+    "elementos": [
+      {"tipo": "label", "id": "titulo", "x": 80, "y": 50, "w": 1700, "h": 80,
+       "texto": "Meu App", "fonte": "LargeBoldSystemFont", "cor": "#FFFFFF"},
+      {"tipo": "poster", "x": 80, "y": 160, "w": 400, "h": 300, "uri": "asset:images/logo.png"},
+      {"tipo": "button", "id": "btn", "x": 80, "y": 500, "w": 360, "texto": "Canais",
+       "acao": {"tipo": "navigate", "tela": "canais"}},
+      {"tipo": "list", "id": "lista", "x": 80, "y": 220, "linhas": 7,
+       "itens": [{"titulo": "Canal 1", "descricao": "ao vivo",
+                  "poster": "asset:images/canal1.png",
+                  "url": "https://exemplo.com/live.m3u8"}]}
+    ]
+  }],
+  "assets": {
+    "images/logo.png": {"mime": "image/png", "bytes": 1234, "base64": "iVBOR..."}
+  }
+}
+```
+
+**Elementos:** `label`, `rectangle`, `poster`, `button`, `list`, `grid`,
+`slideshow` (`imagens`, `intervalo`), `clock`, `video`, `fetchText`
+(`url`, `caminho`, `modelo` com `{valor}`), `fetchList` (JSON: `caminho`,
+`campoTitulo/Descricao/Poster/Url`), `fetchM3u`, `fetchRss` (podcast),
+`tictactoe`, `calculator`.
+**Ações:** `navigate` (`tela`), `back`, `openVideo`/`openAudio` (`url`,
+`titulo`), `alert` (`texto`), `setText` (`id`, `texto`).
+Item de lista/grade com `url` abre o vídeo/áudio direto; com `acao`, executa a ação.
+
+### Converter um app original
+
+```bash
+python3 ferramentas/converter.py app-original.zip receita.json apps-codigo/meu-app.rokuapp.json
+```
+
+A receita é o `.rokuapp.json` sem os assets (telas/ações + lista de assets a
+embutir, ou `"assets": "todos"`). O conversor embute os binários em base64 e
+registra o inventário de arquivos originais. Depois adicione a entrada no
+`catalogo.json` com `"formato": "rokuapp"` e
+`"codigo_url": "https://raw.githubusercontent.com/AZULKIAROD/RokuOpenStore/main/apps-codigo/meu-app.rokuapp.json"`.
+
+**Contribuidores:** envie seu app já nesse formato por Issue (template
+"Enviar meu app") ou PR com o arquivo em `apps-codigo/` — sem package, sem
+assinatura, a loja interpreta direto do GitHub.

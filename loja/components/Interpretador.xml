@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="Interpretador" extends="Group">
+  <interface>
+    <field id="appData" type="assocarray" onChange="iniciar"/>
+    <field id="sair" type="boolean" value="false"/>
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/Interpretador.brs"/>
+  <children>
+    <Group id="raiz"/>
+    <Group id="videoHost" visible="false"/>
+    <Label id="aviso" translation="[60,980]" width="1800" font="font:SmallSystemFont" color="#FFD166"/>
+  </children>
+</component>
